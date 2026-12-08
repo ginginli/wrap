@@ -1,4 +1,14 @@
 const crypto = require('crypto');
+const { getClientIp, applyCors, checkRateLimit } = require('../lib/http');
+
+const CF_API_BASE = 'https://api.cloudflareclient.com/v0a2158';
+const UPSTREAM_TIMEOUT_MS = 4000;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 10;
+const LICENSE_RE = /^[A-Za-z0-9]{8}-[A-Za-z0-9]{8}-[A-Za-z0-9]{8}$/;
+
+// Serverless 实例复用时共享计数，冷启动会重置：只能挡住明显的批量刷取
+const rateBuckets = globalThis.__warpRateBuckets || (globalThis.__warpRateBuckets = new Map());
 
 // 使用 Node.js 原生 crypto 生成标准的 WireGuard (X25519) 密钥对
 function generateWireGuardKeys() {
@@ -20,19 +30,72 @@ function decodeReserved(clientId) {
   return [buf[0] || 0, buf[1] || 0, buf[2] || 0];
 }
 
+async function fetchWithRetry(url, options, attempts = 2) {
+  let lastError;
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(timeoutId);
+
+      if (response.status >= 500 && attempt < attempts - 1) {
+        lastError = new Error(`Upstream ${response.status}`);
+        continue;
+      }
+      return response;
+    } catch (err) {
+      clearTimeout(timeoutId);
+      lastError = err;
+      if (attempt === attempts - 1) throw err;
+    }
+  }
+
+  throw lastError;
+}
+
 module.exports = async function handler(req, res) {
-  // 允许跨域（方便本地调试或独立前端调用）
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Vary', 'Origin');
+
+  if (!applyCors(req, res)) {
+    return res.status(403).json({ success: false, error: 'origin_not_allowed' });
+  }
 
   if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+    return res.status(204).end();
+  }
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
+    return res.status(405).json({ success: false, error: 'method_not_allowed' });
+  }
+
+  const rate = checkRateLimit(rateBuckets, getClientIp(req), RATE_LIMIT_WINDOW_MS, RATE_LIMIT_MAX);
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(rate.retryAfter));
+    return res.status(429).json({
+      success: false,
+      error: 'rate_limited',
+      retryAfter: rate.retryAfter,
+    });
+  }
+
+  let licenseKey = '';
+  try {
+    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+    licenseKey = typeof body.license === 'string' ? body.license.trim() : '';
+  } catch (err) {
+    return res.status(400).json({ success: false, error: 'invalid_json' });
+  }
+
+  if (licenseKey && !LICENSE_RE.test(licenseKey)) {
+    return res.status(400).json({ success: false, error: 'invalid_license' });
   }
 
   try {
     const { privateKey, publicKey } = generateWireGuardKeys();
-    const licenseKey = (req.body && req.body.license) || (req.query && req.query.license) || '';
 
     const cfHeaders = {
       'Content-Type': 'application/json; charset=UTF-8',
@@ -41,7 +104,7 @@ module.exports = async function handler(req, res) {
     };
 
     // 第一步：向 Cloudflare 注册新设备
-    const regResponse = await fetch('https://api.cloudflareclient.com/v0a2158/reg', {
+    const regResponse = await fetchWithRetry(`${CF_API_BASE}/reg`, {
       method: 'POST',
       headers: cfHeaders,
       body: JSON.stringify({
@@ -56,34 +119,41 @@ module.exports = async function handler(req, res) {
     });
 
     if (!regResponse.ok) {
-      const errText = await regResponse.text();
+      if (regResponse.status === 429) {
+        return res.status(503).json({ success: false, error: 'upstream_busy' });
+      }
       return res.status(502).json({
         success: false,
-        error: `Cloudflare API error: ${regResponse.status}`,
-        detail: errText,
+        error: 'upstream_error',
+        upstreamStatus: regResponse.status,
       });
     }
 
     const data = await regResponse.json();
     const deviceId = data.id;
     const token = data.token;
+    const warnings = [];
     let warpPlusApplied = false;
 
     // 第二步（可选）：如果用户填了 WARP+ 密钥，则自动绑定升级
-    if (licenseKey && typeof licenseKey === 'string' && licenseKey.trim().length > 0) {
-      const bindResponse = await fetch(
-        `https://api.cloudflareclient.com/v0a2158/reg/${deviceId}/account`,
-        {
-          method: 'PUT',
-          headers: {
-            ...cfHeaders,
-            Authorization: `Bearer ${token}`,
+    if (licenseKey) {
+      try {
+        const bindResponse = await fetchWithRetry(
+          `${CF_API_BASE}/reg/${deviceId}/account`,
+          {
+            method: 'PUT',
+            headers: {
+              ...cfHeaders,
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ license: licenseKey }),
           },
-          body: JSON.stringify({ license: licenseKey.trim() }),
-        }
-      );
-      if (bindResponse.ok) {
-        warpPlusApplied = true;
+          1
+        );
+        warpPlusApplied = bindResponse.ok;
+        if (!bindResponse.ok) warnings.push('license_bind_failed');
+      } catch (err) {
+        warnings.push('license_bind_failed');
       }
     }
 
@@ -101,11 +171,10 @@ module.exports = async function handler(req, res) {
       clientId: cfg.client_id || '',
       reserved: decodeReserved(cfg.client_id),
       warpPlus: warpPlusApplied,
+      warnings,
     });
   } catch (err) {
-    return res.status(500).json({
-      success: false,
-      error: err.message || 'Internal Server Error',
-    });
+    console.error('warp registration failed:', err && err.message);
+    return res.status(500).json({ success: false, error: 'internal_error' });
   }
 };
