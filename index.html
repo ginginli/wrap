@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WARP Генератор (Варп генератор) — Бесплатные конфиги AmneziaWG и WireGuard</title>
+  <meta name="description" content="Бесплатный онлайн варп генератор (WARP Генератор) для мгновенного создания конфигов AmneziaWG, WireGuard, Clash и Sing-box. Удобный генератор конфигов варп с параметрами обхода DPI и оптимальными Endpoint для РФ." />
+  <meta name="keywords" content="варп генератор, WARP генератор, генератор конфигов варп, генератор конфигов warp, amneziawg конфиг, wireguard warp, warp generator" />
+
+  <!-- Шрифты: Inter и JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #e4e4e7;
+    }
+    /* Стилизация скроллбара */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #18181b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525b;
+    }
+    .glow-emerald {
+      box-shadow: 0 0 28px -6px rgba(16, 185, 129, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Контейнер уведомлений (Toast) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Модальное окно QR-кода -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeQrModalOnBackdrop(event)">
+    <div class="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl space-y-5 relative">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-white">QR-код для импорта</h3>
+        <button type="button" onclick="closeQrModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Закрыть">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center justify-center">
+        <div id="qr-canvas-box" class="bg-white p-3.5 rounded-2xl shadow-lg flex items-center justify-center min-w-[210px] min-h-[210px]"></div>
+        <p id="qr-error-msg" class="hidden text-xs text-amber-400 text-center mt-3 font-medium"></p>
+      </div>
+
+      <p class="text-xs text-zinc-400 text-center leading-relaxed">
+        Откройте приложение <span class="text-zinc-200 font-medium">AmneziaWG</span> или <span class="text-zinc-200 font-medium">WireGuard</span> на смартфоне, нажмите «+» и выберите «Создать из QR-кода».
+      </p>
+
+      <button type="button" onclick="closeQrModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-white transition-colors">
+        Закрыть
+      </button>
+    </div>
+  </div>
+
+  <!-- Шапка сайта и виджет "Ваш IP" -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Логотип -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+            WARP <span class="text-cyan-400">Генератор</span>
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-0.5">AmneziaWG • WireGuard</span>
+        </div>
+      </a>
+
+      <!-- Компактный виджет "Ваш IP" -->
+      <div class="flex items-center gap-2.5 sm:gap-3 rounded-xl border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="ip-status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-zinc-400 hidden sm:inline">Ваш IP:</span>
+          <span id="ip-address" class="font-mono font-semibold text-white">Определение...</span>
+          <span id="ip-country" class="text-cyan-400 font-medium hidden md:inline"></span>
+        </div>
+        <button id="refresh-ip-btn" type="button" onclick="fetchPublicIP()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition-all active:scale-95">
+          <svg id="refresh-ip-icon" class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Обновить</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-10">
+
+    <!-- Заголовок Hero -->
+    <section id="generator" class="space-y-2.5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        <span>Бесплатно • Без регистрации и логов</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+        WARP Генератор
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-3xl">
+        Бесплатный онлайн варп генератор для мгновенного создания профилей <span class="text-zinc-200">AmneziaWG</span> (с обфускацией для обхода DPI), <span class="text-zinc-200">WireGuard</span>, <span class="text-zinc-200">Clash / Mihomo</span> и <span class="text-zinc-200">Sing-box</span> с рабочими Endpoint IP.
+      </p>
+    </section>
+
+    <!-- Двухколоночная панель генератора -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Левая колонка: Настройки (5 колонок) -->
+      <div class="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-5 sm:p-6 space-y-6 shadow-xl">
+
+        <!-- 1. Выбор формата / клиента -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Формат конфигурации
+          </label>
+          <div class="grid grid-cols-2 gap-2.5" id="protocol-tabs">
+            <button type="button" data-protocol="amneziawg" onclick="selectProtocol('amneziawg')" class="protocol-tab flex flex-col items-start p-3 rounded-xl border text-left transition-all border-cyan-500 bg-cyan-500/10 text-white">
+              <div class="flex items-center justify-between w-full gap-1">
+                <span class="font-semibold text-sm">AmneziaWG</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Рекомендуется</span>
+              </div>
+              <span class="text-[11px] text-zinc-400 mt-1">Обход DPI (.conf)</span>
+            </button>
+
+            <button type="button" data-protocol="wireguard" onclick="selectProtocol('wireguard')" class="protocol-tab flex flex-col items-start p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+              <span class="font-semibold text-sm">WireGuard</span>
+              <span class="text-[11px] text-zinc-400 mt-1">Стандартный (.conf)</span>
+            </button>
+
+            <button type="button" data-protocol="clash" onclick="selectProtocol('clash')" class="protocol-tab flex flex-col items-start p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+              <span class="font-semibold text-sm">Clash / Mihomo</span>
+              <span class="text-[11px] text-zinc-400 mt-1">Фрагмент YAML</span>
+            </button>
+
+            <button type="button" data-protocol="singbox" onclick="selectProtocol('singbox')" class="protocol-tab flex flex-col items-start p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+              <span class="font-semibold text-sm">Sing-box</span>
+              <span class="text-[11px] text-zinc-400 mt-1">JSON Outbound</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Выбор Endpoint IP -->
+        <div class="space-y-2">
+          <label for="endpoint-select" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Сервер подключения / Endpoint
+          </label>
+          <select id="endpoint-select" onchange="handleEndpointChange()" class="w-full rounded-xl bg-zinc-950 border border-zinc-700/80 px-3.5 py-2.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+            <option value="162.159.192.1:2408">162.159.192.1:2408 (Рекомендуемый #1)</option>
+            <option value="162.159.193.10:1701">162.159.193.10:1701 (Порт 1701)</option>
+            <option value="188.114.96.1:2408">188.114.96.1:2408 (Резервный #1)</option>
+            <option value="188.114.97.5:4500">188.114.97.5:4500 (Порт 4500)</option>
+            <option value="engage.cloudflareclient.com:2408">engage.cloudflareclient.com:2408 (Стандартный)</option>
+            <option value="custom">Свой IP:Порт...</option>
+          </select>
+
+          <div id="custom-endpoint-wrapper" class="hidden pt-1">
+            <input type="text" id="custom-endpoint-input" placeholder="Например: 162.159.192.5:2408" value="162.159.192.5:2408" oninput="renderConfig()" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-sm font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <!-- 3. Сворачиваемые расширенные настройки -->
+        <div class="border-t border-zinc-800 pt-3">
+          <button type="button" onclick="toggleAdvanced()" class="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-200 py-1.5 transition-colors">
+            <span>Расширенные настройки</span>
+            <svg id="advanced-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="advanced-panel" class="hidden space-y-4 pt-3">
+            <!-- Backend Proxy API URL -->
+            <div>
+              <label for="adv-proxy-url" class="block text-[11px] font-medium text-zinc-400 mb-1">
+                URL бэкенд-прокси API (необязательно)
+              </label>
+              <input id="adv-proxy-url" type="text" placeholder="https://your-app.vercel.app/api/warp" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white placeholder-zinc-600 focus:border-cyan-500 focus:outline-none" />
+              <p class="text-[11px] text-zinc-500 mt-1">
+                Оставьте пустым для локальной генерации ключей или укажите адрес вашего Vercel-прокси для Live API.
+              </p>
+            </div>
+
+            <!-- Ключ WARP+ -->
+            <div>
+              <label for="adv-license" class="block text-[11px] font-medium text-zinc-400 mb-1">
+                Ключ WARP+ (необязательно)
+              </label>
+              <input id="adv-license" type="text" placeholder="xxxxxxxx-xxxxxxxx-xxxxxxxx" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white placeholder-zinc-600 focus:border-cyan-500 focus:outline-none" />
+            </div>
+
+            <!-- DNS и MTU -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="adv-dns" class="block text-[11px] font-medium text-zinc-400 mb-1">DNS</label>
+                <input id="adv-dns" type="text" value="1.1.1.1, 1.0.0.1" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white focus:border-cyan-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="adv-mtu" class="block text-[11px] font-medium text-zinc-400 mb-1">MTU</label>
+                <input id="adv-mtu" type="number" value="1280" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white focus:border-cyan-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Параметры обфускации AmneziaWG -->
+            <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-zinc-800 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Параметры AmneziaWG</span>
+                <button type="button" onclick="randomizeAwgParams()" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-medium text-zinc-200 transition-colors active:scale-95">
+                  Случайные параметры
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">Jc</label>
+                  <input id="awg-jc" type="number" value="4" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">Jmin</label>
+                  <input id="awg-jmin" type="number" value="40" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">Jmax</label>
+                  <input id="awg-jmax" type="number" value="70" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">S1</label>
+                  <input id="awg-s1" type="number" value="0" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">S2</label>
+                  <input id="awg-s2" type="number" value="0" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H1</label>
+                  <input id="awg-h1" type="number" value="1" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H2</label>
+                  <input id="awg-h2" type="number" value="2" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H3</label>
+                  <input id="awg-h3" type="number" value="3" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H4</label>
+                  <input id="awg-h4" type="number" value="4" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Главная кнопка генерации -->
+        <button id="generate-btn" type="button" onclick="generateConfig()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] glow-emerald">
+          <svg id="gen-spinner" class="hidden animate-spin w-4 h-4 text-zinc-950" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <svg id="gen-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span id="gen-btn-text">Сгенерировать конфиг</span>
+        </button>
+      </div>
+
+      <!-- Правая колонка: Предпросмотр и экспорт (7 колонок) -->
+      <div class="lg:col-span-7 rounded-2xl border border-zinc-800 bg-zinc-900/75 flex flex-col overflow-hidden shadow-xl">
+
+        <!-- Верхняя панель вывода -->
+        <div class="px-5 py-3.5 border-b border-zinc-800 bg-zinc-950/60 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="output-filename" class="font-mono text-xs font-semibold text-zinc-200 bg-zinc-800 px-2.5 py-1 rounded-md border border-zinc-700/70">
+              warp-amneziawg.conf
+            </span>
+            <span id="mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span>Локальный режим</span>
+            </span>
+          </div>
+
+          <!-- Кнопки экспорта -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copy-btn" type="button" onclick="copyConfig()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all active:scale-95">
+              <svg id="copy-icon" class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-text">Копировать</span>
+            </button>
+
+            <button type="button" onclick="downloadConfig()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Скачать файл</span>
+            </button>
+
+            <button type="button" onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all active:scale-95">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+              </svg>
+              <span>QR-код</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Поле предпросмотра кода -->
+        <div class="relative flex-1 bg-[#0c0c0f] p-5 overflow-x-auto min-h-[360px]">
+          <pre id="config-output" class="font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-200 whitespace-pre select-all"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Нативный рекламный блок (Партнёрка VPS) -->
+    <section id="vps-promo" class="rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-zinc-900 via-[#101c1c] to-zinc-900 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="space-y-1.5 relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">Рекомендация</span>
+          <span class="text-zinc-400 normal-case font-medium">Оплата картами РФ и через СБП</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-bold text-white">
+          Нужна стабильная скорость для YouTube 4K, Discord и ChatGPT?
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Бесплатные серверы WARP могут терять скорость вечером. Поднимите личный выделенный VPS в Европе (Нидерланды / Германия) с протоколом VLESS Reality и минимальным пингом — настройка за 2 минуты.
+        </p>
+      </div>
+      <a href="#vps-promo" onclick="showToast('Заглушка партнёрской ссылки — вставьте URL вашего VPS-партнёра.'); return false;" class="relative z-10 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-sm transition-all shrink-0 w-full md:w-auto active:scale-95">
+        <span>Подобрать быстрый сервер →</span>
+      </a>
+    </section>
+
+    <!-- Инструкция за 3 шага -->
+    <section id="setup-guide" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Как подключиться за 3 шага</h2>
+        <p class="text-sm text-zinc-400">Быстрая настройка на Windows, macOS, Android или iOS.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Шаг 1 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono font-bold text-sm flex items-center justify-center">01</div>
+          <h3 class="font-semibold text-white text-base">Создайте конфиг</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Нажмите «Сгенерировать конфиг» и выберите вкладку <span class="text-zinc-200 font-medium">AmneziaWG</span>.
+          </p>
+        </div>
+
+        <!-- Шаг 2 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center">02</div>
+          <h3 class="font-semibold text-white text-base">Установите клиент</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Скачайте бесплатное приложение <span class="text-zinc-200 font-medium">AmneziaWG</span> для Windows, macOS, Android или iOS.
+          </p>
+        </div>
+
+        <!-- Шаг 3 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono font-bold text-sm flex items-center justify-center">03</div>
+          <h3 class="font-semibold text-white text-base">Импортируйте и включите</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Импортируйте скачанный <code class="text-cyan-300">.conf</code> файл или отсканируйте QR-код и нажмите «Подключить».
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Частые вопросы (SEO FAQ Аккордеон) -->
+    <section id="faq" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Частые вопросы</h2>
+        <p class="text-sm text-zinc-400">Ответы на популярные вопросы по работе Cloudflare WARP и AmneziaWG.</p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Вопрос 1 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Зачем нужен онлайн варп генератор, если есть официальное приложение?</span>
+            <svg id="faq-icon-0" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-0" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Официальное приложение Cloudflare WARP использует стандартный протокол WireGuard и фиксированный домен подключения, которые часто блокируются системами фильтрации трафика (DPI) на стороне провайдеров. Наш онлайн варп генератор позволяет получить чистые ключи и сразу настроить их под AmneziaWG с обфускацией и альтернативным Endpoint IP.
+          </div>
+        </div>
+
+        <!-- Вопрос 2 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Какие параметры AmneziaWG лучше использовать в РФ?</span>
+            <svg id="faq-icon-1" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            По умолчанию генератор конфигов варп подставляет рабочие значения мусорных пакетов (Jc, Jmin, Jmax) и заголовков рукопожатия (H1–H4), которые маскируют трафик под обычный UDP. Если ваш провайдер ограничивает подключение, откройте «Расширенные настройки» и нажмите «Случайные параметры», а также попробуйте сменить порт Endpoint (например, на 1701 или 4500).
+          </div>
+        </div>
+
+        <!-- Вопрос 3 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Конфиг не подключается или нет интернета — что делать?</span>
+            <svg id="faq-icon-2" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Попробуйте выбрать другой сервер в списке «Сервер подключения / Endpoint» (например, переключиться с порта 2408 на 1701 или 4500) и заново скачать конфиг. Также проверьте, что в клиенте AmneziaWG указан правильный MTU (обычно 1280).
+          </div>
+        </div>
+
+        <!-- Вопрос 4 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Безопасен ли этот генератор конфигов варп?</span>
+            <svg id="faq-icon-3" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Да. Этот генератор конфигов варп создаёт ключи без сохранения логов и привязки к вашей личности. Сайт не пропускает через себя ваш трафик — после импорта файла ваше устройство подключается напрямую к глобальной сети Cloudflare.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p class="text-center md:text-left leading-relaxed max-w-2xl">
+        Утилита для генерации конфигураций WireGuard и AmneziaWG. Подходит для сетевого тестирования и снижения пинга в играх.
+      </p>
+      <a href="#telegram-channel" onclick="showToast('Ссылка на Telegram-канал — замените на ваш @username.'); return false;" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-cyan-400 font-medium transition-colors shrink-0">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Telegram-канал со свежими Endpoint IP</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Логика приложения -->
+  <script>
+    // =========================================================================
+    // 1. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // =========================================================================
+    const CF_WARP_PUBLIC_KEY = "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=";
+
+    let currentProtocol = "amneziawg"; // amneziawg | wireguard | clash | singbox
+    let warpIdentity = {
+      privateKey: "",
+      ipv4: "172.16.0.2/32",
+      ipv6: "",
+      reserved: [12, 145, 78]
+    };
+
+    // =========================================================================
+    // 2. ГЕНЕРАЦИЯ КРИПТОГРАФИЧЕСКИХ КЛЮЧЕЙ (ЛОКАЛЬНЫЙ РЕЖИМ)
+    // =========================================================================
+    function generateRandomBase64Key() {
+      const bytes = new Uint8Array(32);
+      window.crypto.getRandomValues(bytes);
+      // Приведение к стандарту Curve25519 для WireGuard
+      bytes[0] &= 248;
+      bytes[31] &= 127;
+      bytes[31] |= 64;
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    function generateRealisticWarpIPv6() {
+      const randHex = () => Math.floor(Math.random() * 65536).toString(16).padStart(4, "0");
+      return `2606:4700:110:8${randHex().slice(1)}:${randHex()}:${randHex()}:${randHex()}:${randHex()}/128`;
+    }
+
+    function generateReservedBytes() {
+      const bytes = new Uint8Array(3);
+      window.crypto.getRandomValues(bytes);
+      return [bytes[0], bytes[1], bytes[2]];
+    }
+
+    function createLocalIdentity() {
+      warpIdentity = {
+        privateKey: generateRandomBase64Key(),
+        ipv4: "172.16.0.2/32",
+        ipv6: generateRealisticWarpIPv6(),
+        reserved: generateReservedBytes()
+      };
+    }
+
+    // =========================================================================
+    // 3. ФОРМАТИРОВАНИЕ КОНФИГУРАЦИЙ
+    // =========================================================================
+    function getActiveEndpoint() {
+      const sel = document.getElementById("endpoint-select").value;
+      if (sel === "custom") {
+        return document.getElementById("custom-endpoint-input").value.trim() || "162.159.192.1:2408";
+      }
+      return sel;
+    }
+
+    function splitHostPort(endpoint) {
+      const lastColon = endpoint.lastIndexOf(":");
+      if (lastColon === -1) return { host: endpoint, port: 2408 };
+      return {
+        host: endpoint.slice(0, lastColon),
+        port: parseInt(endpoint.slice(lastColon + 1), 10) || 2408
+      };
+    }
+
+    function buildConfigText() {
+      const endpoint = getActiveEndpoint();
+      const { host, port } = splitHostPort(endpoint);
+      const mtu = parseInt(document.getElementById("adv-mtu").value, 10) || 1280;
+      const dns = document.getElementById("adv-dns").value.trim() || "1.1.1.1, 1.0.0.1";
+
+      const jc = document.getElementById("awg-jc").value || 4;
+      const jmin = document.getElementById("awg-jmin").value || 40;
+      const jmax = document.getElementById("awg-jmax").value || 70;
+      const s1 = document.getElementById("awg-s1").value || 0;
+      const s2 = document.getElementById("awg-s2").value || 0;
+      const h1 = document.getElementById("awg-h1").value || 1;
+      const h2 = document.getElementById("awg-h2").value || 2;
+      const h3 = document.getElementById("awg-h3").value || 3;
+      const h4 = document.getElementById("awg-h4").value || 4;
+
+      if (currentProtocol === "amneziawg") {
+        return `[Interface]
+PrivateKey = ${warpIdentity.privateKey}
+Address = ${warpIdentity.ipv4}, ${warpIdentity.ipv6}
+DNS = ${dns}
+MTU = ${mtu}
+Jc = ${jc}
+Jmin = ${jmin}
+Jmax = ${jmax}
+S1 = ${s1}
+S2 = ${s2}
+H1 = ${h1}
+H2 = ${h2}
+H3 = ${h3}
+H4 = ${h4}
+
+[Peer]
+PublicKey = ${CF_WARP_PUBLIC_KEY}
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = ${endpoint}
+PersistentKeepalive = 25`;
+      }
+
+      if (currentProtocol === "wireguard") {
+        return `[Interface]
+PrivateKey = ${warpIdentity.privateKey}
+Address = ${warpIdentity.ipv4}, ${warpIdentity.ipv6}
+DNS = ${dns}
+MTU = ${mtu}
+
+[Peer]
+PublicKey = ${CF_WARP_PUBLIC_KEY}
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = ${endpoint}
+PersistentKeepalive = 25`;
+      }
+
+      if (currentProtocol === "clash") {
+        const dnsList = dns.split(",").map(s => `"${s.trim()}"`).join(", ");
+        return `# Добавьте этот блок в раздел "proxies:" вашего конфига Clash / Mihomo
+proxies:
+  - name: "Cloudflare-WARP"
+    type: wireguard
+    server: ${host}
+    port: ${port}
+    ip: ${warpIdentity.ipv4.replace("/32", "")}
+    ipv6: ${warpIdentity.ipv6.replace("/128", "")}
+    private-key: "${warpIdentity.privateKey}"
+    public-key: "${CF_WARP_PUBLIC_KEY}"
+    reserved: [${warpIdentity.reserved.join(", ")}]
+    mtu: ${mtu}
+    udp: true
+    remote-dns-resolve: true
+    dns: [${dnsList}]`;
+      }
+
+      if (currentProtocol === "singbox") {
+        const singboxObj = {
+          type: "wireguard",
+          tag: "warp-out",
+          server: host,
+          server_port: port,
+          local_address: [warpIdentity.ipv4, warpIdentity.ipv6],
+          private_key: warpIdentity.privateKey,
+          peer_public_key: CF_WARP_PUBLIC_KEY,
+          reserved: warpIdentity.reserved,
+          mtu: mtu
+        };
+        return JSON.stringify(singboxObj, null, 2);
+      }
+
+      return "";
+    }
+
+    function getDownloadFilename() {
+      const map = {
+        amneziawg: "warp-amneziawg.conf",
+        wireguard: "warp-wg.conf",
+        clash: "warp-clash.yaml",
+        singbox: "warp-singbox.json"
+      };
+      return map[currentProtocol] || "warp-amneziawg.conf";
+    }
+
+    function renderConfig() {
+      document.getElementById("config-output").textContent = buildConfigText();
+      document.getElementById("output-filename").textContent = getDownloadFilename();
+    }
+
+    // =========================================================================
+    // 4. ГЕНЕРАЦИЯ КОНФИГА (ЛОКАЛЬНО ИЛИ ЧЕРЕЗ LIVE API)
+    // =========================================================================
+    async function generateConfig() {
+      const btn = document.getElementById("generate-btn");
+      const spinner = document.getElementById("gen-spinner");
+      const icon = document.getElementById("gen-icon");
+      const btnText = document.getElementById("gen-btn-text");
+      const proxyUrl = document.getElementById("adv-proxy-url").value.trim();
+      const licenseKey = document.getElementById("adv-license").value.trim();
+
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+      icon.classList.add("hidden");
+      btnText.textContent = "Генерация...";
+
+      try {
+        if (proxyUrl) {
+          const res = await fetch(proxyUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ licenseKey: licenseKey || undefined })
+          });
+          if (!res.ok) throw new Error("Ошибка API");
+          const data = await res.json();
+          if (!data.privateKey) throw new Error("Некорректный ответ API");
+
+          warpIdentity = {
+            privateKey: data.privateKey,
+            ipv4: data.ipv4 || "172.16.0.2/32",
+            ipv6: data.ipv6 || generateRealisticWarpIPv6(),
+            reserved: Array.isArray(data.reserved) ? data.reserved : generateReservedBytes()
+          };
+          setModeBadge(true);
+        } else {
+          await new Promise(r => setTimeout(r, 240));
+          createLocalIdentity();
+          setModeBadge(false);
+        }
+        renderConfig();
+        showToast("Новый конфиг успешно сгенерирован!");
+      } catch (err) {
+        createLocalIdentity();
+        setModeBadge(false);
+        renderConfig();
+        showToast("Прокси API недоступен — переключено в локальный режим.", "warn");
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+        icon.classList.remove("hidden");
+        btnText.textContent = "Сгенерировать конфиг";
+      }
+    }
+
+    function setModeBadge(isLive) {
+      const badge = document.getElementById("mode-badge");
+      if (isLive) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Live API</span>`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Локальный режим</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 5. ИНТЕРФЕЙС (ВКЛАДКИ, ПАРАМЕТРЫ, КОПИРОВАНИЕ, QR-МОДАЛ)
+    // =========================================================================
+    function selectProtocol(protocol) {
+      currentProtocol = protocol;
+      document.querySelectorAll(".protocol-tab").forEach(tab => {
+        const active = tab.dataset.protocol === protocol;
+        if (active) {
+          tab.classList.remove("border-zinc-800", "bg-zinc-950/70", "text-zinc-300");
+          tab.classList.add("border-cyan-500", "bg-cyan-500/10", "text-white");
+        } else {
+          tab.classList.add("border-zinc-800", "bg-zinc-950/70", "text-zinc-300");
+          tab.classList.remove("border-cyan-500", "bg-cyan-500/10", "text-white");
+        }
+      });
+      renderConfig();
+    }
+
+    function handleEndpointChange() {
+      const val = document.getElementById("endpoint-select").value;
+      const customWrap = document.getElementById("custom-endpoint-wrapper");
+      if (val === "custom") {
+        customWrap.classList.remove("hidden");
+      } else {
+        customWrap.classList.add("hidden");
+      }
+      renderConfig();
+    }
+
+    function toggleAdvanced() {
+      const panel = document.getElementById("advanced-panel");
+      const chevron = document.getElementById("advanced-chevron");
+      panel.classList.toggle("hidden");
+      chevron.classList.toggle("rotate-180");
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomizeAwgParams() {
+      document.getElementById("awg-jc").value = randInt(3, 10);
+      const jmin = randInt(30, 60);
+      document.getElementById("awg-jmin").value = jmin;
+      document.getElementById("awg-jmax").value = randInt(jmin + 20, 1000);
+      document.getElementById("awg-s1").value = 0;
+      document.getElementById("awg-s2").value = 0;
+      document.getElementById("awg-h1").value = randInt(100000, 999999);
+      document.getElementById("awg-h2").value = randInt(1000000, 9999999);
+      document.getElementById("awg-h3").value = randInt(10000000, 99999999);
+      document.getElementById("awg-h4").value = randInt(100000000, 999999999);
+      renderConfig();
+      showToast("Параметры AmneziaWG обновлены!");
+    }
+
+    function copyConfig() {
+      const text = document.getElementById("config-output").textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const copyText = document.getElementById("copy-text");
+        const copyIcon = document.getElementById("copy-icon");
+        copyText.textContent = "Скопировано!";
+        copyIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />`;
+        copyIcon.classList.replace("text-zinc-400", "text-emerald-400");
+        showToast("Конфиг скопирован!");
+        setTimeout(() => {
+          copyText.textContent = "Копировать";
+          copyIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />`;
+          copyIcon.classList.replace("text-emerald-400", "text-zinc-400");
+        }, 1800);
+      } catch (e) {
+        showToast("Не удалось скопировать", "warn");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadConfig() {
+      const text = document.getElementById("config-output").textContent;
+      const filename = getDownloadFilename();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Файл скачан: ${filename}`);
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById("qr-modal");
+      const box = document.getElementById("qr-canvas-box");
+      const errMsg = document.getElementById("qr-error-msg");
+      const text = document.getElementById("config-output").textContent;
+
+      box.innerHTML = "";
+      errMsg.classList.add("hidden");
+      modal.classList.remove("hidden");
+
+      if (typeof QRCode === "undefined") {
+        errMsg.textContent = "Библиотека QR-кода не загрузилась.";
+        errMsg.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        new QRCode(box, {
+          text: text,
+          width: 196,
+          height: 196,
+          colorDark: "#09090b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err) {
+        box.innerHTML = `<span class="text-xs font-mono text-zinc-500 px-4 text-center">QR недоступен</span>`;
+        errMsg.textContent = "Конфиг слишком большой для QR-кода. Используйте кнопку «Скачать файл».";
+        errMsg.classList.remove("hidden");
+      }
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.add("hidden");
+    }
+
+    function closeQrModalOnBackdrop(event) {
+      if (event.target.id === "qr-modal") {
+        closeQrModal();
+      }
+    }
+
+    function toggleFaq(index) {
+      const ans = document.getElementById(`faq-ans-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      ans.classList.toggle("hidden");
+      icon.classList.toggle("rotate-180");
+    }
+
+    // =========================================================================
+    // 6. ВИДЖЕТ "ВАШ IP" (IPWHO.IS + FALLBACK IPIFY)
+    // =========================================================================
+    async function fetchPublicIP() {
+      const ipEl = document.getElementById("ip-address");
+      const countryEl = document.getElementById("ip-country");
+      const icon = document.getElementById("refresh-ip-icon");
+      const dot = document.getElementById("ip-status-dot");
+
+      ipEl.textContent = "Определение...";
+      countryEl.textContent = "";
+      icon.classList.add("animate-spin");
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("ipwho error");
+        const data = await res.json();
+        if (!data.success) throw new Error("ipwho unsuccessful");
+
+        ipEl.textContent = data.ip;
+        countryEl.textContent = data.country ? `(${data.country})` : "";
+        dot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+      } catch (e) {
+        try {
+          const res2 = await fetch("https://api.ipify.org?format=json");
+          if (!res2.ok) throw new Error("ipify error");
+          const data2 = await res2.json();
+          ipEl.textContent = data2.ip;
+          countryEl.textContent = "";
+          dot.className = "relative inline-flex rounded-full h-2 w-2 bg-cyan-500";
+        } catch (e2) {
+          ipEl.textContent = "Недоступно";
+          countryEl.textContent = "";
+          dot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-500";
+        }
+      } finally {
+        icon.classList.remove("animate-spin");
+      }
+    }
+
+    // =========================================================================
+    // 7. УВЕДОМЛЕНИЯ (TOAST) И ИНИЦИАЛИЗАЦИЯ
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const borderClass = type === "warn" ? "border-amber-500/40 text-amber-200" : "border-zinc-700 text-zinc-100";
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl bg-zinc-900/95 border ${borderClass} shadow-2xl text-xs font-medium flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeQrModal();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      createLocalIdentity();
+      renderConfig();
+      fetchPublicIP();
+    });
+  </script>
+</body>
+</html>
