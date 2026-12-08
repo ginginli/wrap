@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WARP Генератор (Варп генератор) — Бесплатные конфиги AmneziaWG и WireGuard</title>
   <meta name="description" content="Бесплатный онлайн варп генератор (WARP Генератор) для мгновенного создания конфигов AmneziaWG, WireGuard, Clash и Sing-box. Удобный генератор конфигов варп с параметрами обхода DPI и оптимальными Endpoint для РФ." />
-  <meta name="keywords" content="варп генератор, WARP генератор, генератор конфигов варп, генератор конфигов warp, amneziawg конфиг, wireguard warp, warp generator" />
+  <meta name="keywords" content="варп генератор, WARP генератор, генератор конфигов варп, генератор конфигов warp, amneziawg конфиг, wireguard warp, warp generator, clash vpn, мой ip, проверить ip" />
   <meta name="theme-color" content="#09090b" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306b6d4'/%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z' fill='%2309090b'/%3E%3C/svg%3E" />
 
@@ -250,6 +250,8 @@
         <li><a href="#generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Генератор</a></li>
         <li><a href="#what-is" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Что такое WARP</a></li>
         <li><a href="#setup-guide" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Инструкция</a></li>
+        <li><a href="#my-ip" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Мой IP</a></li>
+        <li><a href="#clash" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Clash VPN</a></li>
         <li><a href="#why-warp" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Зачем нужен</a></li>
         <li><a href="#faq" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">FAQ</a></li>
       </ul>
@@ -570,6 +572,94 @@
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
             Импортируйте скачанный <code class="text-cyan-300">.conf</code> файл или отсканируйте QR-код и нажмите «Подключить».
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Мой IP (SEO: my ip) -->
+    <section id="my-ip" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Мой IP: как узнать свой IP и проверить WARP</h2>
+        <p class="text-sm text-zinc-400">Показываем текущий IP-адрес, страну и статус Cloudflare WARP — без установки программ.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3.5">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Ваш IP-адрес</div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                <span id="my-ip-value" class="font-mono text-base sm:text-lg font-semibold text-white">Определение...</span>
+                <span id="my-ip-country" class="text-xs text-zinc-400"></span>
+                <span id="my-ip-warp" class="hidden font-bold text-[10px] px-1.5 py-0.5 rounded-md border"></span>
+              </div>
+            </div>
+            <button type="button" onclick="fetchPublicIP()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              Проверить IP
+            </button>
+          </div>
+
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Запрос «мой ip» (my ip) — самый быстрый способ понять, работает ли VPN. Если после подключения WARP адрес сменился на диапазон Cloudflare, а рядом появился статус <span class="text-zinc-200 font-medium">WARP: вкл</span>, значит трафик идёт через WARP.
+          </p>
+
+          <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>IP-адрес видят все сайты, которые вы открываете, — его и показывает проверка.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Страна определяется по базе GeoIP и может немного отличаться от фактической.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Для ручной проверки откройте <code class="text-cyan-300">cloudflare.com/cdn-cgi/trace</code> и найдите строку <code class="text-cyan-300">warp=on</code>.</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">Что показывает проверка</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Текущий IPv4-адрес</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Страну регистрации адреса</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Статус WARP (вкл / выкл)</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Смену IP после импорта конфига</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clash VPN (SEO: clash vpn) -->
+    <section id="clash" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Clash VPN: конфиг WARP для Clash и Mihomo</h2>
+        <p class="text-sm text-zinc-400">Готовый YAML с секциями proxies, proxy-groups и rules — подходит для Mihomo, Clash Verge и Clash for Windows.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Clash VPN — это клиент с правилами маршрутизации: часть трафика идёт напрямую, часть — через прокси. Наш генератор собирает для WARP полный профиль: WireGuard-прокси, группу <code class="text-cyan-300">PROXY</code> и правило <code class="text-cyan-300">MATCH</code>, поэтому файл импортируется без ручной правки.
+          </p>
+
+          <ol class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">1.</span><span>Выберите вкладку <span class="text-zinc-200 font-medium">Clash / Mihomo</span> и нажмите «Сгенерировать конфиг».</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">2.</span><span>Скачайте <code class="text-cyan-300">warp-clash.yaml</code> и импортируйте его в «Профили» клиента.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">3.</span><span>Активируйте профиль и включите режим «Правила» (rule).</span></li>
+          </ol>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="openClashGenerator()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              Открыть генератор Clash
+            </button>
+          </div>
+
+          <p class="text-[11px] text-amber-400/90 leading-relaxed">
+            В старых сборках Clash for Windows поле <code>reserved</code> не поддерживается — используйте Mihomo или Clash Verge. Если ядро не понимает YAML, проверьте, что версия поддерживает WireGuard-прокси.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">Что внутри YAML</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">proxies</code> — WARP как WireGuard-прокси</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">proxy-groups</code> — переключатель PROXY / DIRECT</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">rules</code> — маршрут по умолчанию через WARP</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">dns</code> — Cloudflare DNS и защита от утечек</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1274,6 +1364,17 @@ rules:
       renderConfig();
     }
 
+    function openClashGenerator() {
+      selectProtocol("clash");
+      const target = document.getElementById("generator");
+      if (!target) return;
+      const root = document.documentElement;
+      const prevBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView({ block: "start" });
+      root.style.scrollBehavior = prevBehavior;
+    }
+
     function handleEndpointChange() {
       const val = document.getElementById("endpoint-select").value;
       const customWrap = document.getElementById("custom-endpoint-wrapper");
@@ -1465,6 +1566,7 @@ rules:
     // =========================================================================
     async function fetchWarpState() {
       const el = document.getElementById("warp-state");
+      const sectionEl = document.getElementById("my-ip-warp");
       el.classList.add("hidden");
 
       try {
@@ -1490,6 +1592,13 @@ rules:
         el.className = enabled
           ? "px-1.5 py-0.5 rounded-md text-[10px] font-bold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
           : "px-1.5 py-0.5 rounded-md text-[10px] font-bold border bg-zinc-800 text-zinc-400 border-zinc-700";
+
+        if (sectionEl) {
+          sectionEl.textContent = enabled ? "WARP: вкл" : "WARP: выкл";
+          sectionEl.className = enabled
+            ? "font-bold text-[10px] px-1.5 py-0.5 rounded-md border bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+            : "font-bold text-[10px] px-1.5 py-0.5 rounded-md border bg-zinc-800 text-zinc-400 border-zinc-700";
+        }
       } catch (e) {
         // Проверка WARP необязательна: молча скрываем бейдж
       }
@@ -1500,9 +1609,13 @@ rules:
       const countryEl = document.getElementById("ip-country");
       const icon = document.getElementById("refresh-ip-icon");
       const dot = document.getElementById("ip-status-dot");
+      const myIpEl = document.getElementById("my-ip-value");
+      const myCountryEl = document.getElementById("my-ip-country");
 
       ipEl.textContent = "Определение...";
       countryEl.textContent = "";
+      if (myIpEl) myIpEl.textContent = "Определение...";
+      if (myCountryEl) myCountryEl.textContent = "";
       icon.classList.add("animate-spin");
       fetchWarpState();
 
@@ -1518,6 +1631,8 @@ rules:
         ipEl.textContent = data.ip;
         countryEl.textContent = data.country ? `(${data.country})` : "";
         dot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+        if (myIpEl) myIpEl.textContent = data.ip;
+        if (myCountryEl) myCountryEl.textContent = data.country ? `(${data.country})` : "";
       } catch (e) {
         try {
           const res2 = await fetch("https://api.ipify.org?format=json");
@@ -1526,10 +1641,14 @@ rules:
           ipEl.textContent = data2.ip;
           countryEl.textContent = "";
           dot.className = "relative inline-flex rounded-full h-2 w-2 bg-cyan-500";
+          if (myIpEl) myIpEl.textContent = data2.ip;
+          if (myCountryEl) myCountryEl.textContent = "";
         } catch (e2) {
           ipEl.textContent = "Недоступно";
           countryEl.textContent = "";
           dot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-500";
+          if (myIpEl) myIpEl.textContent = "Недоступно";
+          if (myCountryEl) myCountryEl.textContent = "";
         }
       } finally {
         icon.classList.remove("animate-spin");
