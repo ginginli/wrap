@@ -28,6 +28,8 @@
       if (ad.type === "container") {
         var box = document.createElement("div");
         box.id = ad.id;
+        // Резервируем высоту заранее, чтобы вставка блока не вызывала сдвиг макета (CLS)
+        box.style.minHeight = "280px";
         fragment.appendChild(box);
         return;
       }

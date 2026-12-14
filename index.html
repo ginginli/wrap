@@ -17,8 +17,8 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WarpGen — WARP Генератор (варп генератор): конфиги AmneziaWG и WireGuard</title>
-  <meta name="description" content="Бесплатный онлайн варп генератор (WARP Генератор) для мгновенного создания конфигов AmneziaWG, WireGuard, Clash и Sing-box. Удобный генератор конфигов варп с параметрами обхода DPI и оптимальными Endpoint для РФ." />
+  <title>WarpGen — WARP генератор конфигов AmneziaWG</title>
+  <meta name="description" content="Бесплатный онлайн WARP генератор: конфиги AmneziaWG, WireGuard, Clash и Sing-box за один клик, с обходом DPI и рабочими Endpoint." />
   <meta name="keywords" content="варп генератор, WARP генератор, генератор конфигов варп, генератор конфигов warp, amneziawg конфиг, wireguard warp, warp generator, clash vpn, мой ip, проверить ip" />
   <meta name="theme-color" content="#09090b" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306b6d4'/%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z' fill='%2309090b'/%3E%3C/svg%3E" />
@@ -29,9 +29,13 @@
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:title" content="WarpGen — WARP Генератор: конфиги AmneziaWG, WireGuard, Clash и Sing-box" />
   <meta property="og:description" content="Онлайн генератор конфигов WARP: ключи Cloudflare, обход DPI для AmneziaWG, готовые профили для Clash / Mihomo и Sing-box." />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="WarpGen — конфиги AmneziaWG, WireGuard, Clash, Sing-box" />
   <meta name="twitter:description" content="Бесплатно, без регистрации и логов. Сгенерируйте конфиг WARP за один клик." />
+  <meta property="og:image" content="https://warpgenerator.vercel.app/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://warpgenerator.vercel.app/assets/og.png" />
   <link rel="canonical" href="https://warpgenerator.vercel.app/" />
   <meta property="og:url" content="https://warpgenerator.vercel.app/" />
   <link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/" />
@@ -45,21 +49,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind CSS (собран статически из tailwind.config.js) -->
+  <link rel="stylesheet" href="/assets/tailwind.css" />
 
   <!-- QRCode.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -98,47 +89,66 @@
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "inLanguage": "ru",
+    "url": "https://warpgenerator.vercel.app/",
     "description": "Бесплатный онлайн генератор конфигов Cloudflare WARP для AmneziaWG, WireGuard, Clash / Mihomo и Sing-box.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
   }
   </script>
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Зачем нужен онлайн варп генератор, если есть официальное приложение?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Официальное приложение Cloudflare WARP использует стандартный WireGuard и фиксированный домен, которые часто блокируются DPI. Генератор выдаёт чистые ключи и настраивает их под AmneziaWG с обфускацией и альтернативным Endpoint IP." }
-      },
-      {
-        "@type": "Question",
-        "name": "Какие параметры AmneziaWG лучше использовать в РФ?",
-        "acceptedAnswer": { "@type": "Answer", "text": "По умолчанию подставляются рабочие значения мусорных пакетов (Jc, Jmin, Jmax) и заголовков рукопожатия (H1–H4). Если провайдер ограничивает подключение, нажмите «Случайные параметры» и попробуйте сменить порт Endpoint." }
-      },
-      {
-        "@type": "Question",
-        "name": "Конфиг не подключается или нет интернета — что делать?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Выберите другой сервер в списке Endpoint (например, порт 1701 или 4500) и заново скачайте конфиг. Также проверьте, что в клиенте указан MTU 1280." }
-      },
-      {
-        "@type": "Question",
-        "name": "Безопасен ли этот генератор конфигов варп?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Генератор создаёт ключи без сохранения логов и привязки к личности. Сайт не пропускает трафик через себя: после импорта устройство подключается напрямую к сети Cloudflare." }
-      },
-      {
-        "@type": "Question",
-        "name": "Как проверить, что WARP действительно работает?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Нажмите «Обновить» в виджете «Ваш IP»: появится статус «WARP: вкл», а IP сменится на адрес Cloudflare. Для ручной проверки откройте cloudflare.com/cdn-cgi/trace и найдите строку warp=on." }
-      },
-      {
-        "@type": "Question",
-        "name": "Можно ли импортировать конфиг в Clash / Mihomo или Sing-box?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Да. Для Clash / Mihomo генератор выдаёт полный YAML с proxies, proxy-groups и rules. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP." }
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Зачем нужен онлайн варп генератор, если есть официальное приложение?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Официальное приложение Cloudflare WARP использует стандартный протокол WireGuard и фиксированный домен подключения, которые часто блокируются системами фильтрации трафика (DPI) на стороне провайдеров. Наш онлайн варп генератор позволяет получить чистые ключи и сразу настроить их под AmneziaWG с обфускацией и альтернативным Endpoint IP."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие параметры AmneziaWG лучше использовать в РФ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "По умолчанию генератор конфигов варп подставляет рабочие значения мусорных пакетов (Jc, Jmin, Jmax) и заголовков рукопожатия (H1–H4), которые маскируют трафик под обычный UDP. Если ваш провайдер ограничивает подключение, откройте «Расширенные настройки» и нажмите «Случайные параметры», а также попробуйте сменить порт Endpoint (например, на 1701 или 4500)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Конфиг не подключается или нет интернета — что делать?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Попробуйте выбрать другой сервер в списке «Сервер подключения / Endpoint» (например, переключиться с порта 2408 на 1701 или 4500) и заново скачать конфиг. Также проверьте, что в клиенте AmneziaWG указан правильный MTU (обычно 1280)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Безопасен ли этот генератор конфигов варп?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Этот генератор конфигов варп создаёт ключи без сохранения логов и привязки к вашей личности. Сайт не пропускает через себя ваш трафик — после импорта файла ваше устройство подключается напрямую к глобальной сети Cloudflare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как проверить, что WARP действительно работает?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нажмите «Обновить» в виджете «Ваш IP» в шапке сайта: рядом появится статус «WARP: вкл», а IP сменится на адрес Cloudflare. Если статус «выкл» — клиент не подключён или выбран нерабочий Endpoint. Для ручной проверки откройте cloudflare.com/cdn-cgi/trace и найдите строку warp=on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли импортировать конфиг в Clash / Mihomo или Sing-box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. На вкладке Clash / Mihomo генератор выдаёт полный YAML с секциями proxies, proxy-groups и rules — его можно сохранить как отдельный профиль. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP; правила маршрутизации можно заменить под свою схему."
+      }
+    }
+  ]
+}
   </script>
   <script type="application/ld+json">
   {
@@ -169,7 +179,7 @@
       <div class="flex items-center justify-between">
         <p id="qr-modal-title" class="text-base font-semibold text-white">QR-код для импорта</p>
         <button type="button" onclick="closeQrModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Закрыть">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg aria-hidden="true" focusable="false" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -196,7 +206,7 @@
       <!-- Логотип -->
       <a href="#" class="flex items-center gap-2.5 group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-          <svg class="w-5 h-5 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+          <svg aria-hidden="true" focusable="false" class="w-5 h-5 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
         </div>
@@ -221,7 +231,7 @@
           <span id="warp-state" class="hidden px-1.5 py-0.5 rounded-md text-[10px] font-bold border"></span>
         </div>
         <button id="refresh-ip-btn" type="button" onclick="fetchPublicIP()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition-all active:scale-95">
-          <svg id="refresh-ip-icon" class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg aria-hidden="true" focusable="false" id="refresh-ip-icon" class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span>Обновить</span>
@@ -259,7 +269,7 @@
         <li><a href="#wiresock" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">WireSock</a></li>
         <li><a href="#why-warp" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Зачем нужен</a></li>
         <li><a href="#faq" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">FAQ</a></li>
-        <li><a href="/en" hreflang="en" lang="en" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition-colors">English version</a></li>
+        <li><a href="/en" hreflang="en" lang="en" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition-colors">English</a></li>
       </ul>
     </nav>
 
@@ -274,8 +284,8 @@
           <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
             Формат конфигурации
           </label>
-          <div class="grid grid-cols-2 gap-2.5" id="protocol-tabs">
-            <button type="button" data-protocol="amneziawg" onclick="selectProtocol('amneziawg')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-cyan-500 bg-cyan-500/10 text-white">
+          <div class="grid grid-cols-2 gap-2.5" id="protocol-tabs" role="tablist" aria-label="Формат конфигурации">
+            <button type="button" role="tab" aria-selected="true" data-protocol="amneziawg" onclick="selectProtocol('amneziawg')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-cyan-500 bg-cyan-500/10 text-white">
               <div class="flex items-center justify-between w-full gap-1">
                 <span class="font-semibold text-sm">AmneziaWG</span>
                 <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Рекомендуется</span>
@@ -283,17 +293,17 @@
               <span class="text-[11px] text-zinc-400 mt-1">Обход DPI (.conf)</span>
             </button>
 
-            <button type="button" data-protocol="wireguard" onclick="selectProtocol('wireguard')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+            <button type="button" role="tab" aria-selected="false" data-protocol="wireguard" onclick="selectProtocol('wireguard')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
               <span class="font-semibold text-sm">WireGuard</span>
               <span class="text-[11px] text-zinc-400 mt-1">Стандартный (.conf)</span>
             </button>
 
-            <button type="button" data-protocol="clash" onclick="selectProtocol('clash')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+            <button type="button" role="tab" aria-selected="false" data-protocol="clash" onclick="selectProtocol('clash')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
               <span class="font-semibold text-sm">Clash / Mihomo</span>
               <span class="text-[11px] text-zinc-400 mt-1">Фрагмент YAML</span>
             </button>
 
-            <button type="button" data-protocol="singbox" onclick="selectProtocol('singbox')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+            <button type="button" role="tab" aria-selected="false" data-protocol="singbox" onclick="selectProtocol('singbox')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
               <span class="font-semibold text-sm">Sing-box</span>
               <span class="text-[11px] text-zinc-400 mt-1">JSON Outbound</span>
             </button>
@@ -335,7 +345,7 @@
         <div class="border-t border-zinc-800 pt-3">
           <button type="button" onclick="toggleAdvanced()" class="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-200 py-1.5 transition-colors">
             <span>Расширенные настройки</span>
-            <svg id="advanced-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" id="advanced-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -435,11 +445,11 @@
 
         <!-- 4. Главная кнопка генерации -->
         <button id="generate-btn" type="button" onclick="generateConfig()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] glow-emerald">
-          <svg id="gen-spinner" class="hidden animate-spin w-4 h-4 text-zinc-950" fill="none" viewBox="0 0 24 24">
+          <svg aria-hidden="true" focusable="false" id="gen-spinner" class="hidden animate-spin w-4 h-4 text-zinc-950" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
-          <svg id="gen-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+          <svg aria-hidden="true" focusable="false" id="gen-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
           <span id="gen-btn-text">Сгенерировать конфиг</span>
@@ -465,21 +475,21 @@
           <!-- Кнопки экспорта -->
           <div class="flex flex-wrap items-center gap-2">
             <button id="copy-btn" type="button" onclick="copyConfig()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all active:scale-95">
-              <svg id="copy-icon" class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg aria-hidden="true" focusable="false" id="copy-icon" class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
               <span id="copy-text">Копировать</span>
             </button>
 
             <button type="button" onclick="downloadConfig()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg aria-hidden="true" focusable="false" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
               <span>Скачать файл</span>
             </button>
 
             <button type="button" onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all active:scale-95">
-              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg aria-hidden="true" focusable="false" class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
               </svg>
               <span>QR-код</span>
@@ -506,8 +516,8 @@
         <!-- Пошаговая инструкция по импорту (показывается после генерации) -->
         <div id="import-guide" class="hidden border-t border-zinc-800 bg-zinc-900/60 px-4 sm:px-5 py-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h2 class="text-sm font-semibold text-white flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <p class="text-sm font-semibold text-white flex items-center gap-2">
+              <svg aria-hidden="true" focusable="false" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span id="import-guide-title">Импорт конфига</span>
@@ -860,7 +870,7 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
           <button type="button" id="faq-btn-0" aria-expanded="false" aria-controls="faq-ans-0" onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
             <span class="font-medium text-sm sm:text-base text-white">Зачем нужен онлайн варп генератор, если есть официальное приложение?</span>
-            <svg id="faq-icon-0" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" id="faq-icon-0" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -873,7 +883,7 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
           <button type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-ans-1" onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
             <span class="font-medium text-sm sm:text-base text-white">Какие параметры AmneziaWG лучше использовать в РФ?</span>
-            <svg id="faq-icon-1" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" id="faq-icon-1" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -886,7 +896,7 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
           <button type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-ans-2" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
             <span class="font-medium text-sm sm:text-base text-white">Конфиг не подключается или нет интернета — что делать?</span>
-            <svg id="faq-icon-2" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" id="faq-icon-2" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -899,7 +909,7 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
           <button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-ans-3" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
             <span class="font-medium text-sm sm:text-base text-white">Безопасен ли этот генератор конфигов варп?</span>
-            <svg id="faq-icon-3" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" id="faq-icon-3" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -912,7 +922,7 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
           <button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-ans-4" onclick="toggleFaq(4)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
             <span class="font-medium text-sm sm:text-base text-white">Как проверить, что WARP действительно работает?</span>
-            <svg id="faq-icon-4" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" id="faq-icon-4" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -925,7 +935,7 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
           <button type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-ans-5" onclick="toggleFaq(5)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
             <span class="font-medium text-sm sm:text-base text-white">Можно ли импортировать конфиг в Clash / Mihomo или Sing-box?</span>
-            <svg id="faq-icon-5" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" focusable="false" id="faq-icon-5" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -944,9 +954,9 @@
           <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">Рекомендация</span>
           <span class="text-zinc-400 normal-case font-medium">Оплата картами РФ и через СБП</span>
         </div>
-        <h2 class="text-base sm:text-lg font-bold text-white">
+        <p class="text-base sm:text-lg font-bold text-white">
           Нужна стабильная скорость для YouTube 4K, Discord и ChatGPT?
-        </h2>
+        </p>
         <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
           Бесплатные серверы WARP могут терять скорость вечером. Поднимите личный выделенный VPS в Европе (Нидерланды / Германия) с протоколом VLESS Reality и минимальным пингом — настройка за 2 минуты.
         </p>
@@ -964,7 +974,7 @@
         Утилита для генерации конфигураций WireGuard и AmneziaWG. Подходит для сетевого тестирования и снижения пинга в играх.
       </p>
       <a href="#telegram-channel" onclick="showToast('Ссылка на Telegram-канал — замените на ваш @username.'); return false;" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-cyan-400 font-medium transition-colors shrink-0">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
           <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
         </svg>
         <span>Telegram-канал со свежими Endpoint IP</span>
@@ -1500,6 +1510,7 @@ rules:
     function updateProtocolTabs(protocol) {
       document.querySelectorAll(".protocol-tab").forEach(tab => {
         const active = tab.dataset.protocol === protocol;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
         if (active) {
           tab.classList.remove("border-zinc-800", "bg-zinc-950/70", "text-zinc-300");
           tab.classList.add("border-cyan-500", "bg-cyan-500/10", "text-white");
