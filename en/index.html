@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MCGLHBH4');
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarpGen — WARP Generator: Free AmneziaWG, WireGuard, Clash &amp; Sing-box Configs</title>
+  <meta name="description" content="Free online WARP generator: instantly create AmneziaWG, WireGuard, Clash / Mihomo and Sing-box configs with clean Cloudflare keys, DPI obfuscation parameters and working endpoint IPs. No sign-up, no logs." />
+  <meta name="keywords" content="warp generator, cloudflare warp config, amneziawg config, wireguard warp, clash warp config, sing-box warp, warp config generator, free warp keys, check my ip" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306b6d4'/%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z' fill='%2309090b'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WarpGen" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="WarpGen — WARP Generator: Free AmneziaWG, WireGuard, Clash and Sing-box configs" />
+  <meta property="og:description" content="Online WARP config generator: Cloudflare keys, DPI obfuscation for AmneziaWG, ready profiles for Clash / Mihomo and Sing-box." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="WarpGen — AmneziaWG, WireGuard, Clash, Sing-box configs" />
+  <meta name="twitter:description" content="Free, no sign-up, no logs. Generate a WARP config in one click." />
+  <link rel="canonical" href="https://warpgenerator.vercel.app/en" />
+  <meta property="og:url" content="https://warpgenerator.vercel.app/en" />
+  <link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/" />
+  <link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en" />
+  <link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/" />
+  <meta name="google-site-verification" content="QHP6jTDozVTtPWbhfuoPLwK477o1vvqh9WV5f8jNLxE" />
+  <meta name="yandex-verification" content="9a4c450a7b5c3f76" />
+
+  <!-- Fonts: Inter and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #e4e4e7;
+    }
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #18181b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525b;
+    }
+    .glow-emerald {
+      box-shadow: 0 0 28px -6px rgba(16, 185, 129, 0.35);
+    }
+  </style>
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "WarpGen",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "description": "Free online Cloudflare WARP config generator for AmneziaWG, WireGuard, Clash / Mihomo and Sing-box.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why use an online WARP generator when the official app exists?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The official Cloudflare WARP app uses plain WireGuard and a fixed domain, which DPI systems block often. The generator issues clean keys and adapts them to AmneziaWG with obfuscation and an alternative endpoint IP." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which AmneziaWG parameters should I use behind strict DPI?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Working defaults are pre-filled for junk packets (Jc, Jmin, Jmax) and handshake headers (H1–H4). If your provider throttles the tunnel, click «Random parameters» and try another endpoint port." }
+      },
+      {
+        "@type": "Question",
+        "name": "The config does not connect or there is no internet — what should I do?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pick another server in the Endpoint list (for example port 1701 or 4500) and download the config again. Also make sure the client uses MTU 1280." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this WARP config generator safe to use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Keys are created without logs and without linking them to a person. The site never proxies your traffic: once the profile is imported, your device connects straight to the Cloudflare network." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I verify that WARP is actually working?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Click «Refresh» in the «Your IP» widget: the status «WARP: on» appears and the IP switches to a Cloudflare address. To check manually, open cloudflare.com/cdn-cgi/trace and look for the warp=on line." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can the config be imported into Clash / Mihomo or Sing-box?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. For Clash / Mihomo the generator returns complete YAML with proxies, proxy-groups and rules. For Sing-box you get full JSON with a tun inbound and a default route through WARP." }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to get a WARP config in 3 steps",
+    "inLanguage": "en",
+    "totalTime": "PT3M",
+    "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Create the config", "text": "Click «Generate config» and choose the AmneziaWG, WireGuard, Clash or Sing-box format." },
+      { "@type": "HowToStep", "position": 2, "name": "Install a client", "text": "Download a compatible client for Windows, macOS, Android or iOS." },
+      { "@type": "HowToStep", "position": 3, "name": "Import and connect", "text": "Import the .conf file or scan the QR code, then tap «Connect»." }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCGLHBH4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Toast notifications container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- QR code modal -->
+  <div id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeQrModalOnBackdrop(event)">
+    <div class="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl space-y-5 relative">
+      <div class="flex items-center justify-between">
+        <p id="qr-modal-title" class="text-base font-semibold text-white">QR code for import</p>
+        <button type="button" onclick="closeQrModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center justify-center">
+        <div id="qr-canvas-box" class="bg-white p-3.5 rounded-2xl shadow-lg flex items-center justify-center min-w-[210px] min-h-[210px]"></div>
+        <p id="qr-error-msg" class="hidden text-xs text-amber-400 text-center mt-3 font-medium"></p>
+      </div>
+
+      <p class="text-xs text-zinc-400 text-center leading-relaxed">
+        Open the <span class="text-zinc-200 font-medium">AmneziaWG</span> or <span class="text-zinc-200 font-medium">WireGuard</span> app on your phone, tap «+» and choose «Create from QR code».
+      </p>
+
+      <button type="button" onclick="closeQrModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-white transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Site header and "Your IP" widget -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+            Warp<span class="text-cyan-400">Gen</span>
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-0.5">WARP Generator • AmneziaWG</span>
+        </div>
+      </a>
+
+      <!-- Compact "Your IP" widget -->
+      <div class="flex items-center gap-2.5 sm:gap-3 rounded-xl border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="ip-status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-zinc-400 hidden sm:inline">Your IP:</span>
+          <span id="ip-address" class="font-mono font-semibold text-white">Detecting...</span>
+          <span id="ip-country" class="text-cyan-400 font-medium hidden md:inline"></span>
+          <span id="warp-state" class="hidden px-1.5 py-0.5 rounded-md text-[10px] font-bold border"></span>
+        </div>
+        <button id="refresh-ip-btn" type="button" onclick="fetchPublicIP()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition-all active:scale-95">
+          <svg id="refresh-ip-icon" class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-10 space-y-8 sm:space-y-10">
+
+    <!-- Hero heading -->
+    <section id="generator" class="scroll-mt-20 space-y-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        <span>Free • No sign-up, no personal data</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+        WarpGen <span class="text-zinc-500 font-normal">—</span> WARP Generator
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-3xl">
+        Free online WARP generator that instantly builds ready profiles for <span class="text-zinc-200">AmneziaWG</span> (with DPI obfuscation), <span class="text-zinc-200">WireGuard</span>, <span class="text-zinc-200">Clash / Mihomo</span> and <span class="text-zinc-200">Sing-box</span> with working endpoint IPs.
+      </p>
+    </section>
+
+    <!-- In-page section navigation -->
+    <nav aria-label="Page navigation">
+      <ul class="flex flex-wrap gap-2 text-xs">
+        <li><a href="#generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Generator</a></li>
+        <li><a href="#what-is" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">What is WARP</a></li>
+        <li><a href="#setup-guide" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Setup guide</a></li>
+        <li><a href="#parametry" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Parameters</a></li>
+        <li><a href="#my-ip" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">My IP</a></li>
+        <li><a href="#clash" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Clash VPN</a></li>
+        <li><a href="#wiresock" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">WireSock</a></li>
+        <li><a href="#why-warp" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Why WARP</a></li>
+        <li><a href="#faq" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">FAQ</a></li>
+        <li><a href="/" hreflang="ru" lang="ru" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition-colors">Русская версия</a></li>
+      </ul>
+    </nav>
+
+    <!-- Two-column generator panel -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+      <!-- Left column: settings -->
+      <div class="lg:col-span-5 min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-4 sm:p-6 space-y-4 sm:space-y-6 shadow-xl">
+
+        <!-- 1. Format / client selection -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Configuration format
+          </label>
+          <div class="grid grid-cols-2 gap-2.5" id="protocol-tabs">
+            <button type="button" data-protocol="amneziawg" onclick="selectProtocol('amneziawg')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-cyan-500 bg-cyan-500/10 text-white">
+              <div class="flex items-center justify-between w-full gap-1">
+                <span class="font-semibold text-sm">AmneziaWG</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Recommended</span>
+              </div>
+              <span class="text-[11px] text-zinc-400 mt-1">DPI bypass (.conf)</span>
+            </button>
+
+            <button type="button" data-protocol="wireguard" onclick="selectProtocol('wireguard')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+              <span class="font-semibold text-sm">WireGuard</span>
+              <span class="text-[11px] text-zinc-400 mt-1">Standard (.conf)</span>
+            </button>
+
+            <button type="button" data-protocol="clash" onclick="selectProtocol('clash')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+              <span class="font-semibold text-sm">Clash / Mihomo</span>
+              <span class="text-[11px] text-zinc-400 mt-1">YAML snippet</span>
+            </button>
+
+            <button type="button" data-protocol="singbox" onclick="selectProtocol('singbox')" class="protocol-tab flex flex-col items-start p-2.5 sm:p-3 rounded-xl border text-left transition-all border-zinc-800 bg-zinc-950/70 text-zinc-300 hover:border-zinc-700">
+              <span class="font-semibold text-sm">Sing-box</span>
+              <span class="text-[11px] text-zinc-400 mt-1">JSON outbound</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Endpoint IP selection -->
+        <div class="space-y-2">
+          <label for="endpoint-select" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Connection server / Endpoint
+          </label>
+          <select id="endpoint-select" onchange="handleEndpointChange()" class="w-full min-w-0 rounded-xl bg-zinc-950 border border-zinc-700/80 px-3.5 py-2.5 text-sm font-mono text-zinc-100 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+            <option value="auto">Auto — random working IP</option>
+            <option value="162.159.192.1:2408" selected>162.159.192.1:2408 (Recommended #1)</option>
+            <option value="162.159.193.1:2408">162.159.193.1:2408 (Fallback #2)</option>
+            <option value="162.159.192.10:1701">162.159.192.10:1701 (Port 1701)</option>
+            <option value="188.114.96.1:2408">188.114.96.1:2408 (Port 2408)</option>
+            <option value="188.114.97.5:4500">188.114.97.5:4500 (Port 4500)</option>
+            <option value="188.114.98.1:854">188.114.98.1:854 (Port 854)</option>
+            <option value="engage.cloudflareclient.com:2408">engage.cloudflareclient.com:2408 (Standard)</option>
+            <option value="custom">Custom IP:Port...</option>
+          </select>
+
+          <div id="custom-endpoint-wrapper" class="hidden pt-1">
+            <input type="text" id="custom-endpoint-input" placeholder="For example: 162.159.192.5:2408" value="162.159.192.5:2408" oninput="renderConfig()" class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-sm font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <!-- Update the date whenever the endpoint list is reviewed -->
+          <p class="text-[11px] text-zinc-500 flex items-center gap-1.5 pt-0.5">
+            <span class="relative flex h-1.5 w-1.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+            </span>
+            <span>Current servers and ports — list verified 14 Dec 2026</span>
+          </p>
+        </div>
+
+        <!-- 3. Collapsible advanced settings -->
+        <div class="border-t border-zinc-800 pt-3">
+          <button type="button" onclick="toggleAdvanced()" class="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-zinc-200 py-1.5 transition-colors">
+            <span>Advanced settings</span>
+            <svg id="advanced-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="advanced-panel" class="hidden space-y-4 pt-3">
+            <!-- Backend Proxy API URL -->
+            <div>
+              <label for="adv-proxy-url" class="block text-[11px] font-medium text-zinc-400 mb-1">
+                Backend API proxy URL (default /api/warp)
+              </label>
+              <input id="adv-proxy-url" type="text" value="/api/warp" placeholder="/api/warp" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white placeholder-zinc-600 focus:border-cyan-500 focus:outline-none" />
+              <p class="text-[11px] text-zinc-500 mt-1">
+                By default the Vercel function <code class="text-zinc-300">/api/warp</code> is used. If the API is unavailable you will see an error — no fake keys are ever shown.
+              </p>
+            </div>
+
+            <!-- Ключ WARP+ -->
+            <div>
+              <label for="adv-license" class="block text-[11px] font-medium text-zinc-400 mb-1">
+                WARP+ key (optional)
+              </label>
+              <input id="adv-license" type="text" placeholder="xxxxxxxx-xxxxxxxx-xxxxxxxx" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white placeholder-zinc-600 focus:border-cyan-500 focus:outline-none" />
+            </div>
+
+            <!-- DNS and MTU -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="adv-dns" class="block text-[11px] font-medium text-zinc-400 mb-1">DNS</label>
+                <input id="adv-dns" type="text" value="1.1.1.1, 1.0.0.1" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white focus:border-cyan-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="adv-mtu" class="block text-[11px] font-medium text-zinc-400 mb-1">MTU</label>
+                <input id="adv-mtu" type="number" value="1280" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-950 border border-zinc-700/80 px-3 py-2 text-xs font-mono text-white focus:border-cyan-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- AmneziaWG obfuscation parameters -->
+            <div class="p-3.5 rounded-xl bg-zinc-950/90 border border-zinc-800 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">AmneziaWG parameters</span>
+                <button type="button" onclick="randomizeAwgParams()" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-medium text-zinc-200 transition-colors active:scale-95">
+                  Random parameters
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="applyAwgPreset('balanced')" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-cyan-500/60 text-[11px] font-medium text-zinc-300 transition-colors active:scale-95">
+                  Balanced
+                </button>
+                <button type="button" onclick="applyAwgPreset('strict')" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-cyan-500/60 text-[11px] font-medium text-zinc-300 transition-colors active:scale-95">
+                  Strict DPI
+                </button>
+                <button type="button" onclick="applyAwgPreset('compat')" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-cyan-500/60 text-[11px] font-medium text-zinc-300 transition-colors active:scale-95">
+                  Compatibility
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">Jc</label>
+                  <input id="awg-jc" type="number" value="5" min="0" max="10" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">Jmin</label>
+                  <input id="awg-jmin" type="number" value="64" min="64" max="1024" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">Jmax</label>
+                  <input id="awg-jmax" type="number" value="512" min="64" max="1024" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">S1</label>
+                  <input id="awg-s1" type="number" value="40" min="0" max="64" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">S2</label>
+                  <input id="awg-s2" type="number" value="40" min="0" max="64" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H1</label>
+                  <input id="awg-h1" type="number" value="123456789" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H2</label>
+                  <input id="awg-h2" type="number" value="145678923" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H3</label>
+                  <input id="awg-h3" type="number" value="167890234" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H4</label>
+                  <input id="awg-h4" type="number" value="189012345" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Main generate button -->
+        <button id="generate-btn" type="button" onclick="generateConfig()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] glow-emerald">
+          <svg id="gen-spinner" class="hidden animate-spin w-4 h-4 text-zinc-950" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <svg id="gen-icon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span id="gen-btn-text">Generate config</span>
+        </button>
+      </div>
+
+      <!-- Right column: preview and export -->
+      <div class="lg:col-span-7 min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900/75 flex flex-col overflow-hidden shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-zinc-800">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="output-filename" class="font-mono text-xs font-semibold text-zinc-200 bg-zinc-800 px-2.5 py-1 rounded-md border border-zinc-700/70">
+              warp-amneziawg.conf
+            </span>
+            <span id="mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-800/60 text-zinc-400 border border-zinc-700/60">
+              <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+              <span>Not generated yet</span>
+            </span>
+            <span id="warp-plus-badge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              WARP+
+            </span>
+          </div>
+
+          <!-- Export buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copy-btn" type="button" onclick="copyConfig()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all active:scale-95">
+              <svg id="copy-icon" class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-text">Copy</span>
+            </button>
+
+            <button type="button" onclick="downloadConfig()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download file</span>
+            </button>
+
+            <button type="button" onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 transition-all active:scale-95">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+              </svg>
+              <span>QR code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Code preview field -->
+        <div class="relative flex-1 bg-[#0c0c0f] p-4 sm:p-5 overflow-x-auto min-h-[280px] sm:min-h-[360px]">
+          <div id="preview-error" class="hidden mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200 space-y-2.5">
+            <p id="preview-error-text" class="leading-relaxed"></p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="generateConfig()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 font-medium text-rose-100 transition-colors">
+                Try again
+              </button>
+              <button type="button" onclick="document.getElementById('endpoint-select').focus()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 font-medium text-zinc-200 transition-colors">
+                Change Endpoint
+              </button>
+            </div>
+          </div>
+          <pre id="config-output" class="font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-200 whitespace-pre select-all"></pre>
+        </div>
+
+        <!-- Import steps (shown after generation) -->
+        <div id="import-guide" class="hidden border-t border-zinc-800 bg-zinc-900/60 px-4 sm:px-5 py-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="import-guide-title">Import guide</span>
+            </h2>
+            <span id="import-guide-badge" class="font-mono text-[10px] uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2 py-0.5 rounded-md"></span>
+          </div>
+          <ol id="import-guide-steps" class="space-y-1.5 text-xs sm:text-[13px] text-zinc-400 leading-relaxed"></ol>
+          <p id="import-guide-note" class="hidden text-[11px] text-amber-400/90 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Что такое WARP генератор (SEO: what) -->
+    <section id="what-is" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">What is a WARP generator</h2>
+        <p class="text-sm text-zinc-400">An online tool that registers a device with Cloudflare WARP and returns a ready-to-use configuration file.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3">
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <span class="text-zinc-200 font-medium">WARP</span> is a free Cloudflare service built on the WireGuard protocol: it encrypts your traffic and gives you a “clean” Cloudflare IP address. The catch is that the official WARP app connects to a fixed domain over plain WireGuard, so it often fails on networks with DPI.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <span class="text-zinc-200 font-medium">WARP generator</span> does the same thing without the official client: it creates an X25519 key pair, registers a new device through the Cloudflare API, receives the addresses and <code class="text-cyan-300">reserved</code> values, and assembles them into a ready config for AmneziaWG, WireGuard, Clash / Mihomo or Sing-box.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            You end up with a plain text profile: copy it, download it as a <code class="text-cyan-300">.conf</code> file, or import it by QR code into any compatible client. No registration, account or extra software on this site is required.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">What you get</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Keys and addresses of a real WARP device</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Endpoints with working IPs and ports</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Obfuscation parameters for AmneziaWG</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Ready profiles for 4 clients</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>A check whether WARP is enabled</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 3-step guide -->
+    <section id="setup-guide" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">How to get a WARP config: step by step</h2>
+        <p class="text-sm text-zinc-400">Three steps for Windows, macOS, Android and iOS — from generating the config to connecting.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Step 1 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono font-bold text-sm flex items-center justify-center">01</div>
+          <h3 class="font-semibold text-white text-base">Create the config</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Click «Generate config» and select the <span class="text-zinc-200 font-medium">AmneziaWG</span> tab.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center">02</div>
+          <h3 class="font-semibold text-white text-base">Install a client</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Download the free <span class="text-zinc-200 font-medium">AmneziaWG</span> app for Windows, macOS, Android or iOS. The same config also works in the <span class="text-zinc-200 font-medium">Amnezia VPN</span> client — the app that runs the AmneziaWG protocol.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono font-bold text-sm flex items-center justify-center">03</div>
+          <h3 class="font-semibold text-white text-base">Import and connect</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Import the downloaded <code class="text-cyan-300">.conf</code> file or scan the QR code, then tap «Connect».
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AmneziaWG parameters (SEO: parameters, Jc, Jmin, Jmax, S1, S2, H1-H4) -->
+    <section id="parametry" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">AmneziaWG parameters: what Jc, Jmin, Jmax, S1, S2 and H1–H4 mean</h2>
+        <p class="text-sm text-zinc-400">A walkthrough of the fields in «Advanced settings» — why obfuscation exists and which values to use behind strict DPI.</p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          <span class="text-zinc-200 font-medium">AmneziaWG</span> is a WireGuard fork that disguises the tunnel as ordinary UDP traffic. DPI systems recognise plain WireGuard by the fixed size of the first handshake packet, so AmneziaWG adds three groups of parameters: junk packets (Jc, Jmin, Jmax), extra headers (S1, S2) and message type substitution (H1–H4). Change them only if the tunnel refuses to connect.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="text-[11px] uppercase tracking-wider text-zinc-500 border-b border-zinc-800">
+                <th class="py-2 pr-3 font-semibold">Parameter</th>
+                <th class="py-2 pr-3 font-semibold">Range</th>
+                <th class="py-2 pr-3 font-semibold">What it does</th>
+                <th class="py-2 font-semibold">Recommended value</th>
+              </tr>
+            </thead>
+            <tbody class="text-zinc-400 divide-y divide-zinc-800/70">
+              <tr>
+                <td class="py-2.5 pr-3 font-mono text-cyan-300">Jc</td>
+                <td class="py-2.5 pr-3 font-mono">0–10</td>
+                <td class="py-2.5 pr-3">How many junk packets to send before the handshake</td>
+                <td class="py-2.5">3–8: more means stronger disguise but higher latency</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono text-cyan-300">Jmin</td>
+                <td class="py-2.5 pr-3 font-mono">64–1024</td>
+                <td class="py-2.5 pr-3">Minimum junk packet size in bytes</td>
+                <td class="py-2.5">64</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono text-cyan-300">Jmax</td>
+                <td class="py-2.5 pr-3 font-mono">64–1024</td>
+                <td class="py-2.5 pr-3">Maximum junk packet size, must be greater than Jmin</td>
+                <td class="py-2.5">512</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono text-cyan-300">S1</td>
+                <td class="py-2.5 pr-3 font-mono">0–64</td>
+                <td class="py-2.5 pr-3">Extra header on the init packet</td>
+                <td class="py-2.5">40</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono text-cyan-300">S2</td>
+                <td class="py-2.5 pr-3 font-mono">0–64</td>
+                <td class="py-2.5 pr-3">Extra header on the response packet</td>
+                <td class="py-2.5">40</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono text-cyan-300">H1–H4</td>
+                <td class="py-2.5 pr-3 font-mono">5–4294967295</td>
+                <td class="py-2.5 pr-3">Substitution of handshake message types</td>
+                <td class="py-2.5">Random and never equal to each other</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5">
+            <h3 class="font-semibold text-white text-sm">Presets</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              «Balanced» — defaults that work with most providers. «Strict DPI» — more junk and headers. «Compatibility» — minimal obfuscation for older clients.
+            </p>
+          </div>
+          <div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5">
+            <h3 class="font-semibold text-white text-sm">MTU</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              1280 is a safe value for mobile networks and PPPoE. If pages load only partially or downloads stall, lower MTU to 1200.
+            </p>
+          </div>
+          <div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5">
+            <h3 class="font-semibold text-white text-sm">Endpoint and port</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Port 2408 works most often; if the tunnel does not connect, try 1701, 4500 or 854. Switching the port fixes the problem more often than changing obfuscation parameters.
+            </p>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Order of troubleshooting: change the <span class="text-zinc-200 font-medium">Endpoint and port</span> first, then click «Random parameters», and only after that touch MTU. Everything is generated in the browser and written straight into the <code class="text-cyan-300">.conf</code> — nothing has to be configured on a server.
+        </p>
+      </div>
+    </section>
+
+    <!-- My IP (SEO: my ip) -->
+    <section id="my-ip" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">My IP: check your IP address and verify WARP</h2>
+        <p class="text-sm text-zinc-400">We show your current IP address, country and Cloudflare WARP status — no software required.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3.5">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Your IP address</div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                <span id="my-ip-value" class="font-mono text-base sm:text-lg font-semibold text-white">Detecting...</span>
+                <span id="my-ip-country" class="text-xs text-zinc-400"></span>
+                <span id="my-ip-warp" class="hidden font-bold text-[10px] px-1.5 py-0.5 rounded-md border"></span>
+              </div>
+            </div>
+            <button type="button" onclick="fetchPublicIP()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              Check IP
+            </button>
+          </div>
+
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            The «my ip» check is the quickest way to see whether a VPN is working. If your address switches to a Cloudflare range after enabling WARP and the <span class="text-zinc-200 font-medium">WARP: on</span> badge appears, your traffic is going through WARP.
+          </p>
+
+          <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Every site you visit sees your IP address — that is exactly what this check shows.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>The country comes from a GeoIP database and may differ slightly from the real location.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>To check manually, open <code class="text-cyan-300">cloudflare.com/cdn-cgi/trace</code> and look for the <code class="text-cyan-300">warp=on</code> line.</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">What the check shows</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Your current IPv4 address</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>The country the address is registered in</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>WARP status (on / off)</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Whether the IP changed after importing the config</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clash VPN (SEO: clash vpn) -->
+    <section id="clash" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Clash VPN: WARP config for Clash and Mihomo</h2>
+        <p class="text-sm text-zinc-400">Ready YAML with proxies, proxy-groups and rules sections — works with Mihomo, Clash Verge and Clash for Windows.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Clash VPN is a client with routing rules: some traffic goes direct, some goes through a proxy. Our generator builds a complete WARP profile — a WireGuard proxy, a <code class="text-cyan-300">PROXY</code> group and a <code class="text-cyan-300">MATCH</code> rule — so the file imports without manual edits.
+          </p>
+
+          <ol class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">1.</span><span>Select the <span class="text-zinc-200 font-medium">Clash / Mihomo</span> tab and click «Generate config».</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">2.</span><span>Download <code class="text-cyan-300">warp-clash.yaml</code> and import it under «Profiles» in your client.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">3.</span><span>Activate the profile and switch to «Rule» mode.</span></li>
+          </ol>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="openClashGenerator()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              Open the Clash generator
+            </button>
+          </div>
+
+          <p class="text-[11px] text-amber-400/90 leading-relaxed">
+            Older Clash for Windows builds do not support the <code>reserved</code> field — use Mihomo or Clash Verge. If the core rejects the YAML, check that its version supports WireGuard proxies.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">What is inside the YAML</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">proxies</code> — WARP as a WireGuard proxy</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">proxy-groups</code> — PROXY / DIRECT switcher</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">rules</code> — default route through WARP</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">dns</code> — Cloudflare DNS and leak protection</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WireSock (SEO: wire sock generator, wiresock windows) -->
+    <section id="wiresock" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">WireSock: WARP config for Windows</h2>
+        <p class="text-sm text-zinc-400">WireSock is a WireGuard client for Windows. The generator gives you a plain <code class="text-cyan-300">.conf</code> file that imports without manual edits.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            People searching for a «wire sock generator» want one thing: a ready WARP config the client accepts without hand-editing keys. WireSock speaks standard WireGuard, so choose the <span class="text-zinc-200 font-medium">WireGuard</span> format in the generator — not AmneziaWG.
+          </p>
+
+          <ol class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">1.</span><span>Select the <span class="text-zinc-200 font-medium">WireGuard</span> tab and click «Generate config».</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">2.</span><span>Download the <code class="text-cyan-300">warp-wg.conf</code> file.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">3.</span><span>In WireSock open the profile import and pick the downloaded <code class="text-cyan-300">.conf</code>.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">4.</span><span>Turn the tunnel on and check the address in the «Your IP» widget in the header.</span></li>
+          </ol>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="selectProtocol('wireguard'); document.getElementById('generator').scrollIntoView({ block: 'start' });" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              Open the WireGuard generator
+            </button>
+          </div>
+
+          <p class="text-[11px] text-amber-400/90 leading-relaxed">
+            WireSock connects over plain WireGuard and does not use AmneziaWG obfuscation parameters. If your provider blocks that, choose the <span class="text-zinc-200 font-medium">AmneziaWG</span> format and an AmneziaWG client instead of WireSock.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">Good to know</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>The same file works with any WireGuard client on Windows</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>MTU 1280 is already written into the config</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>If it will not connect, switch the Endpoint port to 1701 or 4500</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>No QR code needed for WireSock — the file is enough</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why WARP (SEO: why) -->
+    <section id="why-warp" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Why use a WARP generator and obfuscation</h2>
+        <p class="text-sm text-zinc-400">Three typical jobs: bypassing blocks, getting a clean IP and chaining with your own VPS.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2.5">
+          <h3 class="font-semibold text-white text-base">Bypassing DPI without the official client</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Providers block plain WireGuard and the WARP domain by traffic fingerprints. AmneziaWG adds junk packets (Jc, Jmin, Jmax) and header substitution (H1–H4), so the connection looks like ordinary UDP.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2.5">
+          <h3 class="font-semibold text-white text-base">A clean IP for online services</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Cloudflare addresses land on streaming, ChatGPT and Google blocklists less often. WARP helps when your VPS or home ISP is already blocked by IP.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2.5">
+          <h3 class="font-semibold text-white text-base">A second exit for chaining</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            If you run VLESS + Reality on your own server, the WARP config plugs in as an extra outbound (a proxy-group in Clash or an outbound in Sing-box) and splits traffic by rules.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-2">
+        <h3 class="font-semibold text-white text-sm">How to verify everything works</h3>
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          After connecting, refresh the «Your IP» widget in the header: the <span class="text-zinc-200 font-medium">WARP: on</span> badge appears and the IP switches to a Cloudflare address. If it stays <span class="text-zinc-200 font-medium">off</span>, the client is not connected — try another Endpoint and port.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ accordion -->
+    <section id="faq" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Frequently asked questions</h2>
+        <p class="text-sm text-zinc-400">Answers to common questions about Cloudflare WARP and AmneziaWG.</p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Question 1 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-0" aria-expanded="false" aria-controls="faq-ans-0" onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Why use an online WARP generator when the official app exists?</span>
+            <svg id="faq-icon-0" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-0" role="region" aria-labelledby="faq-btn-0" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            The official Cloudflare WARP app uses plain WireGuard and a fixed connection domain, both of which DPI systems on the provider side block frequently. Our generator issues clean keys and adapts them to AmneziaWG with obfuscation and an alternative endpoint IP.
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-ans-1" onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Which AmneziaWG parameters work best behind strict DPI?</span>
+            <svg id="faq-icon-1" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-1" role="region" aria-labelledby="faq-btn-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            By default the generator pre-fills working values for junk packets (Jc, Jmin, Jmax) and handshake headers (H1–H4) that disguise traffic as ordinary UDP. If your provider throttles the tunnel, open «Advanced settings», click «Random parameters» and try another endpoint port (for example 1701 or 4500).
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-ans-2" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">The config does not connect or there is no internet — what should I do?</span>
+            <svg id="faq-icon-2" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-2" role="region" aria-labelledby="faq-btn-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Pick another server in the «Connection server / Endpoint» list (for example switch from port 2408 to 1701 or 4500) and download the config again. Also make sure the AmneziaWG client uses the correct MTU — usually 1280.
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-ans-3" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Is this WARP config generator safe?</span>
+            <svg id="faq-icon-3" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-3" role="region" aria-labelledby="faq-btn-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Yes. Keys are created without logs and without linking them to you. The site never relays your traffic — once the file is imported, your device connects directly to the global Cloudflare network.
+          </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-ans-4" onclick="toggleFaq(4)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">How do I verify that WARP is really working?</span>
+            <svg id="faq-icon-4" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-4" role="region" aria-labelledby="faq-btn-4" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Click «Refresh» in the «Your IP» widget in the header: the «WARP: on» badge appears and the IP switches to a Cloudflare address. If it says «off», the client is not connected or the endpoint is dead. To check manually, open <code class="text-cyan-300">cloudflare.com/cdn-cgi/trace</code> and look for the <code class="text-cyan-300">warp=on</code> line.
+          </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-ans-5" onclick="toggleFaq(5)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Can the config be imported into Clash / Mihomo or Sing-box?</span>
+            <svg id="faq-icon-5" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-5" role="region" aria-labelledby="faq-btn-5" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Yes. On the <span class="text-zinc-200 font-medium">Clash / Mihomo</span> tab the generator returns complete YAML with <code class="text-cyan-300">proxies</code>, <code class="text-cyan-300">proxy-groups</code> and <code class="text-cyan-300">rules</code> — save it as a separate profile. For <span class="text-zinc-200 font-medium">Sing-box</span> you get full JSON with a tun inbound and a default route through WARP; replace the routing rules to match your own setup.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Native ad block (VPS affiliate) -->
+    <section id="vps-promo" class="rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-zinc-900 via-[#101c1c] to-zinc-900 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="space-y-1.5 relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">Recommendation</span>
+          <span class="text-zinc-400 normal-case font-medium">Payment by cards and instant transfers</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-bold text-white">
+          Need stable speed for YouTube 4K, Discord and ChatGPT?
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Free WARP endpoints can slow down in the evening. Spin up your own dedicated VPS in Europe (Netherlands / Germany) with VLESS Reality and minimal ping — set up in 2 minutes.
+        </p>
+      </div>
+      <a href="#vps-promo" onclick="showToast('Placeholder affiliate link — insert your VPS partner URL.'); return false;" class="relative z-10 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-sm transition-all shrink-0 w-full md:w-auto active:scale-95">
+        <span>Find a fast server →</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p class="text-center md:text-left leading-relaxed max-w-2xl">
+        A utility for generating WireGuard and AmneziaWG configurations. Intended for network testing and lowering ping in games.
+      </p>
+      <a href="#telegram-channel" onclick="showToast('Telegram channel link — replace it with your @username.'); return false;" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-cyan-400 font-medium transition-colors shrink-0">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Telegram channel with fresh endpoint IPs</span>
+      </a>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <p class="text-[11px] leading-relaxed text-zinc-600 border-t border-zinc-800/60 pt-4 max-w-4xl">
+        <span class="text-zinc-400 font-medium">WarpGen</span> is an unofficial tool. It is not affiliated with, endorsed or sponsored by Cloudflare, Inc. Cloudflare, Cloudflare WARP and the Cloudflare logo are trademarks of Cloudflare, Inc. No WARP+ subscriptions are sold or resold on this site.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Логика приложения -->
+  <script>
+    // =========================================================================
+    // 1. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // =========================================================================
+    const CF_WARP_PUBLIC_KEY = "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=";
+    const AUTO_ENDPOINTS = [
+      "162.159.192.1:2408",
+      "162.159.193.1:2408",
+      "162.159.192.10:1701",
+      "188.114.96.1:2408",
+      "188.114.97.5:4500",
+      "188.114.98.1:854",
+      "engage.cloudflareclient.com:2408"
+    ];
+    const PLACEHOLDER_TEXT = "Click «Generate config» —\nthe ready profile will appear here.\n\nKeys are created on the Cloudflare side\nvia /api/warp. If the service is down\nyou will see an error instead of fake keys.";
+
+    let currentProtocol = "amneziawg"; // amneziawg | wireguard | clash | singbox
+    let warpIdentity = null;
+    let autoEndpoint = null;
+
+    // Анонимная аналитика: без cookies, IP и персональных данных
+    const ANALYTICS_ENDPOINT = "/api/event";
+    const analyticsEnabled = navigator.doNotTrack !== "1" && location.protocol !== "file:";
+
+    function trackEvent(event, props = {}) {
+      if (!analyticsEnabled) return;
+      const payload = JSON.stringify({ event, props });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(ANALYTICS_ENDPOINT, new Blob([payload], { type: "application/json" }));
+          return;
+        }
+        fetch(ANALYTICS_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      } catch (err) {
+        // аналитика не должна влиять на генерацию
+      }
+    }
+
+    // Сохранение выбранных настроек между визитами (без ключей и WARP+ лицензии)
+    const SETTINGS_KEY = "warpgen:settings:v1";
+    let settingsReady = false;
+
+    function collectSettings() {
+      const awg = {};
+      ["jc", "jmin", "jmax", "s1", "s2", "h1", "h2", "h3", "h4"].forEach((key) => {
+        awg[key] = document.getElementById("awg-" + key).value;
+      });
+      return {
+        protocol: currentProtocol,
+        endpoint: document.getElementById("endpoint-select").value,
+        customEndpoint: document.getElementById("custom-endpoint-input").value,
+        dns: document.getElementById("adv-dns").value,
+        mtu: document.getElementById("adv-mtu").value,
+        awg
+      };
+    }
+
+    function saveSettings() {
+      if (!settingsReady) return;
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(collectSettings()));
+      } catch (err) {
+        // приватный режим или переполнение — молча пропускаем
+      }
+    }
+
+    function loadStoredSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function applyStoredSettings(settings) {
+      if (!settings || typeof settings !== "object") return;
+
+      if (["amneziawg", "wireguard", "clash", "singbox"].includes(settings.protocol)) {
+        currentProtocol = settings.protocol;
+        updateProtocolTabs(settings.protocol);
+      }
+
+      if (typeof settings.endpoint === "string") {
+        const select = document.getElementById("endpoint-select");
+        const exists = Array.prototype.some.call(select.options, (item) => item.value === settings.endpoint);
+        if (exists) select.value = settings.endpoint;
+        document.getElementById("custom-endpoint-wrapper").classList.toggle("hidden", select.value !== "custom");
+      }
+
+      if (typeof settings.customEndpoint === "string") {
+        document.getElementById("custom-endpoint-input").value = settings.customEndpoint;
+      }
+      if (typeof settings.dns === "string") {
+        document.getElementById("adv-dns").value = settings.dns;
+      }
+      if (settings.mtu !== undefined && settings.mtu !== "") {
+        document.getElementById("adv-mtu").value = settings.mtu;
+      }
+
+      const awg = settings.awg || {};
+      ["jc", "jmin", "jmax", "s1", "s2", "h1", "h2", "h3", "h4"].forEach((key) => {
+        if (awg[key] !== undefined && awg[key] !== "") {
+          document.getElementById("awg-" + key).value = awg[key];
+        }
+      });
+    }
+
+
+    // =========================================================================
+    // 2. ФОРМАТИРОВАНИЕ КОНФИГУРАЦИЙ
+    // =========================================================================
+    function getActiveEndpoint() {
+      const sel = document.getElementById("endpoint-select").value;
+      if (sel === "auto") {
+        if (!autoEndpoint) {
+          autoEndpoint = AUTO_ENDPOINTS[Math.floor(Math.random() * AUTO_ENDPOINTS.length)];
+        }
+        return autoEndpoint;
+      }
+      if (sel === "custom") {
+        return document.getElementById("custom-endpoint-input").value.trim() || "162.159.192.1:2408";
+      }
+      return sel;
+    }
+
+    function splitHostPort(endpoint) {
+      const lastColon = endpoint.lastIndexOf(":");
+      if (lastColon === -1) return { host: endpoint, port: 2408 };
+      return {
+        host: endpoint.slice(0, lastColon),
+        port: parseInt(endpoint.slice(lastColon + 1), 10) || 2408
+      };
+    }
+
+    function buildConfigText() {
+      if (!warpIdentity) return PLACEHOLDER_TEXT;
+
+      const endpoint = getActiveEndpoint();
+      const { host, port } = splitHostPort(endpoint);
+      const mtu = parseInt(document.getElementById("adv-mtu").value, 10) || 1280;
+      const dns = document.getElementById("adv-dns").value.trim() || "1.1.1.1, 1.0.0.1";
+      const peerPubKey = warpIdentity.peerPublicKey || CF_WARP_PUBLIC_KEY;
+      const ipv6 = warpIdentity.ipv6;
+      const address = ipv6 ? `${warpIdentity.ipv4}, ${ipv6}` : warpIdentity.ipv4;
+      const clashIpv6Line = ipv6 ? `\n    ipv6: ${ipv6.replace("/128", "")}` : "";
+
+      const jc = document.getElementById("awg-jc").value || 5;
+      const jmin = document.getElementById("awg-jmin").value || 64;
+      const jmax = document.getElementById("awg-jmax").value || 512;
+      const s1 = document.getElementById("awg-s1").value || 40;
+      const s2 = document.getElementById("awg-s2").value || 40;
+      const h1 = document.getElementById("awg-h1").value || 123456789;
+      const h2 = document.getElementById("awg-h2").value || 145678923;
+      const h3 = document.getElementById("awg-h3").value || 167890234;
+      const h4 = document.getElementById("awg-h4").value || 189012345;
+
+      if (currentProtocol === "amneziawg") {
+        return `[Interface]
+PrivateKey = ${warpIdentity.privateKey}
+Address = ${address}
+DNS = ${dns}
+MTU = ${mtu}
+Jc = ${jc}
+Jmin = ${jmin}
+Jmax = ${jmax}
+S1 = ${s1}
+S2 = ${s2}
+H1 = ${h1}
+H2 = ${h2}
+H3 = ${h3}
+H4 = ${h4}
+
+[Peer]
+PublicKey = ${peerPubKey}
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = ${endpoint}
+PersistentKeepalive = 25`;
+      }
+
+      if (currentProtocol === "wireguard") {
+        return `[Interface]
+PrivateKey = ${warpIdentity.privateKey}
+Address = ${address}
+DNS = ${dns}
+MTU = ${mtu}
+
+[Peer]
+PublicKey = ${peerPubKey}
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = ${endpoint}
+PersistentKeepalive = 25`;
+      }
+
+      if (currentProtocol === "clash") {
+        const dnsList = dns.split(",").map(s => `"${s.trim()}"`).join(", ");
+        const dnsServers = dns.split(",").map(s => `    - ${s.trim()}`).join("\n");
+        return `# Full Clash / Mihomo profile for Cloudflare WARP
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+
+dns:
+  enable: true
+  ipv6: true
+  nameserver:
+${dnsServers}
+
+proxies:
+  - name: "Cloudflare-WARP"
+    type: wireguard
+    server: ${host}
+    port: ${port}
+    ip: ${warpIdentity.ipv4.replace("/32", "")}${clashIpv6Line}
+    private-key: "${warpIdentity.privateKey}"
+    public-key: "${peerPubKey}"
+    reserved: [${warpIdentity.reserved.join(", ")}]
+    mtu: ${mtu}
+    udp: true
+    remote-dns-resolve: true
+    dns: [${dnsList}]
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - Cloudflare-WARP
+      - DIRECT
+
+rules:
+  - MATCH,PROXY`;
+      }
+
+      if (currentProtocol === "singbox") {
+        const singboxObj = {
+          log: { level: "info", timestamp: true },
+          dns: {
+            servers: [{ tag: "cloudflare", address: "https://1.1.1.1/dns-query" }],
+            strategy: "prefer_ipv4"
+          },
+          inbounds: [
+            {
+              type: "tun",
+              tag: "tun-in",
+              address: ["172.19.0.1/30", "fdfe:dcba:9876::1/126"],
+              auto_route: true,
+              strict_route: true,
+              stack: "mixed"
+            }
+          ],
+          outbounds: [
+            {
+              type: "wireguard",
+              tag: "warp-out",
+              server: host,
+              server_port: port,
+              local_address: [warpIdentity.ipv4, warpIdentity.ipv6].filter(Boolean),
+              private_key: warpIdentity.privateKey,
+              peer_public_key: peerPubKey,
+              reserved: warpIdentity.reserved,
+              mtu: mtu
+            },
+            { type: "direct", tag: "direct" }
+          ],
+          route: {
+            rules: [{ inbound: "tun-in", outbound: "warp-out" }],
+            final: "direct",
+            auto_detect_interface: true
+          }
+        };
+        return JSON.stringify(singboxObj, null, 2);
+      }
+
+      return "";
+    }
+
+    function getDownloadFilename() {
+      const map = {
+        amneziawg: "warp-amneziawg.conf",
+        wireguard: "warp-wg.conf",
+        clash: "warp-clash.yaml",
+        singbox: "warp-singbox.json"
+      };
+      return map[currentProtocol] || "warp-amneziawg.conf";
+    }
+
+    const IMPORT_GUIDES = {
+      amneziawg: {
+        title: "Import into AmneziaWG",
+        badge: ".conf",
+        steps: [
+          'Download <code class="text-cyan-300">warp-amneziawg.conf</code> or open the QR code.',
+          'In the AmneziaWG app tap «+» → «Import from file» or «Scan QR code».',
+          'Save the tunnel and tap «Connect».'
+        ],
+        note: "If it does not connect, switch the Endpoint to port 1701 or 4500 and make sure MTU is 1280."
+      },
+      wireguard: {
+        title: "Import into WireGuard",
+        badge: ".conf",
+        steps: [
+          'Download <code class="text-cyan-300">warp-wg.conf</code> or open the QR code.',
+          'In WireGuard tap «Add tunnel» → «Import from file» or «Create from QR code».',
+          'Turn the tunnel on with the toggle.'
+        ],
+        note: ""
+      },
+      clash: {
+        title: "Import into Clash / Mihomo",
+        badge: ".yaml",
+        steps: [
+          'Download <code class="text-cyan-300">warp-clash.yaml</code>.',
+          'In Mihomo / Clash Verge open «Profiles» → «Import» and pick the file.',
+          'Activate the profile and enable «Rule» mode.'
+        ],
+        note: "Older Clash builds may not support the reserved field — use Mihomo."
+      },
+      singbox: {
+        title: "Import into Sing-box",
+        badge: ".json",
+        steps: [
+          'Download <code class="text-cyan-300">warp-singbox.json</code> — a complete config with a tun inbound.',
+          'In Sing-box or a GUI client (NekoBox, sing-box for Windows) add the config from file.',
+          'Start the profile and allow the VPN connection.'
+        ],
+        note: "The config brings up a tun interface, so mobile clients will ask for VPN permission."
+      }
+    };
+
+    function updateImportGuide() {
+      const box = document.getElementById("import-guide");
+      const guide = IMPORT_GUIDES[currentProtocol];
+      if (!warpIdentity || !guide) {
+        box.classList.add("hidden");
+        return;
+      }
+
+      document.getElementById("import-guide-title").textContent = guide.title;
+      document.getElementById("import-guide-badge").textContent = guide.badge;
+      document.getElementById("import-guide-steps").innerHTML = guide.steps
+        .map((step, index) => `<li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">${index + 1}.</span><span>${step}</span></li>`)
+        .join("");
+
+      const noteEl = document.getElementById("import-guide-note");
+      if (guide.note) {
+        noteEl.textContent = guide.note;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      box.classList.remove("hidden");
+    }
+
+    function renderConfig() {
+      document.getElementById("config-output").textContent = buildConfigText();
+      document.getElementById("output-filename").textContent = getDownloadFilename();
+      updateImportGuide();
+      saveSettings();
+    }
+
+    // =========================================================================
+    // 4. ГЕНЕРАЦИЯ КОНФИГА (LIVE API /api/warp, БЕЗ ПОДДЕЛЬНЫХ КЛЮЧЕЙ)
+    // =========================================================================
+    function ensureCidr(ip, suffix) {
+      if (!ip) return "";
+      return ip.includes("/") ? ip : `${ip}${suffix}`;
+    }
+
+    const API_TIMEOUT_MS = 12000;
+
+    function apiErrorMessage(status, code, retryAfter) {
+      if (status === 429 || code === "rate_limited") {
+        return `Too many requests from your IP. Try again in ${retryAfter || 60} s.`;
+      }
+      if (code === "invalid_license") {
+        return "The WARP+ key format is invalid. Expected xxxxxxxx-xxxxxxxx-xxxxxxxx.";
+      }
+      if (status === 403 || code === "origin_not_allowed") {
+        return "Request rejected: this origin is not allowed by the API.";
+      }
+      if (code === "upstream_busy") {
+        return "Cloudflare servers are busy. Try again in a minute.";
+      }
+      if (status === 502 || status === 503 || code === "upstream_error") {
+        return "Cloudflare rejected the registration. Try again or choose another Endpoint.";
+      }
+      return "Could not retrieve the config. Check your connection and try again.";
+    }
+
+    function showPreviewError(message) {
+      document.getElementById("preview-error-text").textContent = message;
+      document.getElementById("preview-error").classList.remove("hidden");
+    }
+
+    function hidePreviewError() {
+      document.getElementById("preview-error").classList.add("hidden");
+    }
+
+    async function generateConfig() {
+      const btn = document.getElementById("generate-btn");
+      const spinner = document.getElementById("gen-spinner");
+      const icon = document.getElementById("gen-icon");
+      const btnText = document.getElementById("gen-btn-text");
+      const apiUrl = document.getElementById("adv-proxy-url").value.trim() || "/api/warp";
+      const licenseKey = document.getElementById("adv-license").value.trim();
+
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+      icon.classList.add("hidden");
+      btnText.textContent = "Generating...";
+      hidePreviewError();
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ license: licenseKey }),
+          signal: controller.signal
+        });
+
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (parseError) {
+          data = null;
+        }
+
+        if (!res.ok || !data || !data.success || !data.privateKey) {
+          throw Object.assign(new Error((data && data.error) || "api_error"), {
+            status: res.status,
+            code: data && data.error,
+            retryAfter: data && data.retryAfter
+          });
+        }
+
+        warpIdentity = {
+          privateKey: data.privateKey,
+          ipv4: ensureCidr(data.ipv4 || "172.16.0.2", "/32"),
+          ipv6: ensureCidr(data.ipv6 || "", "/128"),
+          peerPublicKey: data.peerPublicKey || CF_WARP_PUBLIC_KEY,
+          reserved: Array.isArray(data.reserved) && data.reserved.length === 3 ? data.reserved : [0, 0, 0],
+          warpPlus: Boolean(data.warpPlus)
+        };
+
+        setModeBadge("live", warpIdentity.warpPlus);
+        renderConfig();
+        trackEvent("generate_success", {
+          protocol: currentProtocol,
+          warp_plus: warpIdentity.warpPlus
+        });
+
+        if (Array.isArray(data.warnings) && data.warnings.includes("license_bind_failed")) {
+          showToast("Config created, but the WARP+ key was not applied — please check it.", "warn");
+        } else {
+          showToast(warpIdentity.warpPlus ? "WARP+ config is ready." : "WARP config is ready.");
+        }
+      } catch (err) {
+        const isTimeout = err && err.name === "AbortError";
+        const reason = isTimeout
+          ? "timeout"
+          : err && err.code && err.code !== "api_error"
+            ? err.code
+            : err && err.status
+              ? "http_error"
+              : "network";
+        const message = isTimeout
+          ? "The server did not respond within 12 seconds. Check your network, change the Endpoint and retry."
+          : apiErrorMessage(err && err.status, err && err.code, err && err.retryAfter);
+
+        trackEvent("generate_fail", {
+          protocol: currentProtocol,
+          reason,
+          status: err && Number.isInteger(err.status) ? err.status : undefined
+        });
+
+        setModeBadge("error", false);
+        showPreviewError(message);
+        showToast(isTimeout ? "Request to /api/warp timed out" : "Could not generate the config", "warn");
+      } finally {
+        clearTimeout(timeoutId);
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+        icon.classList.remove("hidden");
+        btnText.textContent = "Generate config";
+      }
+    }
+
+    function setModeBadge(state, isWarpPlus = false) {
+      const badge = document.getElementById("mode-badge");
+      const plusBadge = document.getElementById("warp-plus-badge");
+
+      if (state === "live") {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Live API (/api/warp)</span>`;
+      } else if (state === "error") {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span><span>Generation failed</span>`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-800/60 text-zinc-400 border border-zinc-700/60";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span><span>Not generated yet</span>`;
+      }
+
+      plusBadge.classList.toggle("hidden", !(state === "live" && isWarpPlus));
+    }
+
+    // =========================================================================
+    // 5. ИНТЕРФЕЙС (ВКЛАДКИ, ПАРАМЕТРЫ, КОПИРОВАНИЕ, QR-МОДАЛ)
+    // =========================================================================
+    function updateProtocolTabs(protocol) {
+      document.querySelectorAll(".protocol-tab").forEach(tab => {
+        const active = tab.dataset.protocol === protocol;
+        if (active) {
+          tab.classList.remove("border-zinc-800", "bg-zinc-950/70", "text-zinc-300");
+          tab.classList.add("border-cyan-500", "bg-cyan-500/10", "text-white");
+        } else {
+          tab.classList.add("border-zinc-800", "bg-zinc-950/70", "text-zinc-300");
+          tab.classList.remove("border-cyan-500", "bg-cyan-500/10", "text-white");
+        }
+      });
+    }
+
+    function selectProtocol(protocol) {
+      currentProtocol = protocol;
+      updateProtocolTabs(protocol);
+      trackEvent("protocol_view", { protocol });
+      renderConfig();
+    }
+
+    function openClashGenerator() {
+      selectProtocol("clash");
+      const target = document.getElementById("generator");
+      if (!target) return;
+      const root = document.documentElement;
+      const prevBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView({ block: "start" });
+      root.style.scrollBehavior = prevBehavior;
+    }
+
+    function handleEndpointChange() {
+      const val = document.getElementById("endpoint-select").value;
+      const customWrap = document.getElementById("custom-endpoint-wrapper");
+      if (val === "auto") {
+        autoEndpoint = null;
+      }
+      if (val === "custom") {
+        customWrap.classList.remove("hidden");
+      } else {
+        customWrap.classList.add("hidden");
+      }
+      renderConfig();
+    }
+
+    function toggleAdvanced() {
+      const panel = document.getElementById("advanced-panel");
+      const chevron = document.getElementById("advanced-chevron");
+      panel.classList.toggle("hidden");
+      chevron.classList.toggle("rotate-180");
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomizeAwgParams() {
+      const jmin = randInt(64, 256);
+      document.getElementById("awg-jc").value = randInt(3, 10);
+      document.getElementById("awg-jmin").value = jmin;
+      document.getElementById("awg-jmax").value = Math.min(1024, randInt(jmin + 64, 768));
+      document.getElementById("awg-s1").value = randInt(10, 64);
+      document.getElementById("awg-s2").value = randInt(10, 64);
+
+      const used = new Set();
+      ["awg-h1", "awg-h2", "awg-h3", "awg-h4"].forEach((id) => {
+        let value = randInt(100000000, 200000000);
+        while (used.has(value)) value = randInt(100000000, 200000000);
+        used.add(value);
+        document.getElementById(id).value = value;
+      });
+
+      renderConfig();
+      showToast("AmneziaWG parameters randomised");
+    }
+
+    const AWG_PRESETS = {
+      balanced: { jc: 5, jmin: 64, jmax: 512, s1: 40, s2: 40, h: [123456789, 145678923, 167890234, 189012345] },
+      strict: { jc: 8, jmin: 128, jmax: 768, s1: 64, s2: 64, h: null },
+      compat: { jc: 3, jmin: 64, jmax: 256, s1: 0, s2: 0, h: [123456789, 145678923, 167890234, 189012345] }
+    };
+
+    function applyAwgPreset(name) {
+      const preset = AWG_PRESETS[name];
+      if (!preset) return;
+
+      document.getElementById("awg-jc").value = preset.jc;
+      document.getElementById("awg-jmin").value = preset.jmin;
+      document.getElementById("awg-jmax").value = preset.jmax;
+      document.getElementById("awg-s1").value = preset.s1;
+      document.getElementById("awg-s2").value = preset.s2;
+
+      let headers = preset.h;
+      if (!headers) {
+        const used = new Set();
+        headers = [];
+        while (headers.length < 4) {
+          const value = randInt(100000000, 200000000);
+          if (!used.has(value)) {
+            used.add(value);
+            headers.push(value);
+          }
+        }
+      }
+      headers.forEach((value, index) => {
+        document.getElementById("awg-h" + (index + 1)).value = value;
+      });
+
+      renderConfig();
+      showToast("AmneziaWG preset applied");
+    }
+
+    function copyConfig() {
+      if (!warpIdentity) {
+        showToast("Generate a config first", "warn");
+        return;
+      }
+      const text = document.getElementById("config-output").textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const copyText = document.getElementById("copy-text");
+        const copyIcon = document.getElementById("copy-icon");
+        copyText.textContent = "Copied!";
+        copyIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />`;
+        copyIcon.classList.replace("text-zinc-400", "text-emerald-400");
+        showToast("Config copied!");
+        setTimeout(() => {
+          copyText.textContent = "Copy";
+          copyIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />`;
+          copyIcon.classList.replace("text-emerald-400", "text-zinc-400");
+        }, 1800);
+      } catch (e) {
+        showToast("Copy failed", "warn");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadConfig() {
+      if (!warpIdentity) {
+        showToast("Generate a config first", "warn");
+        return;
+      }
+      const text = document.getElementById("config-output").textContent;
+      const filename = getDownloadFilename();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`File downloaded: ${filename}`);
+    }
+
+    function openQrModal() {
+      if (!warpIdentity) {
+        showToast("Generate a config first", "warn");
+        return;
+      }
+      const modal = document.getElementById("qr-modal");
+      const box = document.getElementById("qr-canvas-box");
+      const errMsg = document.getElementById("qr-error-msg");
+      const text = document.getElementById("config-output").textContent;
+
+      box.innerHTML = "";
+      errMsg.classList.add("hidden");
+      modal.classList.remove("hidden");
+
+      if (typeof QRCode === "undefined") {
+        errMsg.textContent = "The QR code library failed to load.";
+        errMsg.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        new QRCode(box, {
+          text: text,
+          width: 196,
+          height: 196,
+          colorDark: "#09090b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err) {
+        box.innerHTML = `<span class="text-xs font-mono text-zinc-500 px-4 text-center">QR unavailable</span>`;
+        errMsg.textContent = "The config is too large for a QR code. Use «Download file» instead.";
+        errMsg.classList.remove("hidden");
+      }
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.add("hidden");
+    }
+
+    function closeQrModalOnBackdrop(event) {
+      if (event.target.id === "qr-modal") {
+        closeQrModal();
+      }
+    }
+
+    function toggleFaq(index) {
+      const ans = document.getElementById(`faq-ans-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const btn = document.getElementById(`faq-btn-${index}`);
+      const isHidden = ans.classList.toggle("hidden");
+      icon.classList.toggle("rotate-180", !isHidden);
+      if (btn) btn.setAttribute("aria-expanded", String(!isHidden));
+    }
+
+    // =========================================================================
+    // 6. ВИДЖЕТ "ВАШ IP" + ПРОВЕРКА WARP (CDN-CGI/TRACE)
+    // =========================================================================
+    async function fetchWarpState() {
+      const el = document.getElementById("warp-state");
+      const sectionEl = document.getElementById("my-ip-warp");
+      el.classList.add("hidden");
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch("https://www.cloudflare.com/cdn-cgi/trace", {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        if (!res.ok) return;
+
+        const traceMap = {};
+        (await res.text()).trim().split("\n").forEach((line) => {
+          const idx = line.indexOf("=");
+          if (idx > 0) traceMap[line.slice(0, idx)] = line.slice(idx + 1);
+        });
+        const warp = traceMap.warp;
+        if (!warp) return;
+
+        const enabled = warp === "on";
+        el.textContent = enabled ? "WARP: on" : "WARP: off";
+        el.className = enabled
+          ? "px-1.5 py-0.5 rounded-md text-[10px] font-bold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+          : "px-1.5 py-0.5 rounded-md text-[10px] font-bold border bg-zinc-800 text-zinc-400 border-zinc-700";
+
+        if (sectionEl) {
+          sectionEl.textContent = enabled ? "WARP: on" : "WARP: off";
+          sectionEl.className = enabled
+            ? "font-bold text-[10px] px-1.5 py-0.5 rounded-md border bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+            : "font-bold text-[10px] px-1.5 py-0.5 rounded-md border bg-zinc-800 text-zinc-400 border-zinc-700";
+        }
+      } catch (e) {
+        // Проверка WARP необязательна: молча скрываем бейдж
+      }
+    }
+
+    async function fetchPublicIP() {
+      const ipEl = document.getElementById("ip-address");
+      const countryEl = document.getElementById("ip-country");
+      const icon = document.getElementById("refresh-ip-icon");
+      const dot = document.getElementById("ip-status-dot");
+      const myIpEl = document.getElementById("my-ip-value");
+      const myCountryEl = document.getElementById("my-ip-country");
+
+      ipEl.textContent = "Detecting...";
+      countryEl.textContent = "";
+      if (myIpEl) myIpEl.textContent = "Detecting...";
+      if (myCountryEl) myCountryEl.textContent = "";
+      icon.classList.add("animate-spin");
+      fetchWarpState();
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("ipwho error");
+        const data = await res.json();
+        if (!data.success) throw new Error("ipwho unsuccessful");
+
+        ipEl.textContent = data.ip;
+        countryEl.textContent = data.country ? `(${data.country})` : "";
+        dot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+        if (myIpEl) myIpEl.textContent = data.ip;
+        if (myCountryEl) myCountryEl.textContent = data.country ? `(${data.country})` : "";
+      } catch (e) {
+        try {
+          const res2 = await fetch("https://api.ipify.org?format=json");
+          if (!res2.ok) throw new Error("ipify error");
+          const data2 = await res2.json();
+          ipEl.textContent = data2.ip;
+          countryEl.textContent = "";
+          dot.className = "relative inline-flex rounded-full h-2 w-2 bg-cyan-500";
+          if (myIpEl) myIpEl.textContent = data2.ip;
+          if (myCountryEl) myCountryEl.textContent = "";
+        } catch (e2) {
+          ipEl.textContent = "Unavailable";
+          countryEl.textContent = "";
+          dot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-500";
+          if (myIpEl) myIpEl.textContent = "Unavailable";
+          if (myCountryEl) myCountryEl.textContent = "";
+        }
+      } finally {
+        icon.classList.remove("animate-spin");
+      }
+    }
+
+    // =========================================================================
+    // 7. УВЕДОМЛЕНИЯ (TOAST) И ИНИЦИАЛИЗАЦИЯ
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const borderClass = type === "warn" ? "border-amber-500/40 text-amber-200" : "border-zinc-700 text-zinc-100";
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl bg-zinc-900/95 border ${borderClass} shadow-2xl text-xs font-medium flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // Канонический URL и og:url зависят от домена, поэтому проставляем на клиенте
+    function injectCanonical() {
+      const url = location.origin + location.pathname;
+      if (!document.querySelector('link[rel="canonical"]')) {
+        const link = document.createElement("link");
+        link.rel = "canonical";
+        link.href = url;
+        document.head.appendChild(link);
+      }
+      if (!document.querySelector('meta[property="og:url"]')) {
+        const meta = document.createElement("meta");
+        meta.setAttribute("property", "og:url");
+        meta.content = url;
+        document.head.appendChild(meta);
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeQrModal();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      injectCanonical();
+      applyStoredSettings(loadStoredSettings());
+      settingsReady = true;
+      renderConfig();
+      fetchPublicIP();
+    });
+  </script>
+  <!-- Рекламные блоки (общие для всех страниц) -->
+  <script src="/assets/ads.js" defer></script>
+</body>
+</html>

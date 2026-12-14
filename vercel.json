@@ -1,5 +1,9 @@
 {
   "regions": ["fra1"],
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/en", "destination": "/en/index.html" }
+  ],
   "functions": {
     "api/warp.js": {
       "maxDuration": 10
