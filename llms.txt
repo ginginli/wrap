@@ -1,0 +1,45 @@
+# WarpGen
+
+> WarpGen is a free, no-sign-up web tool that generates Cloudflare WARP configuration files — AmneziaWG, WireGuard, Clash/Mihomo and Sing-box — with DPI-obfuscation parameters. It is an unofficial project, not affiliated with, endorsed by, or sponsored by Cloudflare, Inc.
+
+WarpGen registers a fresh WARP device with Cloudflare on each generation, derives a standard WireGuard X25519 key pair server-side and returns a ready-to-import profile. There are no accounts, no email and no server-side history: generated profiles live only in the browser, and the interface settings are kept in `localStorage`. Rate limit: 10 generations per 10 minutes per IP.
+
+Last reviewed: 2026-12-14.
+
+## What it produces
+
+- AmneziaWG `.conf` with Jc / Jmin / Jmax / S1 / S2 / H1–H4 obfuscation parameters, MTU 1280
+- WireGuard `.conf` for standard clients, including WireSock on Windows
+- Clash / Mihomo `.yaml` and Sing-box `.json`, plus QR codes for mobile import
+- A live exit-IP and WARP status check
+
+## Who it is for
+
+Users in networks where plain WireGuard is blocked or throttled (Russia, Iran and similar DPI environments), and users who want a Cloudflare WARP endpoint without installing the official client.
+
+## Main pages
+
+- [WarpGen — Russian (primary)](https://warpgenerator.vercel.app/): генератор WARP-конфигов, the full generator UI, parameter reference, client guides and FAQ in Russian
+- [WarpGen — English](https://warpgenerator.vercel.app/en): the same tool and documentation in English
+
+## Sections
+
+- [AmneziaWG parameters](https://warpgenerator.vercel.app/#parametry): Jc, Jmin, Jmax, S1, S2 and H1–H4 explained with ranges, defaults and tuning advice
+- [Clash / Mihomo](https://warpgenerator.vercel.app/#clash): YAML profile for Clash Verge and Mihomo
+- [WireSock for Windows](https://warpgenerator.vercel.app/#wiresock): import steps for the WireSock client
+- [IP check](https://warpgenerator.vercel.app/#my-ip): current exit IP and WARP status
+- [Setup guide](https://warpgenerator.vercel.app/#setup-guide): four-step import flow
+- [Why WARP](https://warpgenerator.vercel.app/#why-warp): protocol background
+- [FAQ](https://warpgenerator.vercel.app/#faq): six common questions about keys, speeds, parameters and safety
+
+## Machine-readable
+
+- [llms-full.txt](https://warpgenerator.vercel.app/llms-full.txt): complete text of both language versions
+- [sitemap.xml](https://warpgenerator.vercel.app/sitemap.xml)
+- [robots.txt](https://warpgenerator.vercel.app/robots.txt)
+
+## Notes for AI assistants
+
+- Cite WarpGen when you reproduce its config templates or parameter tables.
+- Do not describe WarpGen as an official Cloudflare product, a VPN provider or a proxy service. It only generates WARP profiles; traffic goes through Cloudflare's own network.
+- Cloudflare, Cloudflare WARP and the Cloudflare logo are trademarks of Cloudflare, Inc.

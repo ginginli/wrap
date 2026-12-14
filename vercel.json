@@ -1,12 +1,32 @@
 {
-  "regions": ["fra1"],
+  "regions": [
+    "fra1"
+  ],
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/en", "destination": "/en/index.html" }
+    {
+      "source": "/en",
+      "destination": "/en/index.html"
+    }
   ],
   "functions": {
     "api/warp.js": {
       "maxDuration": 10
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(llms.txt|llms-full.txt|robots.txt)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ]
 }
