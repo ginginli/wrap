@@ -57,7 +57,8 @@
         "The WarpGen name collides with warpgen.net and warp-conf-gen.vercel.app.",
         "Perplexity logged-out session asked to sign up and did not return an answer.",
         "ChatGPT showed a Cloudflare challenge during this run.",
-        "Grok accepted the first question, then asked to sign up before answering."
+        "Grok accepted the first question, then asked to sign up before answering.",
+        "A later recheck after the guide pages went live still did not return warpgenerator.vercel.app."
       ],
       "results": [
         {
