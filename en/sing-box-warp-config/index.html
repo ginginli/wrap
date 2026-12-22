@@ -47,117 +47,140 @@
     ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
   </style>
   <script type="application/ld+json">
-  {
-  "@context": "https://schema.org",
-  "@graph": [
     {
-      "@type": "WebPage",
-      "name": "Sing-box WARP Config",
-      "url": "https://warpgenerator.vercel.app/en/sing-box-warp-config",
-      "inLanguage": "en",
-      "description": "Generate a Sing-box WARP config: warp-singbox.json with a tun inbound, WireGuard outbound, reserved field and Cloudflare DNS.",
-      "isPartOf": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Sing-box WARP Config",
+        "url": "https://warpgenerator.vercel.app/en/sing-box-warp-config",
+        "inLanguage": "en",
+        "description": "Generate a Sing-box WARP config: warp-singbox.json with a tun inbound, WireGuard outbound, reserved field and Cloudflare DNS.",
+        "isPartOf": {
+          "@id": "https://warpgenerator.vercel.app/#website"
+        },
+        "about": {
+          "@id": "https://warpgenerator.vercel.app/#software"
+        },
+        "dateModified": "2026-12-22"
+      },
+      {
         "@type": "WebSite",
-        "name": "WarpGen",
+        "@id": "https://warpgenerator.vercel.app/#website",
+        "name": "WarpGenerator",
         "url": "https://warpgenerator.vercel.app/"
       },
-      "dateModified": "2026-12-22"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://warpgenerator.vercel.app/en"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Sing-box WARP Config",
-          "item": "https://warpgenerator.vercel.app/en/sing-box-warp-config"
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://warpgenerator.vercel.app/#software",
+        "name": "WarpGenerator",
+        "url": "https://warpgenerator.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "keywords": "Cloudflare WARP, WireGuard, AmneziaWG Config Generator",
+        "description": "Free independent Cloudflare WARP config generator for WireGuard and AmneziaWG. Not affiliated with Cloudflare.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "How to generate a Sing-box WARP config",
-      "inLanguage": "en",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Step 1",
-          "text": "Open the generator and select the Sing-box tab."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Step 2",
-          "text": "Click Generate config. WarpGen registers a WARP device and writes JSON with tun, a WireGuard outbound, reserved values and DNS over https://1.1.1.1/dns-query."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Step 3",
-          "text": "Download warp-singbox.json."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Step 4",
-          "text": "If you only need the outbound for a chain, generate the same file and copy the WireGuard outbound into your existing config."
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does the Sing-box WARP config include a tun inbound?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. warp-singbox.json is a full profile with tun, a WireGuard outbound, DNS and a default route through WARP."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://warpgenerator.vercel.app/en"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sing-box WARP Config",
+            "item": "https://warpgenerator.vercel.app/en/sing-box-warp-config"
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need sing-box-lx or another AmneziaWG fork?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not for this file. Official sing-box accepts the plain WireGuard outbound WarpGen writes."
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to generate a Sing-box WARP config",
+        "inLanguage": "en",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Step 1",
+            "text": "Open the generator and select the Sing-box tab."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Step 2",
+            "text": "Click Generate config. WarpGen registers a WARP device and writes JSON with tun, a WireGuard outbound, reserved values and DNS over https://1.1.1.1/dns-query."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Step 3",
+            "text": "Download warp-singbox.json."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Step 4",
+            "text": "If you only need the outbound for a chain, generate the same file and copy the WireGuard outbound into your existing config."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Can NekoBox import this JSON?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Import warp-singbox.json, allow the VPN, and connect."
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the Sing-box WARP config include a tun inbound?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. warp-singbox.json is a full profile with tun, a WireGuard outbound, DNS and a default route through WARP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need sing-box-lx or another AmneziaWG fork?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for this file. Official sing-box accepts the plain WireGuard outbound WarpGen writes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can NekoBox import this JSON?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Import warp-singbox.json, allow the VPN, and connect."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is reserved included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The WireGuard outbound carries the reserved values from WARP device registration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use WARP as a second Sing-box outbound?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Generate the JSON, then place the WireGuard outbound into your existing config and split traffic with route rules."
+            }
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Is reserved included?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The WireGuard outbound carries the reserved values from WARP device registration."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use WARP as a second Sing-box outbound?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Generate the JSON, then place the WireGuard outbound into your existing config and split traffic with route rules."
-          }
-        }
-      ]
-    }
-  ]
-}
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -254,7 +277,7 @@
 
   <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-3 text-xs text-zinc-500">
-      <p>WarpGen · <a href="/en" class="text-cyan-400 hover:underline">warpgenerator.vercel.app</a></p>
+      <p>WarpGen · <a href="/en" class="text-cyan-400 hover:underline">warpgenerator.vercel.app</a> · <a href="/about" class="text-cyan-400 hover:underline">About</a> · <a href="https://github.com/ginginli/wrap" class="text-cyan-400 hover:underline">GitHub</a></p>
       <p class="text-[11px] leading-relaxed text-zinc-600 max-w-4xl">WarpGen is an unofficial tool. It is not affiliated with, endorsed or sponsored by Cloudflare, Inc. Cloudflare and Cloudflare WARP are trademarks of Cloudflare, Inc.</p>
     </div>
   </footer>

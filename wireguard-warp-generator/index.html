@@ -47,117 +47,140 @@
     ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
   </style>
   <script type="application/ld+json">
-  {
-  "@context": "https://schema.org",
-  "@graph": [
     {
-      "@type": "WebPage",
-      "name": "Генератор WireGuard-конфига Cloudflare WARP",
-      "url": "https://warpgenerator.vercel.app/wireguard-warp-generator",
-      "inLanguage": "ru",
-      "description": "Сгенерируйте WireGuard-конфиг Cloudflare WARP: обычный warp-wg.conf для приложений WireGuard и WireSock, с ключами WARP, reserved и MTU 1280.",
-      "isPartOf": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Генератор WireGuard-конфига Cloudflare WARP",
+        "url": "https://warpgenerator.vercel.app/wireguard-warp-generator",
+        "inLanguage": "ru",
+        "description": "Сгенерируйте WireGuard-конфиг Cloudflare WARP: обычный warp-wg.conf для приложений WireGuard и WireSock, с ключами WARP, reserved и MTU 1280.",
+        "isPartOf": {
+          "@id": "https://warpgenerator.vercel.app/#website"
+        },
+        "about": {
+          "@id": "https://warpgenerator.vercel.app/#software"
+        },
+        "dateModified": "2026-12-22"
+      },
+      {
         "@type": "WebSite",
-        "name": "WarpGen",
+        "@id": "https://warpgenerator.vercel.app/#website",
+        "name": "WarpGenerator",
         "url": "https://warpgenerator.vercel.app/"
       },
-      "dateModified": "2026-12-22"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Главная",
-          "item": "https://warpgenerator.vercel.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Генератор WireGuard-конфига Cloudflare WARP",
-          "item": "https://warpgenerator.vercel.app/wireguard-warp-generator"
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://warpgenerator.vercel.app/#software",
+        "name": "WarpGenerator",
+        "url": "https://warpgenerator.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "keywords": "Cloudflare WARP, WireGuard, AmneziaWG Config Generator",
+        "description": "Free independent Cloudflare WARP config generator for WireGuard and AmneziaWG. Not affiliated with Cloudflare.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         }
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "name": "Как сгенерировать WireGuard-конфиг Cloudflare WARP",
-      "inLanguage": "ru",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Шаг 1",
-          "text": "Откройте генератор и выберите вкладку WireGuard."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Шаг 2",
-          "text": "DNS оставьте 1.1.1.1 / 1.0.0.1, MTU — 1280, если нет измеренной причины менять эти поля."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Шаг 3",
-          "text": "Нажмите «Сгенерировать конфиг». WarpGen регистрирует устройство WARP и записывает закрытый ключ, адреса, reserved, публичный ключ пира и endpoint в warp-wg.conf."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Шаг 4",
-          "text": "Скачайте файл. Если туннель не поднимается, смените порт endpoint и сгенерируйте снова, а не правьте ключи вручную."
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "WireGuard-конфиг Cloudflare WARP — это обычный VPN-конфиг WireGuard?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Файл обычный, но пир — Cloudflare WARP, а не арендованный VPS. Ключи появляются после регистрации устройства WARP."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная",
+            "item": "https://warpgenerator.vercel.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Генератор WireGuard-конфига Cloudflare WARP",
+            "item": "https://warpgenerator.vercel.app/wireguard-warp-generator"
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Есть ли в warp-wg.conf параметры AmneziaWG?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Нет. Это обычный WireGuard. Если нужны junk-пакеты, используйте генератор AmneziaWG."
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "Как сгенерировать WireGuard-конфиг Cloudflare WARP",
+        "inLanguage": "ru",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Шаг 1",
+            "text": "Откройте генератор и выберите вкладку WireGuard."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Шаг 2",
+            "text": "DNS оставьте 1.1.1.1 / 1.0.0.1, MTU — 1280, если нет измеренной причины менять эти поля."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Шаг 3",
+            "text": "Нажмите «Сгенерировать конфиг». WarpGen регистрирует устройство WARP и записывает закрытый ключ, адреса, reserved, публичный ключ пира и endpoint в warp-wg.conf."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Шаг 4",
+            "text": "Скачайте файл. Если туннель не поднимается, смените порт endpoint и сгенерируйте снова, а не правьте ключи вручную."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Подойдёт ли этот файл для WireSock?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Да. Выберите формат WireGuard, скачайте warp-wg.conf и импортируйте его в WireSock."
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "WireGuard-конфиг Cloudflare WARP — это обычный VPN-конфиг WireGuard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Файл обычный, но пир — Cloudflare WARP, а не арендованный VPS. Ключи появляются после регистрации устройства WARP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Есть ли в warp-wg.conf параметры AmneziaWG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Это обычный WireGuard. Если нужны junk-пакеты, используйте генератор AmneziaWG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Подойдёт ли этот файл для WireSock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Выберите формат WireGuard, скачайте warp-wg.conf и импортируйте его в WireSock."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Зачем в конфиге значения reserved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Клиенты Cloudflare WARP передают поле reserved, полученное при регистрации устройства. WarpGen записывает эти значения в профиль."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Скроет ли этот формат WireGuard от DPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Это стандартный WireGuard. Если сеть режет такой отпечаток, используйте AmneziaWG."
+            }
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Зачем в конфиге значения reserved?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Клиенты Cloudflare WARP передают поле reserved, полученное при регистрации устройства. WarpGen записывает эти значения в профиль."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Скроет ли этот формат WireGuard от DPI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Нет. Это стандартный WireGuard. Если сеть режет такой отпечаток, используйте AmneziaWG."
-          }
-        }
-      ]
-    }
-  ]
-}
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -254,7 +277,7 @@
 
   <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-3 text-xs text-zinc-500">
-      <p>WarpGen · <a href="/" class="text-cyan-400 hover:underline">warpgenerator.vercel.app</a></p>
+      <p>WarpGen · <a href="/" class="text-cyan-400 hover:underline">warpgenerator.vercel.app</a> · <a href="/about" class="text-cyan-400 hover:underline">About</a> · <a href="https://github.com/ginginli/wrap" class="text-cyan-400 hover:underline">GitHub</a></p>
       <p class="text-[11px] leading-relaxed text-zinc-600 max-w-4xl">WarpGen — неофициальный инструмент. Он не связан с Cloudflare, Inc., не одобрен и не спонсируется ею. Cloudflare и Cloudflare WARP — товарные знаки Cloudflare, Inc.</p>
     </div>
   </footer>

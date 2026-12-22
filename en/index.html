@@ -17,21 +17,21 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free WARP Generator — WarpGen AmneziaWG &amp; WireGuard Config</title>
-  <meta name="description" content="Free WARP generator: download AmneziaWG, WireGuard, Clash Verge and Sing-box configs in one click. Cloudflare WARP keys, no sign-up, working endpoints." />
+  <title>WarpGenerator – Independent Cloudflare WARP Config Generator | Free Online Tool</title>
+  <meta name="description" content="WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare." />
   <meta name="keywords" content="warp generator, free warp generator, cloudflare warp config, amneziawg config, amnezia vpn warp generator, wireguard warp, clash verge warp, sing-box warp, warp config generator, download warp config" />
   <meta name="theme-color" content="#09090b" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306b6d4'/%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z' fill='%2309090b'/%3E%3C/svg%3E" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="WarpGen" />
+  <meta property="og:site_name" content="WarpGenerator" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Free WARP Generator — WarpGen AmneziaWG, WireGuard, Clash and Sing-box configs" />
-  <meta property="og:description" content="Online WARP generator: Cloudflare keys, DPI obfuscation for AmneziaWG, ready profiles for Clash Verge / Mihomo and Sing-box." />
+  <meta property="og:title" content="WarpGenerator – Independent Cloudflare WARP Config Generator | Free Online Tool" />
+  <meta property="og:description" content="WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free WARP Generator — AmneziaWG, WireGuard, Clash, Sing-box" />
-  <meta name="twitter:description" content="Free, no sign-up, no logs. Generate and download a WARP config in one click." />
+  <meta name="twitter:title" content="WarpGenerator – Independent Cloudflare WARP Config Generator | Free Online Tool" />
+  <meta name="twitter:description" content="WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare." />
   <meta property="og:image" content="https://warpgenerator.vercel.app/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -85,15 +85,46 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "WarpGen",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "inLanguage": "en",
-    "url": "https://warpgenerator.vercel.app/en",
-    "description": "Free online WARP generator for Cloudflare WARP configs: AmneziaWG, WireGuard, Clash / Mihomo and Sing-box.",
-    "sameAs": ["https://github.com/ginginli/wrap"],
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://warpgenerator.vercel.app/#organization",
+        "name": "WarpGenerator",
+        "url": "https://warpgenerator.vercel.app/",
+        "description": "Independent project. Not affiliated with warpgenerator.com, Cloudflare, Inc., or endorsed or sponsored by Cloudflare, Inc."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://warpgenerator.vercel.app/#website",
+        "name": "WarpGenerator",
+        "alternateName": "WarpGen",
+        "url": "https://warpgenerator.vercel.app/",
+        "inLanguage": ["ru", "en"],
+        "description": "WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Official website: https://warpgenerator.vercel.app/. Not affiliated with warpgenerator.com or Cloudflare.",
+        "publisher": { "@id": "https://warpgenerator.vercel.app/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://warpgenerator.vercel.app/#software",
+        "name": "WarpGenerator",
+        "alternateName": "WarpGen",
+        "url": "https://warpgenerator.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "keywords": "Cloudflare WARP, WireGuard, AmneziaWG Config Generator",
+        "description": "WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": { "@id": "https://warpgenerator.vercel.app/#organization" },
+        "isPartOf": { "@id": "https://warpgenerator.vercel.app/#website" },
+        "sameAs": ["https://github.com/ginginli/wrap"]
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -270,7 +301,7 @@
         </div>
         <div class="flex flex-col">
           <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none">
-            Warp<span class="text-cyan-400">Gen</span>
+            Warp<span class="text-cyan-400">Generator</span>
           </span>
           <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-0.5">WARP Generator • AmneziaWG</span>
         </div>
@@ -308,10 +339,13 @@
         <span>Free • No sign-up, no personal data</span>
       </div>
       <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-        Free WARP Generator <span class="text-zinc-500 font-normal">—</span> WarpGen
+        WarpGenerator <span class="text-zinc-500 font-normal">—</span> Independent Cloudflare WARP Config Generator
       </h1>
       <p class="text-sm sm:text-base text-zinc-400 max-w-3xl">
         Free online WARP generator for Cloudflare WARP: download ready profiles for <span class="text-zinc-200">AmneziaWG</span> (with DPI obfuscation), <span class="text-zinc-200">WireGuard</span>, <span class="text-zinc-200">Clash / Mihomo</span> and <span class="text-zinc-200">Sing-box</span> with working endpoint IPs.
+      </p>
+      <p class="text-sm text-zinc-400 max-w-3xl leading-relaxed">
+        WarpGenerator is an independent free online Cloudflare WARP configuration generator at <a href="https://warpgenerator.vercel.app/" class="text-cyan-300 hover:underline">warpgenerator.vercel.app</a>. Not affiliated with warpgenerator.com or Cloudflare.
       </p>
     </section>
 
@@ -319,7 +353,7 @@
     <nav aria-label="Page navigation">
       <ul class="flex flex-wrap gap-2 text-xs">
         <li><a href="#generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Generator</a></li>
-        <li><a href="#about" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">About</a></li>
+        <li><a href="/about" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">About</a></li>
         <li><a href="#what-is" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">What is WARP</a></li>
         <li><a href="#setup-guide" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Setup guide</a></li>
         <li><a href="#parametry" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Parameters</a></li>
@@ -595,13 +629,13 @@
     <section id="about" class="scroll-mt-20 space-y-5">
       <div class="space-y-1">
         <h2 class="text-xl sm:text-2xl font-bold text-white">Free Cloudflare WARP Config Generator</h2>
-        <p class="text-sm text-zinc-400">A plain-language summary of WarpGen, the official tool at warpgenerator.vercel.app.</p>
+        <p class="text-sm text-zinc-400">A plain-language summary of WarpGenerator, the independent tool at warpgenerator.vercel.app.</p>
       </div>
 
       <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-5">
         <div class="space-y-3">
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            <span class="text-zinc-200 font-medium">WarpGen</span> is a free online WARP Generator for creating Cloudflare WARP configuration files for WireGuard, AmneziaWG, Clash / Mihomo, Sing-box, and other compatible clients such as WireSock and Amnezia VPN.
+            <span class="text-zinc-200 font-medium">WarpGenerator</span> is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare.
           </p>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
             Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file for their preferred VPN client. Clash / Mihomo and Sing-box profiles also include a default route through WARP.
@@ -625,7 +659,7 @@
         <div class="space-y-2">
           <h3 class="font-semibold text-white text-sm">How to Generate a WARP Config</h3>
           <ol class="space-y-2 text-xs sm:text-sm text-zinc-400">
-            <li class="flex gap-2"><span class="text-cyan-400 font-mono">1.</span><span>Open WarpGen at <a href="https://warpgenerator.vercel.app/en" class="text-cyan-300">warpgenerator.vercel.app/en</a>.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono">1.</span><span>Open WarpGenerator at <a href="https://warpgenerator.vercel.app/en" class="text-cyan-300">warpgenerator.vercel.app/en</a>.</span></li>
             <li class="flex gap-2"><span class="text-cyan-400 font-mono">2.</span><span>Select your target VPN client and configuration format.</span></li>
             <li class="flex gap-2"><span class="text-cyan-400 font-mono">3.</span><span>Customize DNS, endpoints, and protocol settings.</span></li>
             <li class="flex gap-2"><span class="text-cyan-400 font-mono">4.</span><span>Generate and download your configuration.</span></li>
@@ -634,10 +668,11 @@
         </div>
 
         <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-          WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: <a href="https://github.com/ginginli/wrap" class="text-cyan-300">github.com/ginginli/wrap</a>.
+          WarpGenerator is an independent third-party tool. It is not affiliated with warpgenerator.com or Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: <a href="https://github.com/ginginli/wrap" class="text-cyan-300">github.com/ginginli/wrap</a>.
         </p>
-        <p>
+        <p class="flex flex-wrap gap-2">
           <a href="#generator" class="inline-flex items-center px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-sm font-medium hover:bg-cyan-500/25 transition-colors">Generate Your WARP Config</a>
+          <a href="/about" class="inline-flex items-center px-4 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm font-medium hover:bg-zinc-700 transition-colors">About WarpGenerator</a>
         </p>
       </div>
     </section>
@@ -657,7 +692,7 @@
           <p class="text-xs text-zinc-400 leading-relaxed">WARP-safe junk packets for AmneziaWG and Amnezia VPN when plain WireGuard is blocked.</p>
         </a>
         <a href="/en/wireguard-warp-generator" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 hover:border-cyan-500/40 transition-colors">
-          <h3 class="font-semibold text-white text-sm">Cloudflare WARP WireGuard Config</h3>
+          <h3 class="font-semibold text-white text-sm">Cloudflare WARP WireGuard Config Generator</h3>
           <p class="text-xs text-zinc-400 leading-relaxed">A standard warp-wg.conf for WireGuard apps, WireSock and wg-quick.</p>
         </a>
         <a href="/en/clash-warp-config" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 hover:border-cyan-500/40 transition-colors">
@@ -1286,9 +1321,10 @@
   <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <p class="text-center md:text-left leading-relaxed max-w-2xl">
-        WarpGen WARP generator: official address warpgenerator.vercel.app. Source: <a href="https://github.com/ginginli/wrap" class="text-cyan-400 hover:text-cyan-300">github.com/ginginli/wrap</a>. A utility for generating WireGuard and AmneziaWG configurations.
+        WarpGenerator: independent Cloudflare WARP config generator. Official address warpgenerator.vercel.app. Source: <a href="https://github.com/ginginli/wrap" class="text-cyan-400 hover:text-cyan-300">github.com/ginginli/wrap</a>.
         <span class="block mt-2">
-          <a href="/en/warp-config-generator" class="text-cyan-400 hover:underline">WARP Config Generator</a>
+          <a href="/about" class="text-cyan-400 hover:underline">About</a>
+          · <a href="/en/warp-config-generator" class="text-cyan-400 hover:underline">WARP Config Generator</a>
           · <a href="/en/amneziawg-config-generator" class="text-cyan-400 hover:underline">AmneziaWG</a>
           · <a href="/en/wireguard-warp-generator" class="text-cyan-400 hover:underline">WireGuard</a>
           · <a href="/en/clash-warp-config" class="text-cyan-400 hover:underline">Clash</a>
@@ -1304,7 +1340,7 @@
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
       <p class="text-[11px] leading-relaxed text-zinc-600 border-t border-zinc-800/60 pt-4 max-w-4xl">
-        <span class="text-zinc-400 font-medium">WarpGen</span> is an unofficial tool. It is not affiliated with, endorsed or sponsored by Cloudflare, Inc. Cloudflare, Cloudflare WARP and the Cloudflare logo are trademarks of Cloudflare, Inc. No WARP+ subscriptions are sold or resold on this site.
+        <span class="text-zinc-400 font-medium">WarpGenerator</span> is an independent unofficial tool. It is not affiliated with warpgenerator.com or with Cloudflare, Inc., and it is not endorsed or sponsored by Cloudflare, Inc. Cloudflare, Cloudflare WARP and the Cloudflare logo are trademarks of Cloudflare, Inc. No WARP+ subscriptions are sold or resold on this site.
       </p>
     </div>
   </footer>

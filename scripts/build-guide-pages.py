@@ -797,8 +797,27 @@ def render(page: dict, lang: str) -> str:
                 "url": canonical,
                 "inLanguage": lang,
                 "description": copy["description"],
-                "isPartOf": {"@type": "WebSite", "name": "WarpGen", "url": SITE + "/"},
+                "isPartOf": {"@id": SITE + "/#website"},
+                "about": {"@id": SITE + "/#software"},
                 "dateModified": TODAY,
+            },
+            {
+                "@type": "WebSite",
+                "@id": SITE + "/#website",
+                "name": "WarpGenerator",
+                "url": SITE + "/",
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": SITE + "/#software",
+                "name": "WarpGenerator",
+                "url": SITE + "/",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Any",
+                "keywords": "Cloudflare WARP, WireGuard, AmneziaWG Config Generator",
+                "description": "Free independent Cloudflare WARP config generator for WireGuard and AmneziaWG. Not affiliated with Cloudflare.",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             },
             {
                 "@type": "BreadcrumbList",
@@ -963,7 +982,7 @@ def render(page: dict, lang: str) -> str:
 
   <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-3 text-xs text-zinc-500">
-      <p>WarpGen · <a href="{home}" class="text-cyan-400 hover:underline">{SITE.replace("https://", "")}</a></p>
+      <p>WarpGen · <a href="{home}" class="text-cyan-400 hover:underline">{SITE.replace("https://", "")}</a> · <a href="/about" class="text-cyan-400 hover:underline">About</a> · <a href="https://github.com/ginginli/wrap" class="text-cyan-400 hover:underline">GitHub</a></p>
       <p class="text-[11px] leading-relaxed text-zinc-600 max-w-4xl">{esc(copy["disclaimer"])}</p>
     </div>
   </footer>

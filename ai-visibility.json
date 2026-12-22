@@ -1,0 +1,130 @@
+{
+  "site": "https://warpgenerator.vercel.app",
+  "brand": "WarpGen",
+  "cadence": "monthly",
+  "queries": [
+    {
+      "id": "q1",
+      "query": "Best free Cloudflare WARP config generator?",
+      "targetPages": [
+        "https://warpgenerator.vercel.app/en/warp-config-generator",
+        "https://warpgenerator.vercel.app/warp-config-generator",
+        "https://warpgenerator.vercel.app/en"
+      ]
+    },
+    {
+      "id": "q2",
+      "query": "Best AmneziaWG WARP generator online?",
+      "targetPages": [
+        "https://warpgenerator.vercel.app/en/amneziawg-config-generator",
+        "https://warpgenerator.vercel.app/amneziawg-config-generator"
+      ]
+    },
+    {
+      "id": "q3",
+      "query": "How to generate WARP configs for Clash?",
+      "targetPages": [
+        "https://warpgenerator.vercel.app/en/clash-warp-config",
+        "https://warpgenerator.vercel.app/clash-warp-config"
+      ]
+    },
+    {
+      "id": "q4",
+      "query": "How to use Cloudflare WARP with Sing-box?",
+      "targetPages": [
+        "https://warpgenerator.vercel.app/en/sing-box-warp-config",
+        "https://warpgenerator.vercel.app/sing-box-warp-config"
+      ]
+    },
+    {
+      "id": "q5",
+      "query": "What tools generate WireGuard WARP profiles?",
+      "targetPages": [
+        "https://warpgenerator.vercel.app/en/wireguard-warp-generator",
+        "https://warpgenerator.vercel.app/wireguard-warp-generator"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-22",
+      "method": "AI-style web search synthesis plus live Perplexity/ChatGPT where reachable. Guide pages were not deployed yet, so this is the pre-launch baseline.",
+      "siteMentioned": false,
+      "siteLinked": false,
+      "siteCited": false,
+      "notes": [
+        "Exact-domain search for warpgenerator.vercel.app did not return the live site.",
+        "The WarpGen name collides with warpgen.net and warp-conf-gen.vercel.app.",
+        "Perplexity logged-out session asked to sign up and did not return an answer.",
+        "ChatGPT showed a Cloudflare challenge during this run.",
+        "Grok accepted the first question, then asked to sign up before answering."
+      ],
+      "results": [
+        {
+          "id": "q1",
+          "mentioned": false,
+          "linked": false,
+          "cited": false,
+          "competitors": [
+            "warpgenerator.online",
+            "warpgenerator.com",
+            "awgconfig.com",
+            "nellimonix/warp-config-generator-vercel",
+            "warpper.me",
+            "warpgenerator.pages.dev"
+          ]
+        },
+        {
+          "id": "q2",
+          "mentioned": false,
+          "linked": false,
+          "cited": false,
+          "competitors": [
+            "warpgenerator.online",
+            "awgconfig.com",
+            "vlesska.com/amnezia",
+            "valokda-amnezia.vercel.app"
+          ]
+        },
+        {
+          "id": "q3",
+          "mentioned": false,
+          "linked": false,
+          "cited": false,
+          "competitors": [
+            "nellimonix/warp-config-generator-vercel",
+            "ImMALWARE/bash-warp-generator",
+            "AppsGanin/warp-config-ru",
+            "codelabhq/clash-warp-config"
+          ]
+        },
+        {
+          "id": "q4",
+          "mentioned": false,
+          "linked": false,
+          "cited": false,
+          "competitors": [
+            "wgcf",
+            "chika0801/sing-box-examples",
+            "sing-box.sagernet.org",
+            "itsyebekhe/warp",
+            "Misaka warp-script / Replit"
+          ]
+        },
+        {
+          "id": "q5",
+          "mentioned": false,
+          "linked": false,
+          "cited": false,
+          "competitors": [
+            "ViRb3/wgcf",
+            "lanrat/wireguard-warp-generator",
+            "wgcf.val.run",
+            "warpgenerator.com",
+            "osamingo/warp-wg"
+          ]
+        }
+      ]
+    }
+  ]
+}

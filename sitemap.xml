@@ -10,6 +10,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/" />
   </url>
   <url>
+    <loc>https://warpgenerator.vercel.app/about</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/about" />
+  </url>
+  <url>
     <loc>https://warpgenerator.vercel.app/en</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>

@@ -28,9 +28,43 @@ No website account is required.
 4. Generate and download your configuration.
 5. Import the file into your compatible client.
 
-WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network.
+WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
 
 [Generate Your WARP Config](https://warpgenerator.vercel.app/)
+
+## About WarpGenerator
+
+Official page: https://warpgenerator.vercel.app/about
+
+WarpGenerator is an independent web-based tool for generating Cloudflare WARP configuration files.
+
+Official website:
+https://warpgenerator.vercel.app/
+
+WarpGenerator helps users generate and customize WARP configurations for compatible VPN clients, including WireGuard, AmneziaWG, Clash, and other supported formats.
+
+This project is independently developed and maintained.
+
+### Official Project Identity
+
+- Project name: WarpGenerator
+- Official website: https://warpgenerator.vercel.app/
+- Product category: Cloudflare WARP configuration generator
+- Project type: Independent web application
+- Account required: No
+- Cloudflare affiliation: None
+
+### Domain Clarification
+
+WarpGenerator at warpgenerator.vercel.app is an independent project website.
+
+It is not warpgenerator.com, and the two domains should not be treated as interchangeable official URLs.
+
+For product information, documentation, and access to this project, use:
+
+https://warpgenerator.vercel.app/
+
+WarpGenerator is not affiliated with Cloudflare.
 
 ---
 
@@ -68,7 +102,7 @@ No website account is required.
 4. Generate and download your configuration.
 5. Import the file into your compatible client.
 
-WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network.
+WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
 
 Generate Your WARP Config
 
@@ -404,7 +438,7 @@ No website account is required.
 4. Generate and download your configuration.
 5. Import the file into your compatible client.
 
-WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network.
+WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
 
 Generate Your WARP Config
 
