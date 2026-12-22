@@ -18,4 +18,94 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/" />
   </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/warp-config-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/warp-config-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/warp-config-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/warp-config-generator" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/en/warp-config-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/warp-config-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/warp-config-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/warp-config-generator" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/amneziawg-config-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/amneziawg-config-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/amneziawg-config-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/amneziawg-config-generator" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/en/amneziawg-config-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/amneziawg-config-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/amneziawg-config-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/amneziawg-config-generator" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/wireguard-warp-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/wireguard-warp-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/wireguard-warp-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/wireguard-warp-generator" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/en/wireguard-warp-generator</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/wireguard-warp-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/wireguard-warp-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/wireguard-warp-generator" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/clash-warp-config</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/clash-warp-config" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/clash-warp-config" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/clash-warp-config" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/en/clash-warp-config</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/clash-warp-config" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/clash-warp-config" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/clash-warp-config" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/sing-box-warp-config</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/sing-box-warp-config" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/sing-box-warp-config" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/sing-box-warp-config" />
+  </url>
+  <url>
+    <loc>https://warpgenerator.vercel.app/en/sing-box-warp-config</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/sing-box-warp-config" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/sing-box-warp-config" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/sing-box-warp-config" />
+  </url>
 </urlset>

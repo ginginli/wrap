@@ -7,6 +7,46 @@
     {
       "source": "/en",
       "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/warp-config-generator",
+      "destination": "/en/warp-config-generator/index.html"
+    },
+    {
+      "source": "/en/amneziawg-config-generator",
+      "destination": "/en/amneziawg-config-generator/index.html"
+    },
+    {
+      "source": "/en/wireguard-warp-generator",
+      "destination": "/en/wireguard-warp-generator/index.html"
+    },
+    {
+      "source": "/en/clash-warp-config",
+      "destination": "/en/clash-warp-config/index.html"
+    },
+    {
+      "source": "/en/sing-box-warp-config",
+      "destination": "/en/sing-box-warp-config/index.html"
+    },
+    {
+      "source": "/warp-config-generator",
+      "destination": "/warp-config-generator/index.html"
+    },
+    {
+      "source": "/amneziawg-config-generator",
+      "destination": "/amneziawg-config-generator/index.html"
+    },
+    {
+      "source": "/wireguard-warp-generator",
+      "destination": "/wireguard-warp-generator/index.html"
+    },
+    {
+      "source": "/clash-warp-config",
+      "destination": "/clash-warp-config/index.html"
+    },
+    {
+      "source": "/sing-box-warp-config",
+      "destination": "/sing-box-warp-config/index.html"
     }
   ],
   "functions": {

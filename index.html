@@ -318,6 +318,7 @@
     <nav aria-label="Навигация по странице">
       <ul class="flex flex-wrap gap-2 text-xs">
         <li><a href="#generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Генератор</a></li>
+        <li><a href="#about" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">About</a></li>
         <li><a href="#what-is" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Что такое WARP</a></li>
         <li><a href="#setup-guide" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Инструкция</a></li>
         <li><a href="#parametry" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Параметры</a></li>
@@ -327,6 +328,7 @@
         <li><a href="#wiresock" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">WireSock</a></li>
         <li><a href="#why-warp" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Зачем нужен</a></li>
         <li><a href="#faq" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">FAQ</a></li>
+        <li><a href="#guides" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Инструкции</a></li>
         <li><a href="/en" hreflang="en" lang="en" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition-colors">English</a></li>
       </ul>
     </nav>
@@ -585,6 +587,87 @@
           <ol id="import-guide-steps" class="space-y-1.5 text-xs sm:text-[13px] text-zinc-400 leading-relaxed"></ol>
           <p id="import-guide-note" class="hidden text-[11px] text-amber-400/90 leading-relaxed"></p>
         </div>
+      </div>
+    </section>
+
+    <!-- English summary for AI citation and international readers -->
+    <section id="about" class="scroll-mt-20 space-y-5" lang="en">
+      <div class="space-y-1">
+        <p class="text-xs text-zinc-500" lang="ru">Краткое описание на английском — для международных пользователей и поисковых ассистентов.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Free Cloudflare WARP Config Generator</h2>
+        <p class="text-sm text-zinc-400">A plain-language summary of WarpGen, the official tool at warpgenerator.vercel.app.</p>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-5">
+        <div class="space-y-3">
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <span class="text-zinc-200 font-medium">WarpGen</span> is a free online WARP Generator for creating Cloudflare WARP configuration files for WireGuard, AmneziaWG, Clash / Mihomo, Sing-box, and other compatible clients such as WireSock and Amnezia VPN.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file for their preferred VPN client. Clash / Mihomo and Sing-box profiles also include a default route through WARP.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            No website account is required.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-semibold text-white text-sm">Supported Configuration Formats</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>WireGuard</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>AmneziaWG</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Clash / Mihomo</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Sing-box compatible configurations</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>WireSock, Amnezia VPN, and other compatible clients</span></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-semibold text-white text-sm">How to Generate a WARP Config</h3>
+          <ol class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono">1.</span><span>Open WarpGen at <a href="https://warpgenerator.vercel.app/" class="text-cyan-300">warpgenerator.vercel.app</a>.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono">2.</span><span>Select your target VPN client and configuration format.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono">3.</span><span>Customize DNS, endpoints, and protocol settings.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono">4.</span><span>Generate and download your configuration.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono">5.</span><span>Import the file into your compatible client.</span></li>
+          </ol>
+        </div>
+
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: <a href="https://github.com/ginginli/wrap" class="text-cyan-300">github.com/ginginli/wrap</a>.
+        </p>
+        <p>
+          <a href="#generator" class="inline-flex items-center px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-sm font-medium hover:bg-cyan-500/25 transition-colors">Generate Your WARP Config</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="guides" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Инструкции по инструментам WARP</h2>
+        <p class="text-sm text-zinc-400">Отдельные страницы под каждый клиент: зачем нужен формат, как сгенерировать и импортировать конфиг.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/warp-config-generator" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 hover:border-cyan-500/40 transition-colors">
+          <h3 class="font-semibold text-white text-sm">Генератор конфигов WARP</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Когда нужен личный файл Cloudflare WARP, а не официальное приложение или чужой публичный конфиг.</p>
+        </a>
+        <a href="/amneziawg-config-generator" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 hover:border-cyan-500/40 transition-colors">
+          <h3 class="font-semibold text-white text-sm">Генератор конфигов AmneziaWG</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Безопасные для WARP junk-пакеты для AmneziaWG и Amnezia VPN, если обычный WireGuard режут.</p>
+        </a>
+        <a href="/wireguard-warp-generator" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 hover:border-cyan-500/40 transition-colors">
+          <h3 class="font-semibold text-white text-sm">WireGuard-конфиг Cloudflare WARP</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Обычный warp-wg.conf для приложений WireGuard, WireSock и wg-quick.</p>
+        </a>
+        <a href="/clash-warp-config" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 hover:border-cyan-500/40 transition-colors">
+          <h3 class="font-semibold text-white text-sm">Конфиг Clash WARP</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Готовый YAML для Clash Verge и Mihomo: proxies, группы и rules.</p>
+        </a>
+        <a href="/sing-box-warp-config" class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 hover:border-cyan-500/40 transition-colors">
+          <h3 class="font-semibold text-white text-sm">Конфиг Sing-box WARP</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">JSON с tun, исходящим WireGuard и DNS Cloudflare для sing-box и NekoBox.</p>
+        </a>
       </div>
     </section>
 
@@ -1204,6 +1287,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <p class="text-center md:text-left leading-relaxed max-w-2xl">
         Варп генератор WarpGen: официальный адрес warpgenerator.vercel.app. Утилита для генерации конфигураций WireGuard и AmneziaWG.
+        <span class="block mt-2">
+          <a href="/warp-config-generator" class="text-cyan-400 hover:underline">Генератор конфигов WARP</a>
+          · <a href="/amneziawg-config-generator" class="text-cyan-400 hover:underline">AmneziaWG</a>
+          · <a href="/wireguard-warp-generator" class="text-cyan-400 hover:underline">WireGuard</a>
+          · <a href="/clash-warp-config" class="text-cyan-400 hover:underline">Clash</a>
+          · <a href="/sing-box-warp-config" class="text-cyan-400 hover:underline">Sing-box</a>
+        </span>
       </p>
       <a href="#telegram-channel" onclick="showToast('Ссылка на Telegram-канал — замените на ваш @username.'); return false;" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-cyan-400 font-medium transition-colors shrink-0">
         <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -1219,6 +1309,8 @@
     </div>
   </footer>
 
+  <!-- Источник визита и конверсия -->
+  <script src="/assets/analytics.js"></script>
   <!-- Логика приложения -->
   <script>
     // =========================================================================
@@ -1241,26 +1333,8 @@
     let autoEndpoint = null;
 
     // Анонимная аналитика: без cookies, IP и персональных данных
-    const ANALYTICS_ENDPOINT = "/api/event";
-    const analyticsEnabled = navigator.doNotTrack !== "1" && location.protocol !== "file:";
-
     function trackEvent(event, props = {}) {
-      if (!analyticsEnabled) return;
-      const payload = JSON.stringify({ event, props });
-      try {
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(ANALYTICS_ENDPOINT, new Blob([payload], { type: "application/json" }));
-          return;
-        }
-        fetch(ANALYTICS_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: payload,
-          keepalive: true
-        }).catch(() => {});
-      } catch (err) {
-        // аналитика не должна влиять на генерацию
-      }
+      if (window.WarpGenAnalytics) window.WarpGenAnalytics.trackEvent(event, props);
     }
 
     // Сохранение выбранных настроек между визитами (без ключей и WARP+ лицензии)
@@ -2093,9 +2167,17 @@ rules:
       if (e.key === "Escape") closeQrModal();
     });
 
+    function applyFormatFromQuery() {
+      const format = new URLSearchParams(location.search).get("format");
+      if (["amneziawg", "wireguard", "clash", "singbox"].includes(format)) {
+        selectProtocol(format);
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       injectCanonical();
       applyStoredSettings(loadStoredSettings());
+      applyFormatFromQuery();
       settingsReady = true;
       renderConfig();
       fetchPublicIP();

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MCGLHBH4');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clash WARP Config — YAML for Clash Verge and Mihomo | WarpGen</title>
+  <meta name="description" content="Generate a Clash WARP config: warp-clash.yaml with a WireGuard proxy, PROXY group, rules and DNS for Clash Verge and Mihomo." />
+  <meta name="keywords" content="clash warp config, clash verge warp, mihomo warp yaml, clash warp generator, warp-clash.yaml" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306b6d4'/%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z' fill='%2309090b'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WarpGen" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Clash WARP Config — YAML for Clash Verge and Mihomo | WarpGen" />
+  <meta property="og:description" content="Generate a Clash WARP config: warp-clash.yaml with a WireGuard proxy, PROXY group, rules and DNS for Clash Verge and Mihomo." />
+  <meta property="og:url" content="https://warpgenerator.vercel.app/en/clash-warp-config" />
+  <meta property="og:image" content="https://warpgenerator.vercel.app/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Clash WARP Config — YAML for Clash Verge and Mihomo | WarpGen" />
+  <meta name="twitter:description" content="Generate a Clash WARP config: warp-clash.yaml with a WireGuard proxy, PROXY group, rules and DNS for Clash Verge and Mihomo." />
+  <meta name="twitter:image" content="https://warpgenerator.vercel.app/assets/og.png" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+  <link rel="canonical" href="https://warpgenerator.vercel.app/en/clash-warp-config" />
+  <link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/clash-warp-config" />
+  <link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/clash-warp-config" />
+  <link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/clash-warp-config" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <style>
+    body { background-color: #09090b; color: #e4e4e7; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+  </style>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Clash WARP Config",
+      "url": "https://warpgenerator.vercel.app/en/clash-warp-config",
+      "inLanguage": "en",
+      "description": "Generate a Clash WARP config: warp-clash.yaml with a WireGuard proxy, PROXY group, rules and DNS for Clash Verge and Mihomo.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "WarpGen",
+        "url": "https://warpgenerator.vercel.app/"
+      },
+      "dateModified": "2026-12-22"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://warpgenerator.vercel.app/en"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Clash WARP Config",
+          "item": "https://warpgenerator.vercel.app/en/clash-warp-config"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to generate a Clash WARP config",
+      "inLanguage": "en",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Step 1",
+          "text": "Open the generator and select the Clash / Mihomo tab."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Step 2",
+          "text": "Click Generate config. WarpGen registers a WARP device and builds YAML with the WireGuard proxy, PROXY group, MATCH rule and Cloudflare DNS."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Step 3",
+          "text": "Download warp-clash.yaml. Do not rename it to .conf — Clash expects YAML."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Step 4",
+          "text": "If the core fails to start, confirm the client is Mihomo-based and that WireGuard proxies are supported."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I paste a WireGuard WARP .conf into Clash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some cores can parse a WireGuard file, but reserved and DNS are easy to miss. warp-clash.yaml already includes the proxy, group, rules and DNS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Clash WARP config use AmneziaWG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It exposes WARP as type: wireguard with reserved. AmneziaWG parameters are not written into the YAML."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Clash client should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Clash Verge or another current Mihomo client. Older Clash for Windows builds may reject the reserved field."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is inside warp-clash.yaml?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A WireGuard proxy for WARP, PROXY / DIRECT groups, a default MATCH rule, and Cloudflare DNS with leak protection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Clash Verge use WARP and my own VPS together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. After import you can add the WARP proxy to a larger profile and split traffic with rules."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCGLHBH4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/en" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg aria-hidden="true" class="w-5 h-5 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none">Warp<span class="text-cyan-400">Gen</span></span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-0.5">Clash WARP Config</span>
+        </div>
+      </a>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/en" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Home</a>
+        <a href="/en?format=clash#generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition-colors">Generator</a>
+        <a href="/clash-warp-config" hreflang="ru" lang="ru" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Русский</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-10 space-y-8 sm:space-y-10">
+    <nav aria-label="Guides">
+      <ul class="flex flex-wrap gap-2 text-xs">
+        <li><a href="/en/warp-config-generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">WARP Config Generator</a></li><li><a href="/en/amneziawg-config-generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">AmneziaWG Config Generator</a></li><li><a href="/en/wireguard-warp-generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Cloudflare WARP WireGuard Config Generator</a></li><li><a href="/en/clash-warp-config" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300">Clash WARP Config</a></li><li><a href="/en/sing-box-warp-config" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Sing-box WARP Config</a></li>
+      </ul>
+    </nav>
+
+    <section class="space-y-3">
+      <p class="text-xs text-zinc-500"><a href="/en" class="hover:text-zinc-300">Home</a> / Clash WARP Config</p>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">Clash WARP Config</h1>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-3xl leading-relaxed">Download a ready Clash / Mihomo YAML that sends traffic through Cloudflare WARP. The file already contains proxies, a PROXY group, rules and DNS, so you do not have to convert a WireGuard .conf by hand.</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a href="/en?format=clash#generator" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-sm font-medium text-cyan-300 transition-all">Generate a Clash WARP config</a>
+      </div>
+      <p class="text-xs text-zinc-500">The button opens the generator with the Clash / Mihomo format already selected.</p>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">What problem a Clash WARP config solves</h2>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3"><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Clash users do not import WireGuard .conf files the way the WireGuard app does. They need a YAML profile: a proxy entry, a group to switch PROXY and DIRECT, and rules that decide what goes through WARP. Copying keys out of warp-wg.conf into Clash by hand is where reserved values and DNS settings usually get lost.</p><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">A Clash WARP config is also a routing tool, not only a tunnel. People use it when some traffic should stay direct and the rest should exit through Cloudflare, or when WARP is one hop in a longer chain. The generator writes that profile as warp-clash.yaml instead of leaving you with a bare peer file.</p></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Why Clash needs YAML rather than a WARP .conf</h2>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3"><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Clash Verge and Mihomo load profiles. A complete YAML can be imported, activated and switched to Rule mode without editing. That is the job of this page: produce the Clash-shaped WARP config, not another AmneziaWG tutorial.</p><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Know the limitation before you download. WarpGen’s Clash export is plain WireGuard with a reserved field. It does not embed AmneziaWG junk packets. If your provider blocks WireGuard, generate the AmneziaWG .conf for an AmneziaWG client, or keep Clash for networks where WireGuard still connects.</p></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Clients that import a Clash WARP config</h2>
+      <p class="text-sm text-zinc-400">Use a current Mihomo-based client. Older Clash cores often fail on WireGuard or reserved.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">Clash Verge</h3><p class="text-xs text-zinc-400 leading-relaxed">Import warp-clash.yaml under Profiles, activate it, then use Rule mode.</p></div><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">Mihomo / Clash Meta</h3><p class="text-xs text-zinc-400 leading-relaxed">The same YAML works with Mihomo cores that support type: wireguard and reserved.</p></div><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">Clash for Windows</h3><p class="text-xs text-zinc-400 leading-relaxed">Older builds may reject reserved. Prefer Mihomo or Clash Verge if the profile will not load.</p></div><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">Not a substitute for AmneziaWG</h3><p class="text-xs text-zinc-400 leading-relaxed">If you need DPI obfuscation, this YAML is the wrong file. Download warp-amneziawg.conf instead.</p></div></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">How to generate a Clash WARP config</h2>
+      <ol class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed"><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">01</span><span>Open the generator and select the Clash / Mihomo tab.</span></li><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">02</span><span>Click Generate config. WarpGen registers a WARP device and builds YAML with the WireGuard proxy, PROXY group, MATCH rule and Cloudflare DNS.</span></li><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">03</span><span>Download warp-clash.yaml. Do not rename it to .conf — Clash expects YAML.</span></li><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">04</span><span>If the core fails to start, confirm the client is Mihomo-based and that WireGuard proxies are supported.</span></li></ol>
+      <a href="/en?format=clash#generator" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-sm font-medium text-cyan-300 transition-all">Generate a Clash WARP config</a>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">How to import the Clash WARP profile</h2>
+      <ul class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-zinc-400 leading-relaxed"><li class="flex gap-2"><span class="text-cyan-400">•</span><span>Open Clash Verge or another Mihomo client and go to Profiles.</span></li><li class="flex gap-2"><span class="text-cyan-400">•</span><span>Import warp-clash.yaml as a local profile and activate it.</span></li><li class="flex gap-2"><span class="text-cyan-400">•</span><span>Switch the outbound mode to Rule so the MATCH rule can send traffic through WARP.</span></li><li class="flex gap-2"><span class="text-cyan-400">•</span><span>Check the IP widget on the generator. If the address did not move to Cloudflare, the profile is not actually selected or the WireGuard handshake failed.</span></li></ul>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Clash WARP problems and fixes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">YAML imports, but traffic stays direct</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">The client is still in Direct or Global with the wrong group. Activate the profile and use Rule mode with the PROXY group.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">Core error about reserved or wireguard</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Update to Clash Verge or Mihomo. Old Clash for Windows builds often lack reserved support.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">Need obfuscation against DPI</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">This YAML cannot add Jc/Jmin/Jmax. Use the AmneziaWG config in an AmneziaWG app.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">Want WARP as one hop in a chain</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Import the YAML, then extend proxy-groups yourself. The generated file is a complete starting profile, not a locked subscription.</p></div></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Clash WARP config FAQ</h2>
+      <div class="space-y-3"><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Can I paste a WireGuard WARP .conf into Clash?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Some cores can parse a WireGuard file, but reserved and DNS are easy to miss. warp-clash.yaml already includes the proxy, group, rules and DNS.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Does the Clash WARP config use AmneziaWG?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">No. It exposes WARP as type: wireguard with reserved. AmneziaWG parameters are not written into the YAML.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Which Clash client should I use?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Clash Verge or another current Mihomo client. Older Clash for Windows builds may reject the reserved field.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">What is inside warp-clash.yaml?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">A WireGuard proxy for WARP, PROXY / DIRECT groups, a default MATCH rule, and Cloudflare DNS with leak protection.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Can Clash Verge use WARP and my own VPS together?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Yes. After import you can add the WARP proxy to a larger profile and split traffic with rules.</p></div></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Other WARP tool guides</h2>
+      <ul class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 text-sm"><li><a class="text-cyan-300 hover:underline" href="/en/warp-config-generator">WARP Config Generator</a></li><li><a class="text-cyan-300 hover:underline" href="/en/amneziawg-config-generator">AmneziaWG Config Generator</a></li><li><a class="text-cyan-300 hover:underline" href="/en/wireguard-warp-generator">Cloudflare WARP WireGuard Config Generator</a></li><li><a class="text-cyan-300 hover:underline" href="/en/sing-box-warp-config">Sing-box WARP Config</a></li></ul>
+    </section>
+
+    <section class="rounded-2xl border border-cyan-500/25 bg-zinc-900/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-base font-semibold text-white">Generate a Clash WARP config</p>
+        <p class="text-xs text-zinc-400">The button opens the generator with the Clash / Mihomo format already selected.</p>
+      </div>
+      <a href="/en?format=clash#generator" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-sm transition-all">Generator</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-3 text-xs text-zinc-500">
+      <p>WarpGen · <a href="/en" class="text-cyan-400 hover:underline">warpgenerator.vercel.app</a></p>
+      <p class="text-[11px] leading-relaxed text-zinc-600 max-w-4xl">WarpGen is an unofficial tool. It is not affiliated with, endorsed or sponsored by Cloudflare, Inc. Cloudflare and Cloudflare WARP are trademarks of Cloudflare, Inc.</p>
+    </div>
+  </footer>
+  <script src="/assets/analytics.js"></script>
+  <script src="/assets/ads.js" defer></script>
+</body>
+</html>

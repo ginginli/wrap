@@ -1,7 +1,7 @@
 /** Конфиг для сборки статического CSS: npx tailwindcss -c tailwind.config.js -i assets/input.css -o assets/tailwind.css --minify */
 module.exports = {
   darkMode: "class",
-  content: ["./index.html", "./en/index.html", "./assets/ads.js", "./404.html"],
+  content: ["./**/*.html", "./assets/ads.js", "./assets/analytics.js"],
   theme: {
     extend: {
       fontFamily: {

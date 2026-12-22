@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l !== 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-MCGLHBH4');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конфиг Sing-box WARP — JSON с tun и WireGuard | WarpGen</title>
+  <meta name="description" content="Сгенерируйте конфиг Sing-box WARP: warp-singbox.json с tun-входом, исходящим WireGuard, полем reserved и DNS Cloudflare." />
+  <meta name="keywords" content="sing-box warp конфиг, sing-box warp json, nekobox warp, sing-box wireguard warp, warp-singbox.json" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306b6d4'/%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z' fill='%2309090b'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WarpGen" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Конфиг Sing-box WARP — JSON с tun и WireGuard | WarpGen" />
+  <meta property="og:description" content="Сгенерируйте конфиг Sing-box WARP: warp-singbox.json с tun-входом, исходящим WireGuard, полем reserved и DNS Cloudflare." />
+  <meta property="og:url" content="https://warpgenerator.vercel.app/sing-box-warp-config" />
+  <meta property="og:image" content="https://warpgenerator.vercel.app/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Конфиг Sing-box WARP — JSON с tun и WireGuard | WarpGen" />
+  <meta name="twitter:description" content="Сгенерируйте конфиг Sing-box WARP: warp-singbox.json с tun-входом, исходящим WireGuard, полем reserved и DNS Cloudflare." />
+  <meta name="twitter:image" content="https://warpgenerator.vercel.app/assets/og.png" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+  <link rel="canonical" href="https://warpgenerator.vercel.app/sing-box-warp-config" />
+  <link rel="alternate" hreflang="ru" href="https://warpgenerator.vercel.app/sing-box-warp-config" />
+  <link rel="alternate" hreflang="en" href="https://warpgenerator.vercel.app/en/sing-box-warp-config" />
+  <link rel="alternate" hreflang="x-default" href="https://warpgenerator.vercel.app/sing-box-warp-config" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/tailwind.css" />
+  <style>
+    body { background-color: #09090b; color: #e4e4e7; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+  </style>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Конфиг Sing-box WARP",
+      "url": "https://warpgenerator.vercel.app/sing-box-warp-config",
+      "inLanguage": "ru",
+      "description": "Сгенерируйте конфиг Sing-box WARP: warp-singbox.json с tun-входом, исходящим WireGuard, полем reserved и DNS Cloudflare.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "WarpGen",
+        "url": "https://warpgenerator.vercel.app/"
+      },
+      "dateModified": "2026-12-22"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://warpgenerator.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Конфиг Sing-box WARP",
+          "item": "https://warpgenerator.vercel.app/sing-box-warp-config"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Как сгенерировать конфиг Sing-box WARP",
+      "inLanguage": "ru",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Шаг 1",
+          "text": "Откройте генератор и выберите вкладку Sing-box."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Шаг 2",
+          "text": "Нажмите «Сгенерировать конфиг». WarpGen регистрирует устройство WARP и записывает JSON с tun, исходящим WireGuard, reserved и DNS через https://1.1.1.1/dns-query."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Шаг 3",
+          "text": "Скачайте warp-singbox.json."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Шаг 4",
+          "text": "Если для цепочки нужен только outbound, сгенерируйте тот же файл и скопируйте WireGuard outbound в существующий конфиг."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Есть ли в конфиге Sing-box WARP tun-вход?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. warp-singbox.json — полный профиль с tun, исходящим WireGuard, DNS и маршрутом по умолчанию через WARP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли sing-box-lx или другая ветка с AmneziaWG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для этого файла нет. Официальный sing-box принимает обычный WireGuard outbound, который пишет WarpGen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Импортирует ли NekoBox этот JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Импортируйте warp-singbox.json, разрешите VPN и подключитесь."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Поле reserved записано?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Исходящий WireGuard содержит reserved, полученные при регистрации устройства WARP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли использовать WARP как второй outbound Sing-box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Сгенерируйте JSON, перенесите WireGuard outbound в существующий конфиг и разведите трафик правилами route."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCGLHBH4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg aria-hidden="true" class="w-5 h-5 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none">Warp<span class="text-cyan-400">Gen</span></span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-0.5">Конфиг Sing-box WARP</span>
+        </div>
+      </a>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="/" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Главная</a>
+        <a href="/?format=singbox#generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition-colors">Генератор</a>
+        <a href="/en/sing-box-warp-config" hreflang="en" lang="en" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-10 space-y-8 sm:space-y-10">
+    <nav aria-label="Инструкции">
+      <ul class="flex flex-wrap gap-2 text-xs">
+        <li><a href="/warp-config-generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Генератор конфигов WARP</a></li><li><a href="/amneziawg-config-generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Генератор конфигов AmneziaWG</a></li><li><a href="/wireguard-warp-generator" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Генератор WireGuard-конфига Cloudflare WARP</a></li><li><a href="/clash-warp-config" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Конфиг Clash WARP</a></li><li><a href="/sing-box-warp-config" class="inline-flex items-center px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/40 text-cyan-300">Конфиг Sing-box WARP</a></li>
+      </ul>
+    </nav>
+
+    <section class="space-y-3">
+      <p class="text-xs text-zinc-500"><a href="/" class="hover:text-zinc-300">Главная</a> / Конфиг Sing-box WARP</p>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">Конфиг Sing-box WARP</h1>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-3xl leading-relaxed">Скачайте полный JSON-профиль Sing-box, который поднимает tun и пускает трафик через Cloudflare WARP. Исходящий канал — обычный WireGuard с reserved, готовый для sing-box и NekoBox.</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a href="/?format=singbox#generator" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-sm font-medium text-cyan-300 transition-all">Сгенерировать конфиг Sing-box WARP</a>
+      </div>
+      <p class="text-xs text-zinc-500">Кнопка открывает генератор с уже выбранным форматом Sing-box.</p>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Какую задачу закрывает конфиг Sing-box WARP</h2>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3"><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Sing-box не загружает WireGuard .conf как полный клиентский профиль. Ему нужен JSON: inbounds, outbounds, DNS и route. Если собирать это вручную из ключей WARP, придётся описать tun-вход, исходящий wireguard, поле reserved и маршрут по умолчанию и не потерять запятую. Генератор конфига Sing-box WARP как раз отдаёт такой JSON одним файлом.</p><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Вторая задача — цепочка. Во многих схемах Sing-box уже есть VLESS или другой исходящий канал. WARP можно поставить рядом как ещё один outbound, а правилами route решить, какой трафик выходит через Cloudflare. Стартовать с warp-singbox.json быстрее, чем каждый раз собирать WireGuard outbound из .conf.</p></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Почему Sing-box нужен JSON, а не .conf от WARP</h2>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3"><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Приложению WireGuard нужны блоки [Interface] и [Peer]. Sing-box нужен документ с inbounds: tun и type: wireguard. Это разные задачи. Страница для тех, кто уже использует sing-box, NekoBox или похожий GUI и хочет профиль WARP, который ядро примет.</p><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Официальное ядро sing-box принимает такой outbound. Для этого файла не нужна ветка с AmneziaWG вроде sing-box-lx, потому что JSON — обычный WireGuard. Если нужны именно junk-пакеты, берите конфиг AmneziaWG и клиент AmneziaWG, а не пытайтесь вписать эти поля в Sing-box.</p></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Какие клиенты импортируют конфиг Sing-box WARP</h2>
+      <p class="text-sm text-zinc-400">Любой GUI или ядро, которое запускает официальный JSON Sing-box, может использовать этот профиль после разрешения tun.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">sing-box</h3><p class="text-xs text-zinc-400 leading-relaxed">Запустите или импортируйте warp-singbox.json. В профиле есть tun, DNS и маршрут по умолчанию через WARP.</p></div><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">NekoBox и похожие GUI</h3><p class="text-xs text-zinc-400 leading-relaxed">Импортируйте JSON, выдайте разрешение VPN и подключитесь.</p></div><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">Уже собранные цепочки Sing-box</h3><p class="text-xs text-zinc-400 leading-relaxed">Исходящий WireGuard можно перенести в более крупный конфиг, если WARP — лишь один из выходов.</p></div><div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5"><h3 class="font-semibold text-white text-sm">Не профиль AmneziaWG</h3><p class="text-xs text-zinc-400 leading-relaxed">Поля jc, jmin, jmax, s1, s2 и h1 в JSON не записываются. Если нужна обфускация, используйте AmneziaWG.</p></div></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Как сгенерировать конфиг Sing-box WARP</h2>
+      <ol class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed"><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">01</span><span>Откройте генератор и выберите вкладку Sing-box.</span></li><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">02</span><span>Нажмите «Сгенерировать конфиг». WarpGen регистрирует устройство WARP и записывает JSON с tun, исходящим WireGuard, reserved и DNS через https://1.1.1.1/dns-query.</span></li><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">03</span><span>Скачайте warp-singbox.json.</span></li><li class="flex gap-3"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">04</span><span>Если для цепочки нужен только outbound, сгенерируйте тот же файл и скопируйте WireGuard outbound в существующий конфиг.</span></li></ol>
+      <a href="/?format=singbox#generator" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-sm font-medium text-cyan-300 transition-all">Сгенерировать конфиг Sing-box WARP</a>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Как импортировать JSON Sing-box WARP</h2>
+      <ul class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-zinc-400 leading-relaxed"><li class="flex gap-2"><span class="text-cyan-400">•</span><span>В NekoBox или другом GUI импортируйте warp-singbox.json как профиль или локальный конфиг.</span></li><li class="flex gap-2"><span class="text-cyan-400">•</span><span>Разрешите VPN / tun, когда система спросит.</span></li><li class="flex gap-2"><span class="text-cyan-400">•</span><span>Запустите профиль и проверьте, что трафик выходит через Cloudflare.</span></li><li class="flex gap-2"><span class="text-cyan-400">•</span><span>На компьютере укажите ядру sing-box этот JSON и запустите его с правом создать tun-интерфейс.</span></li></ul>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Проблемы Sing-box с WARP и что делать</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">Ядро стартует, но туннеля нет</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Tun-входу нужно разрешение ОС. Выдайте доступ VPN и запустите профиль снова.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">JSON не принимается</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Проверьте, что импортирован warp-singbox.json, а не YAML Clash или .conf WireGuard. Sing-box ждёт JSON.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">Нужны junk-пакеты</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">JSON Sing-box WARP от WarpGen — обычный WireGuard. Для обфускации перейдите на AmneziaWG.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm">Рукопожатие не проходит</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Смените порт endpoint WARP и сгенерируйте снова. Здесь действуют те же запасные порты 2408 / 1701 / 4500.</p></div></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Вопросы о конфиге Sing-box WARP</h2>
+      <div class="space-y-3"><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Есть ли в конфиге Sing-box WARP tun-вход?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Да. warp-singbox.json — полный профиль с tun, исходящим WireGuard, DNS и маршрутом по умолчанию через WARP.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Нужен ли sing-box-lx или другая ветка с AmneziaWG?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Для этого файла нет. Официальный sing-box принимает обычный WireGuard outbound, который пишет WarpGen.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Импортирует ли NekoBox этот JSON?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Да. Импортируйте warp-singbox.json, разрешите VPN и подключитесь.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Поле reserved записано?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Да. Исходящий WireGuard содержит reserved, полученные при регистрации устройства WARP.</p></div><div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2"><h3 class="font-semibold text-white text-sm sm:text-base">Можно ли использовать WARP как второй outbound Sing-box?</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Да. Сгенерируйте JSON, перенесите WireGuard outbound в существующий конфиг и разведите трафик правилами route.</p></div></div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Другие инструкции по WARP</h2>
+      <ul class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2 text-sm"><li><a class="text-cyan-300 hover:underline" href="/warp-config-generator">Генератор конфигов WARP</a></li><li><a class="text-cyan-300 hover:underline" href="/amneziawg-config-generator">Генератор конфигов AmneziaWG</a></li><li><a class="text-cyan-300 hover:underline" href="/wireguard-warp-generator">Генератор WireGuard-конфига Cloudflare WARP</a></li><li><a class="text-cyan-300 hover:underline" href="/clash-warp-config">Конфиг Clash WARP</a></li></ul>
+    </section>
+
+    <section class="rounded-2xl border border-cyan-500/25 bg-zinc-900/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-base font-semibold text-white">Сгенерировать конфиг Sing-box WARP</p>
+        <p class="text-xs text-zinc-400">Кнопка открывает генератор с уже выбранным форматом Sing-box.</p>
+      </div>
+      <a href="/?format=singbox#generator" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-sm transition-all">Генератор</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-3 text-xs text-zinc-500">
+      <p>WarpGen · <a href="/" class="text-cyan-400 hover:underline">warpgenerator.vercel.app</a></p>
+      <p class="text-[11px] leading-relaxed text-zinc-600 max-w-4xl">WarpGen — неофициальный инструмент. Он не связан с Cloudflare, Inc., не одобрен и не спонсируется ею. Cloudflare и Cloudflare WARP — товарные знаки Cloudflare, Inc.</p>
+    </div>
+  </footer>
+  <script src="/assets/analytics.js"></script>
+  <script src="/assets/ads.js" defer></script>
+</body>
+</html>

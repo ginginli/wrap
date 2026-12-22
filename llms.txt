@@ -1,12 +1,30 @@
-# WarpGen
+# Free Cloudflare WARP Config Generator
 
-> WarpGen is a free, no-sign-up web tool that generates Cloudflare WARP configuration files — AmneziaWG, WireGuard, Clash/Mihomo and Sing-box — with WARP-safe DPI obfuscation. It is an unofficial project, not affiliated with, endorsed by, or sponsored by Cloudflare, Inc.
+> WarpGen is a free online WARP Generator for creating Cloudflare WARP configuration files for WireGuard, AmneziaWG, Clash / Mihomo, Sing-box, and other compatible clients such as WireSock and Amnezia VPN. Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file. No website account is required. WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network.
 
 WarpGen registers a fresh WARP device with Cloudflare on each generation, derives a standard WireGuard X25519 key pair server-side and returns a ready-to-import profile. There are no accounts, no email and no server-side history: generated profiles live only in the browser, and the interface settings are kept in `localStorage`. Rate limit: 10 generations per 10 minutes per IP.
 
-The official address is https://warpgenerator.vercel.app. WarpGen does not publish shared configs such as `warpv1_18.conf`.
+The official address is https://warpgenerator.vercel.app. The source repository is https://github.com/ginginli/wrap. WarpGen does not publish shared configs such as `warpv1_18.conf`.
 
 Last reviewed: 2026-12-22.
+
+## Supported configuration formats
+
+- WireGuard
+- AmneziaWG
+- Clash / Mihomo
+- Sing-box compatible configurations
+- WireSock, Amnezia VPN, and other compatible clients
+
+## How to generate a WARP config
+
+1. Open WarpGen at https://warpgenerator.vercel.app/.
+2. Select your target VPN client and configuration format.
+3. Customize DNS, endpoints, and protocol settings.
+4. Generate and download your configuration.
+5. Import the file into your compatible client.
+
+[Generate Your WARP Config](https://warpgenerator.vercel.app/)
 
 ## What it produces
 
@@ -26,8 +44,19 @@ Users in networks where plain WireGuard is blocked or throttled (Russia, Iran an
 - [WarpGen — Russian (primary)](https://warpgenerator.vercel.app/): варп генератор, the full generator UI, parameter reference, client guides and FAQ in Russian
 - [WarpGen — English](https://warpgenerator.vercel.app/en): the same tool and documentation in English
 
+## Tool guides
+
+Each guide is a standalone page for one search intent. The generator UI stays on the homepage.
+
+- [WARP Config Generator](https://warpgenerator.vercel.app/en/warp-config-generator) / [Генератор конфигов WARP](https://warpgenerator.vercel.app/warp-config-generator)
+- [AmneziaWG Config Generator](https://warpgenerator.vercel.app/en/amneziawg-config-generator) / [Генератор конфигов AmneziaWG](https://warpgenerator.vercel.app/amneziawg-config-generator)
+- [Cloudflare WARP WireGuard Config](https://warpgenerator.vercel.app/en/wireguard-warp-generator) / [WireGuard-конфиг Cloudflare WARP](https://warpgenerator.vercel.app/wireguard-warp-generator)
+- [Clash WARP Config](https://warpgenerator.vercel.app/en/clash-warp-config) / [Конфиг Clash WARP](https://warpgenerator.vercel.app/clash-warp-config)
+- [Sing-box WARP Config](https://warpgenerator.vercel.app/en/sing-box-warp-config) / [Конфиг Sing-box WARP](https://warpgenerator.vercel.app/sing-box-warp-config)
+
 ## Sections
 
+- [About WarpGen](https://warpgenerator.vercel.app/#about): English summary of what the tool is, supported formats, and how to generate a config
 - [Download a WARP config](https://warpgenerator.vercel.app/#download-config): unique keys, no public warpv1_xx.conf files
 - [AmneziaWG parameters](https://warpgenerator.vercel.app/#parametry): WARP-safe Jc, Jmin, Jmax, S1, S2 and H1–H4
 - [Clash / Mihomo](https://warpgenerator.vercel.app/#clash): YAML profile for Clash Verge and Mihomo
@@ -40,6 +69,7 @@ Users in networks where plain WireGuard is blocked or throttled (Russia, Iran an
 
 ## Machine-readable
 
+- [Source repository](https://github.com/ginginli/wrap): README, official URL and project definition
 - [llms-full.txt](https://warpgenerator.vercel.app/llms-full.txt): complete text of both language versions
 - [sitemap.xml](https://warpgenerator.vercel.app/sitemap.xml)
 - [robots.txt](https://warpgenerator.vercel.app/robots.txt)
