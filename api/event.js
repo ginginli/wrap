@@ -69,7 +69,7 @@ const SOURCES = new Set([
   'utm',
 ]);
 const LANDING_RE =
-  /^\/(?:en(?:\/(?:warp-config-generator|amneziawg-config-generator|wireguard-warp-generator|clash-warp-config|sing-box-warp-config))?|(?:warp-config-generator|amneziawg-config-generator|wireguard-warp-generator|clash-warp-config|sing-box-warp-config))?$/;
+  /^\/(?:about|en(?:\/(?:warp-config-generator|amneziawg-config-generator|wireguard-warp-generator|clash-warp-config|sing-box-warp-config))?|(?:warp-config-generator|amneziawg-config-generator|wireguard-warp-generator|clash-warp-config|sing-box-warp-config))?$/;
 const LANGS = new Set(['ru', 'en', 'ru-RU', 'en-US', 'en-GB']);
 
 function bump(map, key) {
