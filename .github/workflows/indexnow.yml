@@ -1,0 +1,33 @@
+name: IndexNow Submission
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Wait for IndexNow key file
+        run: |
+          KEY="2e60c87bef3eb72c2bf24f095b44b68f"
+          URL="https://warpgenerator.vercel.app/${KEY}.txt"
+          for i in $(seq 1 24); do
+            BODY="$(curl -sSL --max-time 15 "$URL" | tr -d '\r\n' || true)"
+            if [ "$BODY" = "$KEY" ]; then
+              echo "Key file is live."
+              exit 0
+            fi
+            echo "Waiting for deploy ($i/24)..."
+            sleep 10
+          done
+          echo "Key file did not become available after deploy wait."
+          exit 1
+
+      - name: Submit sitemap URLs to IndexNow
+        run: bash submit-indexnow.sh
