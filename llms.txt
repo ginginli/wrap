@@ -1,10 +1,10 @@
-# Free Cloudflare WARP Config Generator
+# WarpGenerator – Independent Cloudflare WARP Config Generator
 
-> WarpGen is a free online WARP Generator for creating Cloudflare WARP configuration files for WireGuard, AmneziaWG, Clash / Mihomo, Sing-box, and other compatible clients such as WireSock and Amnezia VPN. Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file. No website account is required. WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network.
+> WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare. Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file. No website account is required. Generating a configuration does not guarantee connectivity on every network.
 
-WarpGen registers a fresh WARP device with Cloudflare on each generation, derives a standard WireGuard X25519 key pair server-side and returns a ready-to-import profile. There are no accounts, no email and no server-side history: generated profiles live only in the browser, and the interface settings are kept in `localStorage`. Rate limit: 10 generations per 10 minutes per IP.
+WarpGenerator registers a fresh WARP device with Cloudflare on each generation, derives a standard WireGuard X25519 key pair server-side and returns a ready-to-import profile. There are no accounts, no email and no server-side history: generated profiles live only in the browser, and the interface settings are kept in `localStorage`. Rate limit: 10 generations per 10 minutes per IP.
 
-The official address is https://warpgenerator.vercel.app. The source repository is https://github.com/ginginli/wrap. WarpGen does not publish shared configs such as `warpv1_18.conf`.
+The official address is https://warpgenerator.vercel.app. The source repository is https://github.com/ginginli/wrap. WarpGenerator does not publish shared configs such as `warpv1_18.conf`.
 
 Last reviewed: 2026-12-22.
 
@@ -18,7 +18,7 @@ Last reviewed: 2026-12-22.
 
 ## How to generate a WARP config
 
-1. Open WarpGen at https://warpgenerator.vercel.app/.
+1. Open WarpGenerator at https://warpgenerator.vercel.app/.
 2. Select your target VPN client and configuration format.
 3. Customize DNS, endpoints, and protocol settings.
 4. Generate and download your configuration.
@@ -41,8 +41,8 @@ Users in networks where plain WireGuard is blocked or throttled (Russia, Iran an
 
 ## Main pages
 
-- [WarpGen — Russian (primary)](https://warpgenerator.vercel.app/): варп генератор, the full generator UI, parameter reference, client guides and FAQ in Russian
-- [WarpGen — English](https://warpgenerator.vercel.app/en): the same tool and documentation in English
+- [WarpGenerator — Russian (primary)](https://warpgenerator.vercel.app/): варп генератор, the full generator UI, parameter reference, client guides and FAQ in Russian
+- [WarpGenerator — English](https://warpgenerator.vercel.app/en): the same tool and documentation in English
 - [About WarpGenerator](https://warpgenerator.vercel.app/about): official project identity, official website https://warpgenerator.vercel.app/, and domain clarification. WarpGenerator is independent and is not affiliated with Cloudflare. It is not warpgenerator.com.
 
 ## Tool guides

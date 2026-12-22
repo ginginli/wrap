@@ -1,12 +1,12 @@
-# WarpGen — full site content
+# WarpGenerator — full site content
 
 > Complete text of both language versions, extracted from https://warpgenerator.vercel.app on 2026-12-22.
-> WarpGen is an unofficial tool that generates Cloudflare WARP configuration files. It is not affiliated with, endorsed by or sponsored by Cloudflare, Inc.
+> WarpGenerator is an independent free online Cloudflare WARP configuration generator. It is not affiliated with warpgenerator.com or Cloudflare, Inc.
 > Source repository: https://github.com/ginginli/wrap
 
 ## Free Cloudflare WARP Config Generator
 
-WarpGen is a free online WARP Generator for creating Cloudflare WARP configuration files for WireGuard, AmneziaWG, Clash / Mihomo, Sing-box, and other compatible clients such as WireSock and Amnezia VPN.
+WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare.
 
 Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file for their preferred VPN client. Clash / Mihomo and Sing-box profiles also include a default route through WARP.
 
@@ -22,13 +22,13 @@ No website account is required.
 
 ### How to Generate a WARP Config
 
-1. Open WarpGen at https://warpgenerator.vercel.app/.
+1. Open WarpGenerator at https://warpgenerator.vercel.app/.
 2. Select your target VPN client and configuration format.
 3. Customize DNS, endpoints, and protocol settings.
 4. Generate and download your configuration.
 5. Import the file into your compatible client.
 
-WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
+WarpGenerator is an independent third-party tool. It is not affiliated with warpgenerator.com or Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
 
 [Generate Your WARP Config](https://warpgenerator.vercel.app/)
 
@@ -72,15 +72,17 @@ WarpGenerator is not affiliated with Cloudflare.
 
 Бесплатно • Без регистрации и персональных данных
 
-# Варп генератор — WarpGen
+# WarpGenerator — независимый генератор конфигов Cloudflare WARP
 
 Бесплатный онлайн варп генератор Cloudflare WARP: скачайте конфиг AmneziaWG (с обфускацией для обхода DPI), WireGuard , Clash / Mihomo и Sing-box с рабочими Endpoint IP.
 
+WarpGenerator — независимый бесплатный онлайн-генератор конфигураций Cloudflare WARP на warpgenerator.vercel.app. Не связан с warpgenerator.com и Cloudflare.
+
 ## Free Cloudflare WARP Config Generator
 
-A plain-language summary of WarpGen, the official tool at warpgenerator.vercel.app.
+A plain-language summary of WarpGenerator, the independent tool at warpgenerator.vercel.app.
 
-WarpGen is a free online WARP Generator for creating Cloudflare WARP configuration files for WireGuard, AmneziaWG, Clash / Mihomo, Sing-box, and other compatible clients such as WireSock and Amnezia VPN.
+WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare.
 
 Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file for their preferred VPN client. Clash / Mihomo and Sing-box profiles also include a default route through WARP.
 
@@ -96,13 +98,13 @@ No website account is required.
 
 ### How to Generate a WARP Config
 
-1. Open WarpGen at warpgenerator.vercel.app.
+1. Open WarpGenerator at warpgenerator.vercel.app.
 2. Select your target VPN client and configuration format.
 3. Customize DNS, endpoints, and protocol settings.
 4. Generate and download your configuration.
 5. Import the file into your compatible client.
 
-WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
+WarpGenerator is an independent third-party tool. It is not affiliated with warpgenerator.com or Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
 
 Generate Your WARP Config
 
@@ -408,15 +410,17 @@ WireSock подключается обычным WireGuard и не исполь�
 
 Free • No sign-up, no personal data
 
-# Free WARP Generator — WarpGen
+# WarpGenerator — Independent Cloudflare WARP Config Generator
 
 Free online WARP generator for Cloudflare WARP: download ready profiles for AmneziaWG (with DPI obfuscation), WireGuard , Clash / Mihomo and Sing-box with working endpoint IPs.
 
+WarpGenerator is an independent free online Cloudflare WARP configuration generator at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare.
+
 ## Free Cloudflare WARP Config Generator
 
-A plain-language summary of WarpGen, the official tool at warpgenerator.vercel.app.
+A plain-language summary of WarpGenerator, the independent tool at warpgenerator.vercel.app.
 
-WarpGen is a free online WARP Generator for creating Cloudflare WARP configuration files for WireGuard, AmneziaWG, Clash / Mihomo, Sing-box, and other compatible clients such as WireSock and Amnezia VPN.
+WarpGenerator is an independent free online Cloudflare WARP configuration generator for WireGuard, AmneziaWG, Clash, and Sing-box. Generate and download configs at warpgenerator.vercel.app. Not affiliated with warpgenerator.com or Cloudflare.
 
 Users can customize DNS, endpoints, MTU, and AmneziaWG protocol settings, then download a configuration file for their preferred VPN client. Clash / Mihomo and Sing-box profiles also include a default route through WARP.
 
@@ -432,13 +436,13 @@ No website account is required.
 
 ### How to Generate a WARP Config
 
-1. Open WarpGen at warpgenerator.vercel.app/en.
+1. Open WarpGenerator at warpgenerator.vercel.app/en.
 2. Select your target VPN client and configuration format.
 3. Customize DNS, endpoints, and protocol settings.
 4. Generate and download your configuration.
 5. Import the file into your compatible client.
 
-WarpGen is an independent third-party tool and is not affiliated with Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
+WarpGenerator is an independent third-party tool. It is not affiliated with warpgenerator.com or Cloudflare. Generating a configuration does not guarantee connectivity on every network. Source code: https://github.com/ginginli/wrap.
 
 Generate Your WARP Config
 
