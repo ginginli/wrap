@@ -17,9 +17,9 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WarpGen — WARP генератор конфигов AmneziaWG</title>
-  <meta name="description" content="Бесплатный онлайн WARP генератор: конфиги AmneziaWG, WireGuard, Clash и Sing-box за один клик, с обходом DPI и рабочими Endpoint." />
-  <meta name="keywords" content="варп генератор, WARP генератор, генератор конфигов варп, генератор конфигов warp, amneziawg конфиг, wireguard warp, warp generator, clash vpn, мой ip, проверить ip" />
+  <title>Варп генератор — WarpGen: конфиги Cloudflare WARP для AmneziaWG</title>
+  <meta name="description" content="Онлайн варп генератор: скачайте конфиг AmneziaWG, WireGuard, Clash и Sing-box. Cloudflare WARP, без регистрации, рабочие Endpoint." />
+  <meta name="keywords" content="варп генератор, WARP генератор, генератор конфигов варп, генератор конфигов warp, cloudflare warp генератор, amneziawg конфиг, amnezia vpn warp, скачать варп конфиг, wireguard warp, warp generator, clash verge, sing-box warp" />
   <meta name="theme-color" content="#09090b" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306b6d4'/%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z' fill='%2309090b'/%3E%3C/svg%3E" />
 
@@ -27,11 +27,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WarpGen" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="WarpGen — WARP Генератор: конфиги AmneziaWG, WireGuard, Clash и Sing-box" />
-  <meta property="og:description" content="Онлайн генератор конфигов WARP: ключи Cloudflare, обход DPI для AmneziaWG, готовые профили для Clash / Mihomo и Sing-box." />
+  <meta property="og:title" content="Варп генератор WarpGen — конфиги Cloudflare WARP для AmneziaWG, Clash и Sing-box" />
+  <meta property="og:description" content="Онлайн варп генератор: ключи Cloudflare WARP, обход DPI для AmneziaWG, готовые профили для Clash / Mihomo и Sing-box." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="WarpGen — конфиги AmneziaWG, WireGuard, Clash, Sing-box" />
-  <meta name="twitter:description" content="Бесплатно, без регистрации и логов. Сгенерируйте конфиг WARP за один клик." />
+  <meta name="twitter:title" content="Варп генератор WarpGen — AmneziaWG, WireGuard, Clash, Sing-box" />
+  <meta name="twitter:description" content="Бесплатно, без регистрации и логов. Сгенерируйте и скачайте конфиг WARP за один клик." />
   <meta property="og:image" content="https://warpgenerator.vercel.app/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -91,7 +91,7 @@
     "operatingSystem": "Any",
     "inLanguage": "ru",
     "url": "https://warpgenerator.vercel.app/",
-    "description": "Бесплатный онлайн генератор конфигов Cloudflare WARP для AmneziaWG, WireGuard, Clash / Mihomo и Sing-box.",
+    "description": "Бесплатный онлайн варп генератор конфигов Cloudflare WARP для AmneziaWG, WireGuard, Clash / Mihomo и Sing-box.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
   }
   </script>
@@ -113,7 +113,7 @@
       "name": "Какие параметры AmneziaWG лучше использовать в РФ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "По умолчанию генератор конфигов варп подставляет рабочие значения мусорных пакетов (Jc, Jmin, Jmax) и заголовков рукопожатия (H1–H4), которые маскируют трафик под обычный UDP. Если ваш провайдер ограничивает подключение, откройте «Расширенные настройки» и нажмите «Случайные параметры», а также попробуйте сменить порт Endpoint (например, на 1701 или 4500)."
+        "text": "Для Cloudflare WARP оставляйте S1 = S2 = 0 и H1–H4 = 1, 2, 3, 4: сервер Cloudflare принимает только стандартное рукопожатие WireGuard. Маскировку дают мусорные пакеты Jc, Jmin и Jmax. Если подключение не проходит, сначала смените порт Endpoint (1701 или 4500), затем нажмите «Случайные параметры»."
       }
     },
     {
@@ -145,7 +145,63 @@
       "name": "Можно ли импортировать конфиг в Clash / Mihomo или Sing-box?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. На вкладке Clash / Mihomo генератор выдаёт полный YAML с секциями proxies, proxy-groups и rules — его можно сохранить как отдельный профиль. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP; правила маршрутизации можно заменить под свою схему."
+        "text": "Да. На вкладке Clash / Mihomo генератор выдаёт полный YAML с секциями proxies, proxy-groups и rules — его можно сохранить как отдельный профиль. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP. Оба профиля используют обычный WireGuard без параметров AmneziaWG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где скачать конфиг варп?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На этой странице: нажмите «Сгенерировать конфиг», затем «Скачать файл». Готовых публичных конфигов здесь нет — каждый запуск создаёт ваш собственный ключ Cloudflare WARP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему нет файлов warpv1_18.conf?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "warpv1_18.conf, warpv1_52.conf и похожие имена — это чужие общие конфиги. WarpGen их не раздаёт: общий ключ быстрее отключают, и им пользуются другие люди. Чтобы получить новый варп, сгенерируйте конфиг заново."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Подходит ли конфиг для Amnezia VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Файл warp-amneziawg.conf и QR-код импортируются в клиент AmneziaWG и в приложение Amnezia VPN. Это один и тот же протокол AmneziaWG поверх Cloudflare WARP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как импортировать WARP в Sing-box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Выберите вкладку Sing-box, сгенерируйте конфиг и скачайте warp-singbox.json. Импортируйте файл в sing-box, NekoBox или другой GUI и разрешите VPN. Это стандартный WireGuard JSON без полей Jc и H1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли использовать конфиг в Clash Verge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Скачайте warp-clash.yaml, импортируйте его в профили Clash Verge или Mihomo и включите режим Rule. YAML подключает WARP как обычный WireGuard. Если нужен обход DPI, используйте конфиг AmneziaWG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Это зеркало другого варп генератора?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. Официальный адрес этого варп генератора — warpgenerator.vercel.app. Русская версия открывается на главной, английская — на /en."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Поможет ли игровой warp конфиг снизить пинг?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Иногда да, если маршрут провайдера до игрового сервера плохой: WARP меняет выходной IP на адрес Cloudflare. Более низкий пинг не гарантируется. Оставьте MTU 1280 и при проблемах смените порт Endpoint."
       }
     }
   ]
@@ -215,7 +271,7 @@
           <span class="font-bold text-base sm:text-lg tracking-tight text-white leading-none">
             Warp<span class="text-cyan-400">Gen</span>
           </span>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-0.5">WARP Генератор • AmneziaWG</span>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mt-0.5">Варп генератор • AmneziaWG</span>
         </div>
       </a>
 
@@ -251,10 +307,10 @@
         <span>Бесплатно • Без регистрации и персональных данных</span>
       </div>
       <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-        WarpGen <span class="text-zinc-500 font-normal">—</span> WARP Генератор
+        Варп генератор <span class="text-zinc-500 font-normal">—</span> WarpGen
       </h1>
       <p class="text-sm sm:text-base text-zinc-400 max-w-3xl">
-        Бесплатный онлайн варп генератор для мгновенного создания профилей <span class="text-zinc-200">AmneziaWG</span> (с обфускацией для обхода DPI), <span class="text-zinc-200">WireGuard</span>, <span class="text-zinc-200">Clash / Mihomo</span> и <span class="text-zinc-200">Sing-box</span> с рабочими Endpoint IP.
+        Бесплатный онлайн варп генератор Cloudflare WARP: скачайте конфиг <span class="text-zinc-200">AmneziaWG</span> (с обфускацией для обхода DPI), <span class="text-zinc-200">WireGuard</span>, <span class="text-zinc-200">Clash / Mihomo</span> и <span class="text-zinc-200">Sing-box</span> с рабочими Endpoint IP.
       </p>
     </section>
 
@@ -267,6 +323,7 @@
         <li><a href="#parametry" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Параметры</a></li>
         <li><a href="#my-ip" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Мой IP</a></li>
         <li><a href="#clash" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Clash VPN</a></li>
+        <li><a href="#singbox" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Sing-box</a></li>
         <li><a href="#wiresock" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">WireSock</a></li>
         <li><a href="#why-warp" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">Зачем нужен</a></li>
         <li><a href="#faq" class="inline-flex items-center px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-cyan-500/60 hover:text-white transition-colors">FAQ</a></li>
@@ -417,27 +474,27 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">S1</label>
-                  <input id="awg-s1" type="number" value="40" min="0" max="64" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                  <input id="awg-s1" type="number" value="0" min="0" max="64" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">S2</label>
-                  <input id="awg-s2" type="number" value="40" min="0" max="64" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                  <input id="awg-s2" type="number" value="0" min="0" max="64" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H1</label>
-                  <input id="awg-h1" type="number" value="123456789" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                  <input id="awg-h1" type="number" value="1" min="1" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H2</label>
-                  <input id="awg-h2" type="number" value="145678923" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                  <input id="awg-h2" type="number" value="2" min="1" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H3</label>
-                  <input id="awg-h3" type="number" value="167890234" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                  <input id="awg-h3" type="number" value="3" min="1" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[10px] font-mono text-zinc-500 mb-0.5">H4</label>
-                  <input id="awg-h4" type="number" value="189012345" min="5" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
+                  <input id="awg-h4" type="number" value="4" min="1" max="4294967295" oninput="renderConfig()" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-cyan-500 focus:outline-none" />
                 </div>
               </div>
             </div>
@@ -578,7 +635,7 @@
           <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono font-bold text-sm flex items-center justify-center">01</div>
           <h3 class="font-semibold text-white text-base">Создайте конфиг</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Нажмите «Сгенерировать конфиг» и выберите вкладку <span class="text-zinc-200 font-medium">AmneziaWG</span>.
+            Нажмите «Сгенерировать конфиг» и выберите вкладку <span class="text-zinc-200 font-medium">AmneziaWG</span>. Каждый запуск создаёт новый варп — свежие ключи, а не чужой файл.
           </p>
         </div>
 
@@ -596,8 +653,39 @@
           <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono font-bold text-sm flex items-center justify-center">03</div>
           <h3 class="font-semibold text-white text-base">Импортируйте и включите</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Импортируйте скачанный <code class="text-cyan-300">.conf</code> файл или отсканируйте QR-код и нажмите «Подключить».
+            Скачайте <code class="text-cyan-300">warp-amneziawg.conf</code> или отсканируйте QR-код и нажмите «Подключить». Для Clash сохраните <code class="text-cyan-300">warp-clash.yaml</code>, для Sing-box — <code class="text-cyan-300">warp-singbox.json</code>.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Скачать конфиг / уникальные ключи -->
+    <section id="download-config" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Скачать конфиг WARP: свой файл, а не публичные ключи</h2>
+        <p class="text-sm text-zinc-400">Где взять рабочий конфиг варп и почему не стоит скачивать чужие warpv1_18.conf.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-3">
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Запросы «скачать варп конфиги» и «сгенерировать варп» закрываются на этой странице: нажмите «Сгенерировать конфиг», затем «Скачать файл». Генератор регистрирует новое устройство Cloudflare WARP и отдаёт ваш личный профиль — <code class="text-cyan-300">warp-amneziawg.conf</code>, <code class="text-cyan-300">warp-wg.conf</code>, <code class="text-cyan-300">warp-clash.yaml</code> или <code class="text-cyan-300">warp-singbox.json</code>.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Файлы вида <code class="text-cyan-300">warpv1_18.conf</code> или <code class="text-cyan-300">warpv1_52.conf</code> и подборки «бесплатные публичные WireGuard-конфиги» — это чужие ключи. Их уже используют другие люди: скорость падает, устройство могут отключить, а трафик идёт через общий профиль. WarpGen такие файлы не раздаёт.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Если нужен «новый варп», просто сгенерируйте конфиг ещё раз. Официальный адрес этого варп генератора — <span class="text-zinc-200 font-medium">warpgenerator.vercel.app</span>.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">Что скачивается</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>AmneziaWG и Amnezia VPN — <code class="text-cyan-300">.conf</code> или QR</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>WireGuard и WireSock — <code class="text-cyan-300">warp-wg.conf</code></span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Clash Verge / Mihomo — YAML-профиль</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Sing-box — полный JSON с tun</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -606,12 +694,12 @@
     <section id="parametry" class="scroll-mt-20 space-y-5">
       <div class="space-y-1">
         <h2 class="text-xl sm:text-2xl font-bold text-white">Параметры AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4</h2>
-        <p class="text-sm text-zinc-400">Расшифровка полей из блока «Расширенные настройки» — зачем нужна обфускация и какие значения ставить при жёстком DPI.</p>
+        <p class="text-sm text-zinc-400">Расшифровка полей из блока «Расширенные настройки» — какие значения безопасны для Cloudflare WARP.</p>
       </div>
 
       <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
         <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-          <span class="text-zinc-200 font-medium">AmneziaWG</span> — форк WireGuard, который маскирует туннель под обычный UDP-трафик. Системы DPI узнают стандартный WireGuard по фиксированному размеру первого пакета рукопожатия, поэтому в AmneziaWG добавлены три группы параметров: мусорные пакеты (Jc, Jmin, Jmax), дополнительные заголовки (S1, S2) и подмена типов сообщений (H1–H4). Менять их нужно только если подключение не проходит.
+          <span class="text-zinc-200 font-medium">AmneziaWG</span> — форк WireGuard. Сервер Cloudflare WARP говорит на обычном WireGuard, поэтому для варп-конфига безопасны только клиентские мусорные пакеты (Jc, Jmin, Jmax). Поля S1, S2 и H1–H4 меняют само рукопожатие: если поставить нестандартные значения, Cloudflare такой пакет не примет. Генератор по умолчанию ставит S1 = S2 = 0 и H1–H4 = 1, 2, 3, 4.
         </p>
 
         <div class="overflow-x-auto">
@@ -647,19 +735,19 @@
                 <td class="py-2.5 pr-3 font-mono text-cyan-300">S1</td>
                 <td class="py-2.5 pr-3 font-mono">0–64</td>
                 <td class="py-2.5 pr-3">Дополнительный заголовок у init-пакета</td>
-                <td class="py-2.5">40</td>
+                <td class="py-2.5">0 — иначе Cloudflare WARP не примет рукопожатие</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-3 font-mono text-cyan-300">S2</td>
                 <td class="py-2.5 pr-3 font-mono">0–64</td>
                 <td class="py-2.5 pr-3">Дополнительный заголовок у response-пакета</td>
-                <td class="py-2.5">40</td>
+                <td class="py-2.5">0 — сервер WARP отвечает стандартным WireGuard</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-3 font-mono text-cyan-300">H1–H4</td>
-                <td class="py-2.5 pr-3 font-mono">5–4294967295</td>
-                <td class="py-2.5 pr-3">Подмена типов сообщений рукопожатия</td>
-                <td class="py-2.5">Случайные и не равные друг другу</td>
+                <td class="py-2.5 pr-3 font-mono">1–4 для WARP</td>
+                <td class="py-2.5 pr-3">Типы сообщений рукопожатия</td>
+                <td class="py-2.5">1, 2, 3, 4 — стандартные значения WireGuard</td>
               </tr>
             </tbody>
           </table>
@@ -669,7 +757,7 @@
           <div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5">
             <h3 class="font-semibold text-white text-sm">Пресеты</h3>
             <p class="text-xs text-zinc-400 leading-relaxed">
-              «Сбалансированный» — значения по умолчанию, подходят большинству провайдеров. «Строгий DPI» — больше мусора и заголовков. «Совместимость» — минимум обфускации для старых клиентов.
+              Все пресеты оставляют S1 = S2 = 0 и H1–H4 = 1…4, чтобы конфиг принимал Cloudflare WARP. «Сбалансированный» — значения по умолчанию. «Строгий DPI» — больше мусорных пакетов. «Совместимость» — минимум junk-пакетов.
             </p>
           </div>
           <div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 space-y-1.5">
@@ -687,7 +775,7 @@
         </div>
 
         <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-          Порядок действий при проблемах с подключением: сначала смените <span class="text-zinc-200 font-medium">Endpoint и порт</span>, затем нажмите «Случайные параметры», и только после этого меняйте MTU. Все параметры генерируются на клиенте и попадают прямо в <code class="text-cyan-300">.conf</code> — на сервере ничего настраивать не нужно.
+          Порядок действий при проблемах с подключением: сначала смените <span class="text-zinc-200 font-medium">Endpoint и порт</span>, затем нажмите «Случайные параметры» (меняются только Jc, Jmin и Jmax), и только после этого меняйте MTU. Не поднимайте S1/S2 и не подменяйте H1–H4, если подключаетесь к Cloudflare WARP.
         </p>
       </div>
     </section>
@@ -741,14 +829,17 @@
     <!-- Clash VPN (SEO: clash vpn) -->
     <section id="clash" class="scroll-mt-20 space-y-5">
       <div class="space-y-1">
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Clash VPN: конфиг WARP для Clash и Mihomo</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Clash VPN: конфиг WARP для Clash Verge и Mihomo</h2>
         <p class="text-sm text-zinc-400">Готовый YAML с секциями proxies, proxy-groups и rules — подходит для Mihomo, Clash Verge и Clash for Windows.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Clash VPN — это клиент с правилами маршрутизации: часть трафика идёт напрямую, часть — через прокси. Наш генератор собирает для WARP полный профиль: WireGuard-прокси, группу <code class="text-cyan-300">PROXY</code> и правило <code class="text-cyan-300">MATCH</code>, поэтому файл импортируется без ручной правки.
+            Clash VPN — это клиент с правилами маршрутизации: часть трафика идёт напрямую, часть — через прокси. Генератор конфига Clash Verge собирает для WARP полный профиль: WireGuard-прокси, группу <code class="text-cyan-300">PROXY</code> и правило <code class="text-cyan-300">MATCH</code>, поэтому файл импортируется без ручной правки.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Сейчас YAML отдаёт WARP как обычный <code class="text-cyan-300">type: wireguard</code> с полем <code class="text-cyan-300">reserved</code>. Параметры AmneziaWG (Jc, Jmin, Jmax) в Clash-профиль не записываются. Если провайдер режет WireGuard по DPI, скачайте <code class="text-cyan-300">warp-amneziawg.conf</code> и импортируйте его в клиент AmneziaWG.
           </p>
 
           <ol class="space-y-2 text-xs sm:text-sm text-zinc-400">
@@ -823,6 +914,48 @@
       </div>
     </section>
 
+    <!-- Sing-box (SEO: sing-box warp json) -->
+    <section id="singbox" class="scroll-mt-20 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Sing-box: JSON-конфиг WARP для WireGuard</h2>
+        <p class="text-sm text-zinc-400">Полный профиль с tun-входом, DNS Cloudflare и маршрутом по умолчанию через WARP.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-4">
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Вкладка Sing-box собирает JSON с <code class="text-cyan-300">inbounds: tun</code> и исходящим <code class="text-cyan-300">type: wireguard</code>. Это стандартный WireGuard до Cloudflare WARP: поля AmneziaWG (<code class="text-cyan-300">jc</code>, <code class="text-cyan-300">jmin</code>, <code class="text-cyan-300">jmax</code>, <code class="text-cyan-300">s1</code>, <code class="text-cyan-300">s2</code>, <code class="text-cyan-300">h1</code>) в файл не попадают. Официальное ядро sing-box принимает такой outbound; ветки с поддержкой AmneziaWG (например sing-box-lx) для этого профиля не обязательны.
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Если нужен именно обфусцированный туннель с junk-пакетами, используйте формат AmneziaWG и клиент AmneziaWG. Для цепочки WARP как второй выход JSON можно вставить как отдельный outbound и развести трафик правилами route.
+          </p>
+
+          <ol class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">1.</span><span>Выберите вкладку <span class="text-zinc-200 font-medium">Sing-box</span> и нажмите «Сгенерировать конфиг».</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">2.</span><span>Скачайте <code class="text-cyan-300">warp-singbox.json</code>.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">3.</span><span>Импортируйте файл в sing-box, NekoBox или другой GUI и разрешите VPN.</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400 font-mono text-[11px] mt-0.5 shrink-0">4.</span><span>Проверьте статус в виджете «Ваш IP» в шапке страницы.</span></li>
+          </ol>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="openSingboxGenerator()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-xs font-medium text-cyan-300 transition-all active:scale-95">
+              Открыть генератор Sing-box
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-3">
+          <h3 class="font-semibold text-white text-sm">Что внутри JSON</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400">
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">tun</code> — системный туннель</span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span><code class="text-cyan-300">wireguard</code> outbound с <code class="text-cyan-300">reserved</code></span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>DNS через <code class="text-cyan-300">https://1.1.1.1/dns-query</code></span></li>
+            <li class="flex gap-2"><span class="text-cyan-400">•</span><span>Без Jc / H1 — это обычный WireGuard, не AmneziaWG</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- Зачем нужен WARP (SEO: why) -->
     <section id="why-warp" class="scroll-mt-20 space-y-5">
       <div class="space-y-1">
@@ -834,7 +967,7 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2.5">
           <h3 class="font-semibold text-white text-base">Обход DPI без официального клиента</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Провайдеры блокируют стандартный WireGuard и домен WARP по признакам трафика. AmneziaWG добавляет мусорные пакеты (Jc, Jmin, Jmax) и подмену заголовков (H1–H4), поэтому подключение выглядит как обычный UDP.
+            Провайдеры блокируют стандартный WireGuard и домен WARP по признакам трафика. Для Cloudflare WARP клиент AmneziaWG добавляет мусорные пакеты (Jc, Jmin, Jmax) перед рукопожатием, поэтому начало сессии меньше похоже на обычный WireGuard.
           </p>
         </div>
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2.5">
@@ -846,9 +979,16 @@
         <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 space-y-2.5">
           <h3 class="font-semibold text-white text-base">Второй выход для цепочки</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Если вы используете VLESS + Reality на своём сервере, WARP-конфиг подключается как дополнительный исходящий (proxy-group в Clash или outbound в Sing-box) и разделяет трафик по правилам.
+            Если вы используете VLESS + Reality на своём сервере, WARP-конфиг подключается как дополнительный исходящий (proxy-group в Clash или outbound в Sing-box) и разделяет трафик по правилам. Страна выхода при этом остаётся адресом Cloudflare, а не выбранным вами VPN.
           </p>
         </div>
+      </div>
+
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-2">
+        <h3 class="font-semibold text-white text-sm">Игровой WARP-конфиг и пинг</h3>
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Игровой warp конфиг — это тот же профиль Cloudflare WARP: он меняет выходной IP и иногда помогает, если маршрут провайдера до игрового сервера плохой. Более низкий пинг не гарантируется. Оставьте MTU 1280; если туннель не поднимается, сначала смените порт Endpoint на 1701 или 4500.
+        </p>
       </div>
 
       <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 sm:p-6 space-y-2">
@@ -889,7 +1029,7 @@
             </svg>
           </button>
           <div id="faq-ans-1" role="region" aria-labelledby="faq-btn-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
-            По умолчанию генератор конфигов варп подставляет рабочие значения мусорных пакетов (Jc, Jmin, Jmax) и заголовков рукопожатия (H1–H4), которые маскируют трафик под обычный UDP. Если ваш провайдер ограничивает подключение, откройте «Расширенные настройки» и нажмите «Случайные параметры», а также попробуйте сменить порт Endpoint (например, на 1701 или 4500).
+            Для Cloudflare WARP оставляйте S1 = S2 = 0 и H1–H4 = 1, 2, 3, 4: сервер Cloudflare принимает только стандартное рукопожатие WireGuard. Маскировку дают мусорные пакеты Jc, Jmin и Jmax. Если подключение не проходит, сначала смените порт Endpoint (1701 или 4500), затем нажмите «Случайные параметры».
           </div>
         </div>
 
@@ -941,7 +1081,98 @@
             </svg>
           </button>
           <div id="faq-ans-5" role="region" aria-labelledby="faq-btn-5" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
-            Да. На вкладке <span class="text-zinc-200 font-medium">Clash / Mihomo</span> генератор выдаёт полный YAML с секциями <code class="text-cyan-300">proxies</code>, <code class="text-cyan-300">proxy-groups</code> и <code class="text-cyan-300">rules</code> — его можно сохранить как отдельный профиль. Для <span class="text-zinc-200 font-medium">Sing-box</span> доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP; правила маршрутизации можно заменить под свою схему.
+            Да. На вкладке <span class="text-zinc-200 font-medium">Clash / Mihomo</span> генератор выдаёт полный YAML с секциями <code class="text-cyan-300">proxies</code>, <code class="text-cyan-300">proxy-groups</code> и <code class="text-cyan-300">rules</code> — его можно сохранить как отдельный профиль. Для <span class="text-zinc-200 font-medium">Sing-box</span> доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP. Оба профиля используют обычный WireGuard без параметров AmneziaWG.
+          </div>
+        </div>
+
+        <!-- Вопрос 7 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-6" aria-expanded="false" aria-controls="faq-ans-6" onclick="toggleFaq(6)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Где скачать конфиг варп?</span>
+            <svg aria-hidden="true" focusable="false" id="faq-icon-6" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-6" role="region" aria-labelledby="faq-btn-6" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            На этой странице: нажмите «Сгенерировать конфиг», затем «Скачать файл». Готовых публичных конфигов здесь нет — каждый запуск создаёт ваш собственный ключ Cloudflare WARP.
+          </div>
+        </div>
+
+        <!-- Вопрос 8 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-7" aria-expanded="false" aria-controls="faq-ans-7" onclick="toggleFaq(7)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Почему нет файлов warpv1_18.conf?</span>
+            <svg aria-hidden="true" focusable="false" id="faq-icon-7" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-7" role="region" aria-labelledby="faq-btn-7" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            <code class="text-cyan-300">warpv1_18.conf</code>, <code class="text-cyan-300">warpv1_52.conf</code> и похожие имена — это чужие общие конфиги. WarpGen их не раздаёт: общий ключ быстрее отключают, и им пользуются другие люди. Чтобы получить новый варп, сгенерируйте конфиг заново.
+          </div>
+        </div>
+
+        <!-- Вопрос 9 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-8" aria-expanded="false" aria-controls="faq-ans-8" onclick="toggleFaq(8)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Подходит ли конфиг для Amnezia VPN?</span>
+            <svg aria-hidden="true" focusable="false" id="faq-icon-8" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-8" role="region" aria-labelledby="faq-btn-8" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Да. Файл <code class="text-cyan-300">warp-amneziawg.conf</code> и QR-код импортируются в клиент AmneziaWG и в приложение Amnezia VPN. Это один и тот же протокол AmneziaWG поверх Cloudflare WARP.
+          </div>
+        </div>
+
+        <!-- Вопрос 10 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-9" aria-expanded="false" aria-controls="faq-ans-9" onclick="toggleFaq(9)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Как импортировать WARP в Sing-box?</span>
+            <svg aria-hidden="true" focusable="false" id="faq-icon-9" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-9" role="region" aria-labelledby="faq-btn-9" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Выберите вкладку Sing-box, сгенерируйте конфиг и скачайте <code class="text-cyan-300">warp-singbox.json</code>. Импортируйте файл в sing-box, NekoBox или другой GUI и разрешите VPN. Это стандартный WireGuard JSON без полей Jc и H1.
+          </div>
+        </div>
+
+        <!-- Вопрос 11 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-10" aria-expanded="false" aria-controls="faq-ans-10" onclick="toggleFaq(10)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Можно ли использовать конфиг в Clash Verge?</span>
+            <svg aria-hidden="true" focusable="false" id="faq-icon-10" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-10" role="region" aria-labelledby="faq-btn-10" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Да. Скачайте <code class="text-cyan-300">warp-clash.yaml</code>, импортируйте его в профили Clash Verge или Mihomo и включите режим Rule. YAML подключает WARP как обычный WireGuard. Если нужен обход DPI, используйте конфиг AmneziaWG.
+          </div>
+        </div>
+
+        <!-- Вопрос 12 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-11" aria-expanded="false" aria-controls="faq-ans-11" onclick="toggleFaq(11)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Это зеркало другого варп генератора?</span>
+            <svg aria-hidden="true" focusable="false" id="faq-icon-11" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-11" role="region" aria-labelledby="faq-btn-11" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Нет. Официальный адрес этого варп генератора — <span class="text-zinc-200 font-medium">warpgenerator.vercel.app</span>. Русская версия открывается на главной, английская — на <a href="/en" class="text-cyan-300 hover:underline">/en</a>.
+          </div>
+        </div>
+
+        <!-- Вопрос 13 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/50 overflow-hidden">
+          <button type="button" id="faq-btn-12" aria-expanded="false" aria-controls="faq-ans-12" onclick="toggleFaq(12)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-800/40 transition-colors">
+            <span class="font-medium text-sm sm:text-base text-white">Поможет ли игровой warp конфиг снизить пинг?</span>
+            <svg aria-hidden="true" focusable="false" id="faq-icon-12" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="faq-ans-12" role="region" aria-labelledby="faq-btn-12" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/60 pt-3">
+            Иногда да, если маршрут провайдера до игрового сервера плохой: WARP меняет выходной IP на адрес Cloudflare. Более низкий пинг не гарантируется. Оставьте MTU 1280 и при проблемах смените порт Endpoint.
           </div>
         </div>
       </div>
@@ -972,7 +1203,7 @@
   <footer class="border-t border-zinc-800/80 bg-[#070709] mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <p class="text-center md:text-left leading-relaxed max-w-2xl">
-        Утилита для генерации конфигураций WireGuard и AmneziaWG. Подходит для сетевого тестирования и снижения пинга в играх.
+        Варп генератор WarpGen: официальный адрес warpgenerator.vercel.app. Утилита для генерации конфигураций WireGuard и AmneziaWG.
       </p>
       <a href="#telegram-channel" onclick="showToast('Ссылка на Telegram-канал — замените на ваш @username.'); return false;" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-cyan-400 font-medium transition-colors shrink-0">
         <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -1033,7 +1264,7 @@
     }
 
     // Сохранение выбранных настроек между визитами (без ключей и WARP+ лицензии)
-    const SETTINGS_KEY = "warpgen:settings:v1";
+    const SETTINGS_KEY = "warpgen:settings:v2";
     let settingsReady = false;
 
     function collectSettings() {
@@ -1144,12 +1375,12 @@
       const jc = document.getElementById("awg-jc").value || 5;
       const jmin = document.getElementById("awg-jmin").value || 64;
       const jmax = document.getElementById("awg-jmax").value || 512;
-      const s1 = document.getElementById("awg-s1").value || 40;
-      const s2 = document.getElementById("awg-s2").value || 40;
-      const h1 = document.getElementById("awg-h1").value || 123456789;
-      const h2 = document.getElementById("awg-h2").value || 145678923;
-      const h3 = document.getElementById("awg-h3").value || 167890234;
-      const h4 = document.getElementById("awg-h4").value || 189012345;
+      const s1 = document.getElementById("awg-s1").value || 0;
+      const s2 = document.getElementById("awg-s2").value || 0;
+      const h1 = document.getElementById("awg-h1").value || 1;
+      const h2 = document.getElementById("awg-h2").value || 2;
+      const h3 = document.getElementById("awg-h3").value || 3;
+      const h4 = document.getElementById("awg-h4").value || 4;
 
       if (currentProtocol === "amneziawg") {
         return `[Interface]
@@ -1540,6 +1771,17 @@ rules:
       root.style.scrollBehavior = prevBehavior;
     }
 
+    function openSingboxGenerator() {
+      selectProtocol("singbox");
+      const target = document.getElementById("generator");
+      if (!target) return;
+      const root = document.documentElement;
+      const prevBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView({ block: "start" });
+      root.style.scrollBehavior = prevBehavior;
+    }
+
     function handleEndpointChange() {
       const val = document.getElementById("endpoint-select").value;
       const customWrap = document.getElementById("custom-endpoint-wrapper");
@@ -1565,30 +1807,30 @@ rules:
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
+    function applyWarpSafeAwgHeaders() {
+      document.getElementById("awg-s1").value = 0;
+      document.getElementById("awg-s2").value = 0;
+      document.getElementById("awg-h1").value = 1;
+      document.getElementById("awg-h2").value = 2;
+      document.getElementById("awg-h3").value = 3;
+      document.getElementById("awg-h4").value = 4;
+    }
+
     function randomizeAwgParams() {
       const jmin = randInt(64, 256);
       document.getElementById("awg-jc").value = randInt(3, 10);
       document.getElementById("awg-jmin").value = jmin;
       document.getElementById("awg-jmax").value = Math.min(1024, randInt(jmin + 64, 768));
-      document.getElementById("awg-s1").value = randInt(10, 64);
-      document.getElementById("awg-s2").value = randInt(10, 64);
-
-      const used = new Set();
-      ["awg-h1", "awg-h2", "awg-h3", "awg-h4"].forEach((id) => {
-        let value = randInt(100000000, 200000000);
-        while (used.has(value)) value = randInt(100000000, 200000000);
-        used.add(value);
-        document.getElementById(id).value = value;
-      });
+      applyWarpSafeAwgHeaders();
 
       renderConfig();
       showToast("Параметры AmneziaWG обновлены!");
     }
 
     const AWG_PRESETS = {
-      balanced: { jc: 5, jmin: 64, jmax: 512, s1: 40, s2: 40, h: [123456789, 145678923, 167890234, 189012345] },
-      strict: { jc: 8, jmin: 128, jmax: 768, s1: 64, s2: 64, h: null },
-      compat: { jc: 3, jmin: 64, jmax: 256, s1: 0, s2: 0, h: [123456789, 145678923, 167890234, 189012345] }
+      balanced: { jc: 5, jmin: 64, jmax: 512, s1: 0, s2: 0, h: [1, 2, 3, 4] },
+      strict: { jc: 8, jmin: 128, jmax: 768, s1: 0, s2: 0, h: [1, 2, 3, 4] },
+      compat: { jc: 3, jmin: 64, jmax: 256, s1: 0, s2: 0, h: [1, 2, 3, 4] }
     };
 
     function applyAwgPreset(name) {
@@ -1601,18 +1843,7 @@ rules:
       document.getElementById("awg-s1").value = preset.s1;
       document.getElementById("awg-s2").value = preset.s2;
 
-      let headers = preset.h;
-      if (!headers) {
-        const used = new Set();
-        headers = [];
-        while (headers.length < 4) {
-          const value = randInt(100000000, 200000000);
-          if (!used.has(value)) {
-            used.add(value);
-            headers.push(value);
-          }
-        }
-      }
+      const headers = preset.h || [1, 2, 3, 4];
       headers.forEach((value, index) => {
         document.getElementById("awg-h" + (index + 1)).value = value;
       });

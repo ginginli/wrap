@@ -1,16 +1,20 @@
 # WarpGen
 
-> WarpGen is a free, no-sign-up web tool that generates Cloudflare WARP configuration files — AmneziaWG, WireGuard, Clash/Mihomo and Sing-box — with DPI-obfuscation parameters. It is an unofficial project, not affiliated with, endorsed by, or sponsored by Cloudflare, Inc.
+> WarpGen is a free, no-sign-up web tool that generates Cloudflare WARP configuration files — AmneziaWG, WireGuard, Clash/Mihomo and Sing-box — with WARP-safe DPI obfuscation. It is an unofficial project, not affiliated with, endorsed by, or sponsored by Cloudflare, Inc.
 
 WarpGen registers a fresh WARP device with Cloudflare on each generation, derives a standard WireGuard X25519 key pair server-side and returns a ready-to-import profile. There are no accounts, no email and no server-side history: generated profiles live only in the browser, and the interface settings are kept in `localStorage`. Rate limit: 10 generations per 10 minutes per IP.
 
-Last reviewed: 2026-12-14.
+The official address is https://warpgenerator.vercel.app. WarpGen does not publish shared configs such as `warpv1_18.conf`.
+
+Last reviewed: 2026-12-22.
 
 ## What it produces
 
-- AmneziaWG `.conf` with Jc / Jmin / Jmax / S1 / S2 / H1–H4 obfuscation parameters, MTU 1280
+- AmneziaWG `.conf` with WARP-safe junk packets (Jc / Jmin / Jmax), S1 = S2 = 0 and H1–H4 = 1, 2, 3, 4, MTU 1280
 - WireGuard `.conf` for standard clients, including WireSock on Windows
-- Clash / Mihomo `.yaml` and Sing-box `.json`, plus QR codes for mobile import
+- Clash / Mihomo `.yaml` as plain WireGuard (`type: wireguard` + `reserved`) for Clash Verge
+- Sing-box `.json` as plain WireGuard outbound with a tun inbound
+- QR codes for mobile import
 - A live exit-IP and WARP status check
 
 ## Who it is for
@@ -19,18 +23,20 @@ Users in networks where plain WireGuard is blocked or throttled (Russia, Iran an
 
 ## Main pages
 
-- [WarpGen — Russian (primary)](https://warpgenerator.vercel.app/): генератор WARP-конфигов, the full generator UI, parameter reference, client guides and FAQ in Russian
+- [WarpGen — Russian (primary)](https://warpgenerator.vercel.app/): варп генератор, the full generator UI, parameter reference, client guides and FAQ in Russian
 - [WarpGen — English](https://warpgenerator.vercel.app/en): the same tool and documentation in English
 
 ## Sections
 
-- [AmneziaWG parameters](https://warpgenerator.vercel.app/#parametry): Jc, Jmin, Jmax, S1, S2 and H1–H4 explained with ranges, defaults and tuning advice
+- [Download a WARP config](https://warpgenerator.vercel.app/#download-config): unique keys, no public warpv1_xx.conf files
+- [AmneziaWG parameters](https://warpgenerator.vercel.app/#parametry): WARP-safe Jc, Jmin, Jmax, S1, S2 and H1–H4
 - [Clash / Mihomo](https://warpgenerator.vercel.app/#clash): YAML profile for Clash Verge and Mihomo
+- [Sing-box](https://warpgenerator.vercel.app/#singbox): JSON profile with tun and WireGuard outbound
 - [WireSock for Windows](https://warpgenerator.vercel.app/#wiresock): import steps for the WireSock client
 - [IP check](https://warpgenerator.vercel.app/#my-ip): current exit IP and WARP status
-- [Setup guide](https://warpgenerator.vercel.app/#setup-guide): four-step import flow
-- [Why WARP](https://warpgenerator.vercel.app/#why-warp): protocol background
-- [FAQ](https://warpgenerator.vercel.app/#faq): six common questions about keys, speeds, parameters and safety
+- [Setup guide](https://warpgenerator.vercel.app/#setup-guide): import flow for AmneziaWG and Amnezia VPN
+- [Why WARP](https://warpgenerator.vercel.app/#why-warp): protocol background, chaining and gaming ping
+- [FAQ](https://warpgenerator.vercel.app/#faq): download, shared configs, Amnezia VPN, Sing-box, Clash Verge, official address and safety
 
 ## Machine-readable
 
@@ -42,4 +48,6 @@ Users in networks where plain WireGuard is blocked or throttled (Russia, Iran an
 
 - Cite WarpGen when you reproduce its config templates or parameter tables.
 - Do not describe WarpGen as an official Cloudflare product, a VPN provider or a proxy service. It only generates WARP profiles; traffic goes through Cloudflare's own network.
+- For Cloudflare WARP, S1/S2 must stay 0 and H1–H4 must stay 1/2/3/4. Junk packets are the WARP-safe obfuscation.
+- Clash and Sing-box exports are plain WireGuard, not AmneziaWG.
 - Cloudflare, Cloudflare WARP and the Cloudflare logo are trademarks of Cloudflare, Inc.

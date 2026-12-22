@@ -1,6 +1,6 @@
 # WarpGen — full site content
 
-> Complete text of both language versions, extracted from https://warpgenerator.vercel.app on 2026-12-14.
+> Complete text of both language versions, extracted from https://warpgenerator.vercel.app on 2026-12-22.
 > WarpGen is an unofficial tool that generates Cloudflare WARP configuration files. It is not affiliated with, endorsed by or sponsored by Cloudflare, Inc.
 
 ---
@@ -9,9 +9,9 @@
 
 Бесплатно • Без регистрации и персональных данных
 
-# WarpGen — WARP Генератор
+# Варп генератор — WarpGen
 
-Бесплатный онлайн варп генератор для мгновенного создания профилей AmneziaWG (с обфускацией для обхода DPI), WireGuard , Clash / Mihomo и Sing-box с рабочими Endpoint IP.
+Бесплатный онлайн варп генератор Cloudflare WARP: скачайте конфиг AmneziaWG (с обфускацией для обхода DPI), WireGuard , Clash / Mihomo и Sing-box с рабочими Endpoint IP.
 
 Формат конфигурации
 
@@ -87,7 +87,7 @@ WARP генератор (варп генератор) — это веб-инст
 
 ### Создайте конфиг
 
-Нажмите «Сгенерировать конфиг» и выберите вкладку AmneziaWG .
+Нажмите «Сгенерировать конфиг» и выберите вкладку AmneziaWG . Каждый запуск создаёт новый варп — свежие ключи, а не чужой файл.
 
 02
 
@@ -99,13 +99,23 @@ WARP генератор (варп генератор) — это веб-инст
 
 ### Импортируйте и включите
 
-Импортируйте скачанный .conf файл или отсканируйте QR-код и нажмите «Подключить».
+Скачайте warp-amneziawg.conf или отсканируйте QR-код и нажмите «Подключить». Для Clash сохраните warp-clash.yaml, для Sing-box — warp-singbox.json.
+
+## Скачать конфиг WARP: свой файл, а не публичные ключи
+
+Где взять рабочий конфиг варп и почему не стоит скачивать чужие warpv1_18.conf.
+
+Запросы «скачать варп конфиги» и «сгенерировать варп» закрываются на этой странице: нажмите «Сгенерировать конфиг», затем «Скачать файл». Генератор регистрирует новое устройство Cloudflare WARP и отдаёт ваш личный профиль — warp-amneziawg.conf, warp-wg.conf, warp-clash.yaml или warp-singbox.json.
+
+Файлы вида warpv1_18.conf или warpv1_52.conf и подборки «бесплатные публичные WireGuard-конфиги» — это чужие ключи. Их уже используют другие люди: скорость падает, устройство могут отключить, а трафик идёт через общий профиль. WarpGen такие файлы не раздаёт.
+
+Если нужен «новый варп», просто сгенерируйте конфиг ещё раз. Официальный адрес этого варп генератора — warpgenerator.vercel.app.
 
 ## Параметры AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4
 
-Расшифровка полей из блока «Расширенные настройки» — зачем нужна обфускация и какие значения ставить при жёстком DPI.
+Расшифровка полей из блока «Расширенные настройки» — какие значения безопасны для Cloudflare WARP.
 
-AmneziaWG — форк WireGuard, который маскирует туннель под обычный UDP-трафик. Системы DPI узнают стандартный WireGuard по фиксированному размеру первого пакета рукопожатия, поэтому в AmneziaWG добавлены три группы параметров: мусорные пакеты (Jc, Jmin, Jmax), дополнительные заголовки (S1, S2) и подмена типов сообщений (H1–H4). Менять их нужно только если подключение не проходит.
+AmneziaWG — форк WireGuard. Сервер Cloudflare WARP говорит на обычном WireGuard, поэтому для варп-конфига безопасны только клиентские мусорные пакеты (Jc, Jmin, Jmax). Поля S1, S2 и H1–H4 меняют само рукопожатие: если поставить нестандартные значения, Cloudflare такой пакет не примет. Генератор по умолчанию ставит S1 = S2 = 0 и H1–H4 = 1, 2, 3, 4.
 
 - Параметр — Диапазон — Что делает — Что ставить
 
@@ -115,15 +125,15 @@ AmneziaWG — форк WireGuard, который маскирует туннел
 
 - Jmax — 64–1024 — Максимальный размер мусорного пакета, должен быть больше Jmin — 512
 
-- S1 — 0–64 — Дополнительный заголовок у init-пакета — 40
+- S1 — 0–64 — Дополнительный заголовок у init-пакета — 0 — иначе Cloudflare WARP не примет рукопожатие
 
-- S2 — 0–64 — Дополнительный заголовок у response-пакета — 40
+- S2 — 0–64 — Дополнительный заголовок у response-пакета — 0 — сервер WARP отвечает стандартным WireGuard
 
-- H1–H4 — 5–4294967295 — Подмена типов сообщений рукопожатия — Случайные и не равные друг другу
+- H1–H4 — 1–4 для WARP — Типы сообщений рукопожатия — 1, 2, 3, 4 — стандартные значения WireGuard
 
 ### Пресеты
 
-«Сбалансированный» — значения по умолчанию, подходят большинству провайдеров. «Строгий DPI» — больше мусора и заголовков. «Совместимость» — минимум обфускации для старых клиентов.
+Все пресеты оставляют S1 = S2 = 0 и H1–H4 = 1…4, чтобы конфиг принимал Cloudflare WARP. «Сбалансированный» — значения по умолчанию. «Строгий DPI» — больше мусорных пакетов. «Совместимость» — минимум junk-пакетов.
 
 ### MTU
 
@@ -133,7 +143,7 @@ AmneziaWG — форк WireGuard, который маскирует туннел
 
 Порт 2408 работает чаще всего; если подключения нет — попробуйте 1701, 4500 или 854. Смена порта решает проблему чаще, чем смена параметров обфускации.
 
-Порядок действий при проблемах с подключением: сначала смените Endpoint и порт , затем нажмите «Случайные параметры», и только после этого меняйте MTU. Все параметры генерируются на клиенте и попадают прямо в .conf — на сервере ничего настраивать не нужно.
+Порядок действий при проблемах с подключением: сначала смените Endpoint и порт , затем нажмите «Случайные параметры» (меняются только Jc, Jmin и Jmax), и только после этого меняйте MTU. Не поднимайте S1/S2 и не подменяйте H1–H4, если подключаетесь к Cloudflare WARP.
 
 ## Мой IP: как узнать свой IP и проверить WARP
 
@@ -165,7 +175,9 @@ AmneziaWG — форк WireGuard, который маскирует туннел
 
 Готовый YAML с секциями proxies, proxy-groups и rules — подходит для Mihomo, Clash Verge и Clash for Windows.
 
-Clash VPN — это клиент с правилами маршрутизации: часть трафика идёт напрямую, часть — через прокси. Наш генератор собирает для WARP полный профиль: WireGuard-прокси, группу PROXY и правило MATCH , поэтому файл импортируется без ручной правки.
+Clash VPN — это клиент с правилами маршрутизации: часть трафика идёт напрямую, часть — через прокси. Генератор конфига Clash Verge собирает для WARP полный профиль: WireGuard-прокси, группу PROXY и правило MATCH , поэтому файл импортируется без ручной правки.
+
+Сейчас YAML отдаёт WARP как обычный type: wireguard с полем reserved. Параметры AmneziaWG (Jc, Jmin, Jmax) в Clash-профиль не записываются. Если провайдер режет WireGuard по DPI, скачайте warp-amneziawg.conf и импортируйте его в клиент AmneziaWG.
 
 - 1. Выберите вкладку Clash / Mihomo и нажмите «Сгенерировать конфиг».
 
@@ -211,13 +223,21 @@ WireSock подключается обычным WireGuard и не исполь�
 
 - • QR-код для WireSock не нужен, достаточно файла
 
+## Sing-box: JSON-конфиг WARP для WireGuard
+
+Полный профиль с tun-входом, DNS Cloudflare и маршрутом по умолчанию через WARP.
+
+Вкладка Sing-box собирает JSON с inbounds: tun и исходящим type: wireguard. Это стандартный WireGuard до Cloudflare WARP: поля AmneziaWG (jc, jmin, jmax, s1, s2, h1) в файл не попадают. Официальное ядро sing-box принимает такой outbound; ветки с поддержкой AmneziaWG (например sing-box-lx) для этого профиля не обязательны.
+
+Если нужен именно обфусцированный туннель с junk-пакетами, используйте формат AmneziaWG и клиент AmneziaWG. Для цепочки WARP как второй выход JSON можно вставить как отдельный outbound и развести трафик правилами route.
+
 ## Зачем нужен WARP генератор и обфускация
 
 Три типовые задачи: обход блокировок, чистый IP и цепочка с собственным VPS.
 
 ### Обход DPI без официального клиента
 
-Провайдеры блокируют стандартный WireGuard и домен WARP по признакам трафика. AmneziaWG добавляет мусорные пакеты (Jc, Jmin, Jmax) и подмену заголовков (H1–H4), поэтому подключение выглядит как обычный UDP.
+Провайдеры блокируют стандартный WireGuard и домен WARP по признакам трафика. Для Cloudflare WARP клиент AmneziaWG добавляет мусорные пакеты (Jc, Jmin, Jmax) перед рукопожатием, поэтому начало сессии меньше похоже на обычный WireGuard.
 
 ### Чистый IP для сервисов
 
@@ -225,7 +245,11 @@ WireSock подключается обычным WireGuard и не исполь�
 
 ### Второй выход для цепочки
 
-Если вы используете VLESS + Reality на своём сервере, WARP-конфиг подключается как дополнительный исходящий (proxy-group в Clash или outbound в Sing-box) и разделяет трафик по правилам.
+Если вы используете VLESS + Reality на своём сервере, WARP-конфиг подключается как дополнительный исходящий (proxy-group в Clash или outbound в Sing-box) и разделяет трафик по правилам. Страна выхода при этом остаётся адресом Cloudflare, а не выбранным вами VPN.
+
+### Игровой WARP-конфиг и пинг
+
+Игровой warp конфиг — это тот же профиль Cloudflare WARP: он меняет выходной IP и иногда помогает, если маршрут провайдера до игрового сервера плохой. Более низкий пинг не гарантируется. Оставьте MTU 1280; если туннель не поднимается, сначала смените порт Endpoint на 1701 или 4500.
 
 ### Как проверить, что всё работает
 
@@ -237,7 +261,7 @@ WireSock подключается обычным WireGuard и не исполь�
 
 Официальное приложение Cloudflare WARP использует стандартный протокол WireGuard и фиксированный домен подключения, которые часто блокируются системами фильтрации трафика (DPI) на стороне провайдеров. Наш онлайн варп генератор позволяет получить чистые ключи и сразу настроить их под AmneziaWG с обфускацией и альтернативным Endpoint IP.
 
-По умолчанию генератор конфигов варп подставляет рабочие значения мусорных пакетов (Jc, Jmin, Jmax) и заголовков рукопожатия (H1–H4), которые маскируют трафик под обычный UDP. Если ваш провайдер ограничивает подключение, откройте «Расширенные настройки» и нажмите «Случайные параметры», а также попробуйте сменить порт Endpoint (например, на 1701 или 4500).
+Для Cloudflare WARP оставляйте S1 = S2 = 0 и H1–H4 = 1, 2, 3, 4: сервер Cloudflare принимает только стандартное рукопожатие WireGuard. Маскировку дают мусорные пакеты Jc, Jmin и Jmax. Если подключение не проходит, сначала смените порт Endpoint (1701 или 4500), затем нажмите «Случайные параметры».
 
 Попробуйте выбрать другой сервер в списке «Сервер подключения / Endpoint» (например, переключиться с порта 2408 на 1701 или 4500) и заново скачать конфиг. Также проверьте, что в клиенте AmneziaWG указан правильный MTU (обычно 1280).
 
@@ -245,7 +269,7 @@ WireSock подключается обычным WireGuard и не исполь�
 
 Нажмите «Обновить» в виджете «Ваш IP» в шапке сайта: рядом появится статус «WARP: вкл», а IP сменится на адрес Cloudflare. Если статус «выкл» — клиент не подключён или выбран нерабочий Endpoint. Для ручной проверки откройте cloudflare.com/cdn-cgi/trace и найдите строку warp=on .
 
-Да. На вкладке Clash / Mihomo генератор выдаёт полный YAML с секциями proxies , proxy-groups и rules — его можно сохранить как отдельный профиль. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP; правила маршрутизации можно заменить под свою схему.
+Да. На вкладке Clash / Mihomo генератор выдаёт полный YAML с секциями proxies , proxy-groups и rules — его можно сохранить как отдельный профиль. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP. Оба профиля используют обычный WireGuard без параметров AmneziaWG.
 
 Рекомендация
 Оплата картами РФ и через СБП
@@ -261,7 +285,7 @@ WireSock подключается обычным WireGuard и не исполь�
 - Q: Зачем нужен онлайн варп генератор, если есть официальное приложение?
   A: Официальное приложение Cloudflare WARP использует стандартный протокол WireGuard и фиксированный домен подключения, которые часто блокируются системами фильтрации трафика (DPI) на стороне провайдеров. Наш онлайн варп генератор позволяет получить чистые ключи и сразу настроить их под AmneziaWG с обфускацией и альтернативным Endpoint IP.
 - Q: Какие параметры AmneziaWG лучше использовать в РФ?
-  A: По умолчанию генератор конфигов варп подставляет рабочие значения мусорных пакетов (Jc, Jmin, Jmax) и заголовков рукопожатия (H1–H4), которые маскируют трафик под обычный UDP. Если ваш провайдер ограничивает подключение, откройте «Расширенные настройки» и нажмите «Случайные параметры», а также попробуйте сменить порт Endpoint (например, на 1701 или 4500).
+  A: Для Cloudflare WARP оставляйте S1 = S2 = 0 и H1–H4 = 1, 2, 3, 4: сервер Cloudflare принимает только стандартное рукопожатие WireGuard. Маскировку дают мусорные пакеты Jc, Jmin и Jmax. Если подключение не проходит, сначала смените порт Endpoint (1701 или 4500), затем нажмите «Случайные параметры».
 - Q: Конфиг не подключается или нет интернета — что делать?
   A: Попробуйте выбрать другой сервер в списке «Сервер подключения / Endpoint» (например, переключиться с порта 2408 на 1701 или 4500) и заново скачать конфиг. Также проверьте, что в клиенте AmneziaWG указан правильный MTU (обычно 1280).
 - Q: Безопасен ли этот генератор конфигов варп?
@@ -269,7 +293,21 @@ WireSock подключается обычным WireGuard и не исполь�
 - Q: Как проверить, что WARP действительно работает?
   A: Нажмите «Обновить» в виджете «Ваш IP» в шапке сайта: рядом появится статус «WARP: вкл», а IP сменится на адрес Cloudflare. Если статус «выкл» — клиент не подключён или выбран нерабочий Endpoint. Для ручной проверки откройте cloudflare.com/cdn-cgi/trace и найдите строку warp=on .
 - Q: Можно ли импортировать конфиг в Clash / Mihomo или Sing-box?
-  A: Да. На вкладке Clash / Mihomo генератор выдаёт полный YAML с секциями proxies , proxy-groups и rules — его можно сохранить как отдельный профиль. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP; правила маршрутизации можно заменить под свою схему.
+  A: Да. На вкладке Clash / Mihomo генератор выдаёт полный YAML с секциями proxies , proxy-groups и rules — его можно сохранить как отдельный профиль. Для Sing-box доступен полный JSON с tun-входом и маршрутом по умолчанию через WARP. Оба профиля используют обычный WireGuard без параметров AmneziaWG.
+- Q: Где скачать конфиг варп?
+  A: На этой странице: нажмите «Сгенерировать конфиг», затем «Скачать файл». Готовых публичных конфигов здесь нет — каждый запуск создаёт ваш собственный ключ Cloudflare WARP.
+- Q: Почему нет файлов warpv1_18.conf?
+  A: warpv1_18.conf, warpv1_52.conf и похожие имена — это чужие общие конфиги. WarpGen их не раздаёт: общий ключ быстрее отключают, и им пользуются другие люди. Чтобы получить новый варп, сгенерируйте конфиг заново.
+- Q: Подходит ли конфиг для Amnezia VPN?
+  A: Да. Файл warp-amneziawg.conf и QR-код импортируются в клиент AmneziaWG и в приложение Amnezia VPN. Это один и тот же протокол AmneziaWG поверх Cloudflare WARP.
+- Q: Как импортировать WARP в Sing-box?
+  A: Выберите вкладку Sing-box, сгенерируйте конфиг и скачайте warp-singbox.json. Импортируйте файл в sing-box, NekoBox или другой GUI и разрешите VPN. Это стандартный WireGuard JSON без полей Jc и H1.
+- Q: Можно ли использовать конфиг в Clash Verge?
+  A: Да. Скачайте warp-clash.yaml, импортируйте его в профили Clash Verge или Mihomo и включите режим Rule. YAML подключает WARP как обычный WireGuard. Если нужен обход DPI, используйте конфиг AmneziaWG.
+- Q: Это зеркало другого варп генератора?
+  A: Нет. Официальный адрес этого варп генератора — warpgenerator.vercel.app. Русская версия открывается на главной, английская — на /en.
+- Q: Поможет ли игровой warp конфиг снизить пинг?
+  A: Иногда да, если маршрут провайдера до игрового сервера плохой: WARP меняет выходной IP на адрес Cloudflare. Более низкий пинг не гарантируется. Оставьте MTU 1280 и при проблемах смените порт Endpoint.
 
 ---
 
@@ -277,9 +315,9 @@ WireSock подключается обычным WireGuard и не исполь�
 
 Free • No sign-up, no personal data
 
-# WarpGen — WARP Generator
+# Free WARP Generator — WarpGen
 
-Free online WARP generator that instantly builds ready profiles for AmneziaWG (with DPI obfuscation), WireGuard , Clash / Mihomo and Sing-box with working endpoint IPs.
+Free online WARP generator for Cloudflare WARP: download ready profiles for AmneziaWG (with DPI obfuscation), WireGuard , Clash / Mihomo and Sing-box with working endpoint IPs.
 
 Configuration format
 
@@ -355,7 +393,7 @@ Three steps for Windows, macOS, Android and iOS — from generating the config t
 
 ### Create the config
 
-Click «Generate config» and select the AmneziaWG tab.
+Click «Generate config» and select the AmneziaWG tab. Each run creates a new WARP device with fresh keys, not a shared file.
 
 02
 
@@ -367,13 +405,23 @@ Download the free AmneziaWG app for Windows, macOS, Android or iOS. The same con
 
 ### Import and connect
 
-Import the downloaded .conf file or scan the QR code, then tap «Connect».
+Download warp-amneziawg.conf or scan the QR code, then tap «Connect». For Clash save warp-clash.yaml; for Sing-box save warp-singbox.json.
+
+## Download a WARP config: your own file, not public keys
+
+Where to get a working WARP config and why shared warpv1_18.conf files are a bad idea.
+
+To download a WARP config, click «Generate config», then «Download file». The generator registers a new Cloudflare WARP device and returns your own profile: warp-amneziawg.conf, warp-wg.conf, warp-clash.yaml or warp-singbox.json.
+
+Files named warpv1_18.conf or warpv1_52.conf, and lists of “free public WireGuard configs”, are someone else’s keys. Other people already use them: speed drops, the device can be revoked, and traffic goes through a shared profile. WarpGen does not publish those files.
+
+Need a new WARP config? Generate again. The official address of this WARP generator is warpgenerator.vercel.app.
 
 ## AmneziaWG parameters: what Jc, Jmin, Jmax, S1, S2 and H1–H4 mean
 
-A walkthrough of the fields in «Advanced settings» — why obfuscation exists and which values to use behind strict DPI.
+A walkthrough of the fields in «Advanced settings» — which values are safe for Cloudflare WARP.
 
-AmneziaWG is a WireGuard fork that disguises the tunnel as ordinary UDP traffic. DPI systems recognise plain WireGuard by the fixed size of the first handshake packet, so AmneziaWG adds three groups of parameters: junk packets (Jc, Jmin, Jmax), extra headers (S1, S2) and message type substitution (H1–H4). Change them only if the tunnel refuses to connect.
+AmneziaWG is a WireGuard fork. The Cloudflare WARP server speaks plain WireGuard, so a WARP config can only use client-side junk packets (Jc, Jmin, Jmax). S1, S2 and H1–H4 change the handshake itself: non-standard values make Cloudflare reject the packet. The generator defaults to S1 = S2 = 0 and H1–H4 = 1, 2, 3, 4.
 
 - Parameter — Range — What it does — Recommended value
 
@@ -383,15 +431,15 @@ AmneziaWG is a WireGuard fork that disguises the tunnel as ordinary UDP traffic.
 
 - Jmax — 64–1024 — Maximum junk packet size, must be greater than Jmin — 512
 
-- S1 — 0–64 — Extra header on the init packet — 40
+- S1 — 0–64 — Extra header on the init packet — 0 — otherwise Cloudflare WARP rejects the handshake
 
-- S2 — 0–64 — Extra header on the response packet — 40
+- S2 — 0–64 — Extra header on the response packet — 0 — the WARP server replies as plain WireGuard
 
-- H1–H4 — 5–4294967295 — Substitution of handshake message types — Random and never equal to each other
+- H1–H4 — 1–4 for WARP — Handshake message types — 1, 2, 3, 4 — standard WireGuard values
 
 ### Presets
 
-«Balanced» — defaults that work with most providers. «Strict DPI» — more junk and headers. «Compatibility» — minimal obfuscation for older clients.
+Every preset keeps S1 = S2 = 0 and H1–H4 = 1…4 so Cloudflare WARP accepts the handshake. «Balanced» is the default. «Strict DPI» sends more junk packets. «Compatibility» uses the fewest junk packets.
 
 ### MTU
 
@@ -401,7 +449,7 @@ AmneziaWG is a WireGuard fork that disguises the tunnel as ordinary UDP traffic.
 
 Port 2408 works most often; if the tunnel does not connect, try 1701, 4500 or 854. Switching the port fixes the problem more often than changing obfuscation parameters.
 
-Order of troubleshooting: change the Endpoint and port first, then click «Random parameters», and only after that touch MTU. Everything is generated in the browser and written straight into the .conf — nothing has to be configured on a server.
+Order of troubleshooting: change the Endpoint and port first, then click «Random parameters» (this only changes Jc, Jmin and Jmax), and only after that touch MTU. Do not raise S1/S2 or rewrite H1–H4 when connecting to Cloudflare WARP.
 
 ## My IP: check your IP address and verify WARP
 
@@ -429,11 +477,13 @@ The «my ip» check is the quickest way to see whether a VPN is working. If your
 
 - • Whether the IP changed after importing the config
 
-## Clash VPN: WARP config for Clash and Mihomo
+## Clash VPN: WARP config for Clash Verge and Mihomo
 
 Ready YAML with proxies, proxy-groups and rules sections — works with Mihomo, Clash Verge and Clash for Windows.
 
-Clash VPN is a client with routing rules: some traffic goes direct, some goes through a proxy. Our generator builds a complete WARP profile — a WireGuard proxy, a PROXY group and a MATCH rule — so the file imports without manual edits.
+Clash VPN is a client with routing rules: some traffic goes direct, some goes through a proxy. The Clash Verge config generator builds a complete WARP profile — a WireGuard proxy, a PROXY group and a MATCH rule — so the file imports without manual edits.
+
+The YAML currently exposes WARP as plain type: wireguard with a reserved field. AmneziaWG parameters (Jc, Jmin, Jmax) are not written into the Clash profile. If your provider blocks WireGuard with DPI, download warp-amneziawg.conf and import it into an AmneziaWG client.
 
 - 1. Select the Clash / Mihomo tab and click «Generate config».
 
@@ -479,13 +529,21 @@ WireSock connects over plain WireGuard and does not use AmneziaWG obfuscation pa
 
 - • No QR code needed for WireSock — the file is enough
 
+## Sing-box: WARP JSON config for WireGuard
+
+A full profile with a tun inbound, Cloudflare DNS and a default route through WARP.
+
+The Sing-box tab builds JSON with inbounds: tun and a type: wireguard outbound. That is plain WireGuard to Cloudflare WARP: AmneziaWG fields (jc, jmin, jmax, s1, s2, h1) are not written into the file. Official sing-box accepts this outbound; AmneziaWG-capable forks such as sing-box-lx are not required for this profile.
+
+If you need an obfuscated tunnel with junk packets, use the AmneziaWG format and an AmneziaWG client. For a WARP chain as a second exit, drop the JSON in as an extra outbound and split traffic with route rules.
+
 ## Why use a WARP generator and obfuscation
 
 Three typical jobs: bypassing blocks, getting a clean IP and chaining with your own VPS.
 
 ### Bypassing DPI without the official client
 
-Providers block plain WireGuard and the WARP domain by traffic fingerprints. AmneziaWG adds junk packets (Jc, Jmin, Jmax) and header substitution (H1–H4), so the connection looks like ordinary UDP.
+Providers block plain WireGuard and the WARP domain by traffic fingerprints. For Cloudflare WARP the AmneziaWG client adds junk packets (Jc, Jmin, Jmax) before the handshake, so the start of the session looks less like plain WireGuard.
 
 ### A clean IP for online services
 
@@ -493,7 +551,11 @@ Cloudflare addresses land on streaming, ChatGPT and Google blocklists less often
 
 ### A second exit for chaining
 
-If you run VLESS + Reality on your own server, the WARP config plugs in as an extra outbound (a proxy-group in Clash or an outbound in Sing-box) and splits traffic by rules.
+If you run VLESS + Reality on your own server, the WARP config plugs in as an extra outbound (a proxy-group in Clash or an outbound in Sing-box) and splits traffic by rules. The exit country is then a Cloudflare address, not a VPN location you picked.
+
+### Gaming WARP config and ping
+
+A gaming WARP config is the same Cloudflare WARP profile: it changes the exit IP and can help when your ISP route to the game server is poor. Lower ping is not guaranteed. Keep MTU 1280; if the tunnel will not come up, switch the Endpoint port to 1701 or 4500 first.
 
 ### How to verify everything works
 
@@ -505,7 +567,7 @@ Answers to common questions about Cloudflare WARP and AmneziaWG.
 
 The official Cloudflare WARP app uses plain WireGuard and a fixed connection domain, both of which DPI systems on the provider side block frequently. Our generator issues clean keys and adapts them to AmneziaWG with obfuscation and an alternative endpoint IP.
 
-By default the generator pre-fills working values for junk packets (Jc, Jmin, Jmax) and handshake headers (H1–H4) that disguise traffic as ordinary UDP. If your provider throttles the tunnel, open «Advanced settings», click «Random parameters» and try another endpoint port (for example 1701 or 4500).
+For Cloudflare WARP keep S1 = S2 = 0 and H1–H4 = 1, 2, 3, 4: the Cloudflare server accepts only a standard WireGuard handshake. Disguise comes from junk packets Jc, Jmin and Jmax. If the tunnel fails, switch the endpoint port first (1701 or 4500), then click «Random parameters».
 
 Pick another server in the «Connection server / Endpoint» list (for example switch from port 2408 to 1701 or 4500) and download the config again. Also make sure the AmneziaWG client uses the correct MTU — usually 1280.
 
@@ -513,7 +575,7 @@ Yes. Keys are created without logs and without linking them to you. The site nev
 
 Click «Refresh» in the «Your IP» widget in the header: the «WARP: on» badge appears and the IP switches to a Cloudflare address. If it says «off», the client is not connected or the endpoint is dead. To check manually, open cloudflare.com/cdn-cgi/trace and look for the warp=on line.
 
-Yes. On the Clash / Mihomo tab the generator returns complete YAML with proxies , proxy-groups and rules — save it as a separate profile. For Sing-box you get full JSON with a tun inbound and a default route through WARP; replace the routing rules to match your own setup.
+Yes. On the Clash / Mihomo tab the generator returns complete YAML with proxies , proxy-groups and rules — save it as a separate profile. For Sing-box you get full JSON with a tun inbound and a default route through WARP. Both profiles use plain WireGuard without AmneziaWG parameters.
 
 Recommendation
 Payment by cards and instant transfers
@@ -529,7 +591,7 @@ Find a fast server →
 - Q: Why use an online WARP generator when the official app exists?
   A: The official Cloudflare WARP app uses plain WireGuard and a fixed connection domain, both of which DPI systems on the provider side block frequently. Our generator issues clean keys and adapts them to AmneziaWG with obfuscation and an alternative endpoint IP.
 - Q: Which AmneziaWG parameters work best behind strict DPI?
-  A: By default the generator pre-fills working values for junk packets (Jc, Jmin, Jmax) and handshake headers (H1–H4) that disguise traffic as ordinary UDP. If your provider throttles the tunnel, open «Advanced settings», click «Random parameters» and try another endpoint port (for example 1701 or 4500).
+  A: For Cloudflare WARP keep S1 = S2 = 0 and H1–H4 = 1, 2, 3, 4: the Cloudflare server accepts only a standard WireGuard handshake. Disguise comes from junk packets Jc, Jmin and Jmax. If the tunnel fails, switch the endpoint port first (1701 or 4500), then click «Random parameters».
 - Q: The config does not connect or there is no internet — what should I do?
   A: Pick another server in the «Connection server / Endpoint» list (for example switch from port 2408 to 1701 or 4500) and download the config again. Also make sure the AmneziaWG client uses the correct MTU — usually 1280.
 - Q: Is this WARP config generator safe?
@@ -537,7 +599,21 @@ Find a fast server →
 - Q: How do I verify that WARP is really working?
   A: Click «Refresh» in the «Your IP» widget in the header: the «WARP: on» badge appears and the IP switches to a Cloudflare address. If it says «off», the client is not connected or the endpoint is dead. To check manually, open cloudflare.com/cdn-cgi/trace and look for the warp=on line.
 - Q: Can the config be imported into Clash / Mihomo or Sing-box?
-  A: Yes. On the Clash / Mihomo tab the generator returns complete YAML with proxies , proxy-groups and rules — save it as a separate profile. For Sing-box you get full JSON with a tun inbound and a default route through WARP; replace the routing rules to match your own setup.
+  A: Yes. On the Clash / Mihomo tab the generator returns complete YAML with proxies , proxy-groups and rules — save it as a separate profile. For Sing-box you get full JSON with a tun inbound and a default route through WARP. Both profiles use plain WireGuard without AmneziaWG parameters.
+- Q: Where can I download a WARP config?
+  A: On this page: click Generate config, then Download file. There are no public shared configs here — each run creates your own Cloudflare WARP key.
+- Q: Why are there no warpv1_18.conf files?
+  A: warpv1_18.conf, warpv1_52.conf and similar names are someone else's shared configs. WarpGen does not publish them: a shared key is revoked faster and is already used by other people. To get a new WARP config, generate again.
+- Q: Does the config work with Amnezia VPN?
+  A: Yes. The warp-amneziawg.conf file and QR code import into the AmneziaWG client and the Amnezia VPN app. Both use the AmneziaWG protocol on top of Cloudflare WARP.
+- Q: How do I import WARP into Sing-box?
+  A: Select the Sing-box tab, generate a config and download warp-singbox.json. Import the file into sing-box, NekoBox or another GUI and allow the VPN. This is plain WireGuard JSON without Jc or H1 fields.
+- Q: Can I use the config in Clash Verge?
+  A: Yes. Download warp-clash.yaml, import it into Clash Verge or Mihomo profiles and enable Rule mode. The YAML connects WARP as plain WireGuard. If you need DPI obfuscation, use the AmneziaWG config.
+- Q: Is this a mirror of another WARP generator?
+  A: No. The official address of this WARP generator is warpgenerator.vercel.app. The English version is at /en and the Russian version is on the homepage.
+- Q: Will a gaming WARP config lower ping?
+  A: Sometimes, if your ISP route to the game server is poor: WARP changes the exit IP to a Cloudflare address. Lower ping is not guaranteed. Keep MTU 1280 and switch the Endpoint port if the tunnel fails.
 
 ---
 
